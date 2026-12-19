@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-19T12:31:16.469Z",
+  "runAt": "2026-12-19T12:41:09.207Z",
   "snapshotChanged": true,
   "curatedChanged": true,
   "anyAutomatedSucceeded": true,
@@ -32,7 +32,7 @@
     {
       "name": "MetaTFT",
       "status": "ok",
-      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 43 live rows (0 placeholders, analyzed=148,000), 7 curated exact-verified; curated changed: Bodyguard Jax A->A, Juggernaut Vayne A->A, Renegade Qiyana S->S, Trickshot Draven A->A, Swiftstriker Kayle S->S, Renegade Aurora A->A, Gu Feng Xayah A->A"
+      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 43 live rows (0 placeholders, analyzed=150,064), 7 curated exact-verified; curated changed: Bodyguard Jax A->A, Juggernaut Vayne A->A, Trickshot Draven A->A, Renegade Aurora A->A, Gu Feng Xayah A->A"
     }
   ],
   "discoveryNotes": []

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "consensusCapturedAt": "2026-12-19T12:31:16.469Z",
+    "consensusCapturedAt": "2026-12-19T12:41:09.207Z",
     "tftAcademy": {
       "name": "TFTAcademy",
       "url": "https://tftacademy.com/tierlist/comps",
@@ -19,7 +19,7 @@
       "url": "https://www.metatft.com/comps",
       "patch": "19.2b",
       "scope": "Kim Cương+ · Xếp hạng · 3 ngày gần nhất (40.392 đội hình)",
-      "capturedAt": "2026-12-19T12:31:16.469Z"
+      "capturedAt": "2026-12-19T12:41:09.207Z"
     }
   },
   "enrichments": [
@@ -43,14 +43,14 @@
         "title": "Bodyguard Jax",
         "tier": "A",
         "avgPlace": 4.37,
-        "pickRate": 0.51,
-        "winRate": 18,
+        "pickRate": 0.5,
+        "winRate": 18.1,
         "playstyleLabel": "lvl 6",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T12:31:16.469Z",
+        "capturedAt": "2026-12-19T12:41:09.207Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "Khớp đúng 8/8 tướng (Jax bị giảm ở hotfix 19.2b)"
       },
@@ -80,15 +80,15 @@
       "metaTft": {
         "title": "Juggernaut Vayne",
         "tier": "A",
-        "avgPlace": 4.32,
+        "avgPlace": 4.33,
         "pickRate": 0.62,
-        "winRate": 9.8,
+        "winRate": 9.7,
         "playstyleLabel": "Fast 8",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T12:31:16.469Z",
+        "capturedAt": "2026-12-19T12:41:09.207Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "8/8 tướng cốt lõi + Twisted Fate ở cấp 9"
       },
@@ -174,13 +174,13 @@
         "tier": "A",
         "avgPlace": 4.34,
         "pickRate": 0.4,
-        "winRate": 15.9,
+        "winRate": 16,
         "playstyleLabel": "lvl 7",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T12:31:16.469Z",
+        "capturedAt": "2026-12-19T12:41:09.207Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "7 tướng cốt lõi khớp (không có Twisted Fate)"
       },
@@ -277,13 +277,13 @@
         "tier": "A",
         "avgPlace": 4.37,
         "pickRate": 0.33,
-        "winRate": 10.3,
+        "winRate": 10.2,
         "playstyleLabel": "Fast 8",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T12:31:16.469Z",
+        "capturedAt": "2026-12-19T12:41:09.207Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "Không Ấn (7/8 tướng cốt lõi khớp TFT Flex)"
       },
@@ -313,15 +313,15 @@
       "metaTft": {
         "title": "Gu Feng Xayah",
         "tier": "A",
-        "avgPlace": 4.37,
+        "avgPlace": 4.38,
         "pickRate": 0.17,
-        "winRate": 17,
+        "winRate": 17.1,
         "playstyleLabel": "Fast 9",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T12:31:16.469Z",
+        "capturedAt": "2026-12-19T12:41:09.207Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "8/8 tướng cốt lõi + Dr. Mundo ở cấp 9"
       },
