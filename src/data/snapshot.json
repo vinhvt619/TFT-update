@@ -1,6 +1,6 @@
 {
   "meta": {
-    "capturedAt": "2026-12-19T15:29:50.885Z",
+    "capturedAt": "2026-12-19T15:31:26.981Z",
     "setNumber": 19,
     "setNameVi": "Nhạc Hội Muôn Màu",
     "setNameEn": "Prismatic Tour",
@@ -29521,14 +29521,14 @@
         "playstyle": "lvl 6",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.07,
           "pickRate": 0.44,
-          "winRate": 14.6,
-          "top4Rate": 58.8
+          "winRate": 14.7,
+          "top4Rate": 58.7
         },
         "traits": [],
         "board": [
@@ -29694,14 +29694,14 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.25,
           "pickRate": 0.52,
           "winRate": 9.6,
-          "top4Rate": 55.8
+          "top4Rate": 55.7
         },
         "traits": [],
         "board": [
@@ -29864,6 +29864,177 @@
         "itemBasis": "popular_build"
       },
       {
+        "id": "metatft-row_431022",
+        "source": "metatft",
+        "rowId": "row_431022",
+        "slug": "DA_Trickshot19-DA_Draven19",
+        "hasEmblem": false,
+        "emblemHints": [],
+        "patchId": "19.2b",
+        "rankScope": "Kim Cương+",
+        "queue": 1100,
+        "name": "Trickshot Draven",
+        "tier": "A",
+        "tierSource": "editorial",
+        "playstyle": "lvl 7",
+        "dateRange": null,
+        "mayIncludeHotfix": true,
+        "updatedAt": "2026-12-19T15:31:26.981Z",
+        "isPublic": true,
+        "stats": null,
+        "metaStats": {
+          "avgPlace": 4.32,
+          "pickRate": 0.4,
+          "winRate": 16.4,
+          "top4Rate": 52.6
+        },
+        "traits": [],
+        "board": [
+          {
+            "unitId": "DA_Draven19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_InfinityEdge",
+              "DA_SpearOfShojin",
+              "DA_StrikersFlail"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Braum19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_Crownguard",
+              "DA_GargoyleStoneplate",
+              "DA_SpiritVisage"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Kaisa19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_GuinsoosRageblade",
+              "DA_KrakensFury",
+              "DA_LastWhisper"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Swain19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_GargoyleStoneplate",
+              "DA_SpiritVisage",
+              "DA_WarmogsArmor"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Vayne19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Illaoi19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Olaf19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          }
+        ],
+        "carries": [
+          {
+            "unitId": "DA_Draven19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_InfinityEdge",
+                "count": 17032,
+                "place": 3.99,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_SpearOfShojin",
+                "count": 17032,
+                "place": 3.99,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_StrikersFlail",
+                "count": 17032,
+                "place": 3.99,
+                "top4Rate": null
+              }
+            ]
+          },
+          {
+            "unitId": "DA_Kaisa19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_GuinsoosRageblade",
+                "count": 11300,
+                "place": 3.83,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_KrakensFury",
+                "count": 11300,
+                "place": 3.83,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_LastWhisper",
+                "count": 11300,
+                "place": 3.83,
+                "top4Rate": null
+              }
+            ]
+          },
+          {
+            "unitId": "DA_Braum19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_Crownguard",
+                "count": 10525,
+                "place": 3.78,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_GargoyleStoneplate",
+                "count": 10525,
+                "place": 3.78,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_SpiritVisage",
+                "count": 10525,
+                "place": 3.78,
+                "top4Rate": null
+              }
+            ]
+          }
+        ],
+        "recommendedAugments": [],
+        "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Draven19",
+        "itemBasis": "popular_build"
+      },
+      {
         "id": "metatft-row_431013",
         "source": "metatft",
         "rowId": "row_431013",
@@ -29879,14 +30050,14 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.32,
           "pickRate": 0.61,
           "winRate": 9.7,
-          "top4Rate": 55
+          "top4Rate": 55.1
         },
         "traits": [],
         "board": [
@@ -30049,177 +30220,6 @@
         "itemBasis": "popular_build"
       },
       {
-        "id": "metatft-row_431022",
-        "source": "metatft",
-        "rowId": "row_431022",
-        "slug": "DA_Trickshot19-DA_Draven19",
-        "hasEmblem": false,
-        "emblemHints": [],
-        "patchId": "19.2b",
-        "rankScope": "Kim Cương+",
-        "queue": 1100,
-        "name": "Trickshot Draven",
-        "tier": "A",
-        "tierSource": "editorial",
-        "playstyle": "lvl 7",
-        "dateRange": null,
-        "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
-        "isPublic": true,
-        "stats": null,
-        "metaStats": {
-          "avgPlace": 4.32,
-          "pickRate": 0.4,
-          "winRate": 16.4,
-          "top4Rate": 52.5
-        },
-        "traits": [],
-        "board": [
-          {
-            "unitId": "DA_Draven19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_InfinityEdge",
-              "DA_SpearOfShojin",
-              "DA_StrikersFlail"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Braum19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_Crownguard",
-              "DA_GargoyleStoneplate",
-              "DA_SpiritVisage"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Kaisa19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_GuinsoosRageblade",
-              "DA_KrakensFury",
-              "DA_LastWhisper"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Swain19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_GargoyleStoneplate",
-              "DA_SpiritVisage",
-              "DA_WarmogsArmor"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Vayne19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Illaoi19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Olaf19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          }
-        ],
-        "carries": [
-          {
-            "unitId": "DA_Draven19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_InfinityEdge",
-                "count": 17032,
-                "place": 3.99,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_SpearOfShojin",
-                "count": 17032,
-                "place": 3.99,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_StrikersFlail",
-                "count": 17032,
-                "place": 3.99,
-                "top4Rate": null
-              }
-            ]
-          },
-          {
-            "unitId": "DA_Kaisa19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_GuinsoosRageblade",
-                "count": 11300,
-                "place": 3.83,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_KrakensFury",
-                "count": 11300,
-                "place": 3.83,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_LastWhisper",
-                "count": 11300,
-                "place": 3.83,
-                "top4Rate": null
-              }
-            ]
-          },
-          {
-            "unitId": "DA_Braum19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_Crownguard",
-                "count": 10525,
-                "place": 3.78,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_GargoyleStoneplate",
-                "count": 10525,
-                "place": 3.78,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_SpiritVisage",
-                "count": 10525,
-                "place": 3.78,
-                "top4Rate": null
-              }
-            ]
-          }
-        ],
-        "recommendedAugments": [],
-        "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Draven19",
-        "itemBasis": "popular_build"
-      },
-      {
         "id": "metatft-row_431004",
         "source": "metatft",
         "rowId": "row_431004",
@@ -30237,13 +30237,13 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.36,
           "pickRate": 0.47,
-          "winRate": 14.5,
+          "winRate": 14.4,
           "top4Rate": 52.1
         },
         "traits": [],
@@ -30422,7 +30422,7 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
@@ -30600,7 +30600,7 @@
         "playstyle": "lvl 6",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
@@ -30776,14 +30776,14 @@
         "playstyle": "Fast 9",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 4.38,
+          "avgPlace": 4.39,
           "pickRate": 0.17,
           "winRate": 17,
-          "top4Rate": 51
+          "top4Rate": 50.9
         },
         "traits": [],
         "board": [
@@ -30963,14 +30963,14 @@
         "playstyle": "Fast 9",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.4,
           "pickRate": 0.27,
           "winRate": 14,
-          "top4Rate": 51
+          "top4Rate": 50.9
         },
         "traits": [],
         "board": [
@@ -31148,14 +31148,14 @@
         "playstyle": "Fast 9",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 4.45,
+          "avgPlace": 4.44,
           "pickRate": 0.35,
           "winRate": 13.5,
-          "top4Rate": 50
+          "top4Rate": 50.1
         },
         "traits": [],
         "board": [
@@ -31333,14 +31333,14 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.46,
           "pickRate": 0.13,
           "winRate": 9.9,
-          "top4Rate": 51.9
+          "top4Rate": 51.8
         },
         "traits": [],
         "board": [
@@ -31503,6 +31503,177 @@
         "itemBasis": "popular_build"
       },
       {
+        "id": "metatft-row_431008",
+        "source": "metatft",
+        "rowId": "row_431008",
+        "slug": "DA_Mosher19-DA_Viego19",
+        "hasEmblem": false,
+        "emblemHints": [],
+        "patchId": "19.2b",
+        "rankScope": "Kim Cương+",
+        "queue": 1100,
+        "name": "Slayer Viego",
+        "tier": "A",
+        "tierSource": "editorial",
+        "playstyle": "lvl 7",
+        "dateRange": null,
+        "mayIncludeHotfix": true,
+        "updatedAt": "2026-12-19T15:31:26.981Z",
+        "isPublic": true,
+        "stats": null,
+        "metaStats": {
+          "avgPlace": 4.47,
+          "pickRate": 0.09,
+          "winRate": 10.9,
+          "top4Rate": 51
+        },
+        "traits": [],
+        "board": [
+          {
+            "unitId": "DA_Viego19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_Deathblade",
+              "DA_InfinityEdge",
+              "DA_StrikersFlail"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Amumu19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_Crownguard",
+              "DA_GargoyleStoneplate",
+              "DA_SpiritVisage"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Briar19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_Deathblade",
+              "DA_SteraksGage",
+              "DA_TitansResolve"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Yasuo19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_HandOfJustice",
+              "DA_InfinityEdge",
+              "DA_SteraksGage"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Yone19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Camille19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Kayn19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          }
+        ],
+        "carries": [
+          {
+            "unitId": "DA_Amumu19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_Crownguard",
+                "count": 3342,
+                "place": 4.12,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_GargoyleStoneplate",
+                "count": 3342,
+                "place": 4.12,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_SpiritVisage",
+                "count": 3342,
+                "place": 4.12,
+                "top4Rate": null
+              }
+            ]
+          },
+          {
+            "unitId": "DA_Viego19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_Deathblade",
+                "count": 1238,
+                "place": 3.71,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_InfinityEdge",
+                "count": 1238,
+                "place": 3.71,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_StrikersFlail",
+                "count": 1238,
+                "place": 3.71,
+                "top4Rate": null
+              }
+            ]
+          },
+          {
+            "unitId": "DA_Briar19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_Deathblade",
+                "count": 1031,
+                "place": 3.78,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_SteraksGage",
+                "count": 1031,
+                "place": 3.78,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_TitansResolve",
+                "count": 1031,
+                "place": 3.78,
+                "top4Rate": null
+              }
+            ]
+          }
+        ],
+        "recommendedAugments": [],
+        "sourceUrl": "https://www.metatft.com/comps#DA_Mosher19-DA_Viego19",
+        "itemBasis": "popular_build"
+      },
+      {
         "id": "metatft-row_431014",
         "source": "metatft",
         "rowId": "row_431014",
@@ -31520,13 +31691,13 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.47,
           "pickRate": 0.39,
-          "winRate": 9.2,
+          "winRate": 9.1,
           "top4Rate": 50.7
         },
         "traits": [],
@@ -31690,177 +31861,6 @@
         "itemBasis": "popular_build"
       },
       {
-        "id": "metatft-row_431008",
-        "source": "metatft",
-        "rowId": "row_431008",
-        "slug": "DA_Mosher19-DA_Viego19",
-        "hasEmblem": false,
-        "emblemHints": [],
-        "patchId": "19.2b",
-        "rankScope": "Kim Cương+",
-        "queue": 1100,
-        "name": "Slayer Viego",
-        "tier": "A",
-        "tierSource": "editorial",
-        "playstyle": "lvl 7",
-        "dateRange": null,
-        "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
-        "isPublic": true,
-        "stats": null,
-        "metaStats": {
-          "avgPlace": 4.47,
-          "pickRate": 0.09,
-          "winRate": 10.9,
-          "top4Rate": 51
-        },
-        "traits": [],
-        "board": [
-          {
-            "unitId": "DA_Viego19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_Deathblade",
-              "DA_InfinityEdge",
-              "DA_StrikersFlail"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Amumu19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_Crownguard",
-              "DA_GargoyleStoneplate",
-              "DA_SpiritVisage"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Briar19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_Deathblade",
-              "DA_SteraksGage",
-              "DA_TitansResolve"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Yasuo19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_HandOfJustice",
-              "DA_InfinityEdge",
-              "DA_SteraksGage"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Yone19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Camille19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Kayn19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          }
-        ],
-        "carries": [
-          {
-            "unitId": "DA_Amumu19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_Crownguard",
-                "count": 3342,
-                "place": 4.12,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_GargoyleStoneplate",
-                "count": 3342,
-                "place": 4.12,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_SpiritVisage",
-                "count": 3342,
-                "place": 4.12,
-                "top4Rate": null
-              }
-            ]
-          },
-          {
-            "unitId": "DA_Viego19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_Deathblade",
-                "count": 1238,
-                "place": 3.71,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_InfinityEdge",
-                "count": 1238,
-                "place": 3.71,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_StrikersFlail",
-                "count": 1238,
-                "place": 3.71,
-                "top4Rate": null
-              }
-            ]
-          },
-          {
-            "unitId": "DA_Briar19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_Deathblade",
-                "count": 1031,
-                "place": 3.78,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_SteraksGage",
-                "count": 1031,
-                "place": 3.78,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_TitansResolve",
-                "count": 1031,
-                "place": 3.78,
-                "top4Rate": null
-              }
-            ]
-          }
-        ],
-        "recommendedAugments": [],
-        "sourceUrl": "https://www.metatft.com/comps#DA_Mosher19-DA_Viego19",
-        "itemBasis": "popular_build"
-      },
-      {
         "id": "metatft-row_431000",
         "source": "metatft",
         "rowId": "row_431000",
@@ -31876,14 +31876,14 @@
         "playstyle": "lvl 6",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 4.48,
+          "avgPlace": 4.47,
           "pickRate": 0.2,
           "winRate": 6.6,
-          "top4Rate": 52.1
+          "top4Rate": 52.2
         },
         "traits": [],
         "board": [
@@ -32054,13 +32054,13 @@
         "playstyle": "lvl 7",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.48,
           "pickRate": 0.14,
-          "winRate": 14.4,
+          "winRate": 14.3,
           "top4Rate": 51.2
         },
         "traits": [],
@@ -32232,14 +32232,14 @@
         "playstyle": "lvl 7",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.49,
           "pickRate": 0.07,
           "winRate": 12.9,
-          "top4Rate": 50.4
+          "top4Rate": 50.5
         },
         "traits": [],
         "board": [
@@ -32403,14 +32403,14 @@
         "playstyle": "lvl 7",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 4.51,
+          "avgPlace": 4.5,
           "pickRate": 0.04,
-          "winRate": 17.5,
-          "top4Rate": 48.5
+          "winRate": 17.8,
+          "top4Rate": 48.6
         },
         "traits": [],
         "board": [
@@ -32576,7 +32576,7 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
@@ -32761,13 +32761,13 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.55,
           "pickRate": 0.07,
-          "winRate": 14.4,
+          "winRate": 14.3,
           "top4Rate": 48
         },
         "traits": [],
@@ -32948,7 +32948,7 @@
         "playstyle": "lvl 7",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
@@ -33119,13 +33119,13 @@
         "playstyle": "Fast 9",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 4.64,
+          "avgPlace": 4.63,
           "pickRate": 0.02,
-          "winRate": 18.7,
+          "winRate": 18.6,
           "top4Rate": 45.5
         },
         "traits": [],
@@ -33271,6 +33271,177 @@
         "itemBasis": "popular_build"
       },
       {
+        "id": "metatft-row_431021",
+        "source": "metatft",
+        "rowId": "row_431021",
+        "slug": "DA_Trickshot19-DA_Draven19-DA_Braum19",
+        "hasEmblem": false,
+        "emblemHints": [],
+        "patchId": "19.2b",
+        "rankScope": "Kim Cương+",
+        "queue": 1100,
+        "name": "Trickshot Draven Braum",
+        "tier": "B",
+        "tierSource": "editorial",
+        "playstyle": "lvl 7",
+        "dateRange": null,
+        "mayIncludeHotfix": true,
+        "updatedAt": "2026-12-19T15:31:26.981Z",
+        "isPublic": true,
+        "stats": null,
+        "metaStats": {
+          "avgPlace": 4.65,
+          "pickRate": 0.07,
+          "winRate": 13.8,
+          "top4Rate": 46.5
+        },
+        "traits": [],
+        "board": [
+          {
+            "unitId": "DA_Draven19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_InfinityEdge",
+              "DA_SpearOfShojin",
+              "DA_StrikersFlail"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Braum19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_Crownguard",
+              "DA_GargoyleStoneplate",
+              "DA_SpiritVisage"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Kaisa19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_GuinsoosRageblade",
+              "DA_KrakensFury",
+              "DA_KrakensFury"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Yorick19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_Crownguard",
+              "DA_GargoyleStoneplate",
+              "DA_WarmogsArmor"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Gragas19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Gnar19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Olaf19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          }
+        ],
+        "carries": [
+          {
+            "unitId": "DA_Draven19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_InfinityEdge",
+                "count": 2283,
+                "place": 4.07,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_SpearOfShojin",
+                "count": 2283,
+                "place": 4.07,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_StrikersFlail",
+                "count": 2283,
+                "place": 4.07,
+                "top4Rate": null
+              }
+            ]
+          },
+          {
+            "unitId": "DA_Braum19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_Crownguard",
+                "count": 1885,
+                "place": 3.93,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_GargoyleStoneplate",
+                "count": 1885,
+                "place": 3.93,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_SpiritVisage",
+                "count": 1885,
+                "place": 3.93,
+                "top4Rate": null
+              }
+            ]
+          },
+          {
+            "unitId": "DA_Kaisa19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_GuinsoosRageblade",
+                "count": 267,
+                "place": 3.71,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_KrakensFury",
+                "count": 267,
+                "place": 3.71,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_KrakensFury",
+                "count": 267,
+                "place": 3.71,
+                "top4Rate": null
+              }
+            ]
+          }
+        ],
+        "recommendedAugments": [],
+        "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Draven19-DA_Braum19",
+        "itemBasis": "popular_build"
+      },
+      {
         "id": "metatft-row_431031",
         "source": "metatft",
         "rowId": "row_431031",
@@ -33288,7 +33459,7 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
@@ -33458,177 +33629,6 @@
         "itemBasis": "popular_build"
       },
       {
-        "id": "metatft-row_431021",
-        "source": "metatft",
-        "rowId": "row_431021",
-        "slug": "DA_Trickshot19-DA_Draven19-DA_Braum19",
-        "hasEmblem": false,
-        "emblemHints": [],
-        "patchId": "19.2b",
-        "rankScope": "Kim Cương+",
-        "queue": 1100,
-        "name": "Trickshot Draven Braum",
-        "tier": "B",
-        "tierSource": "editorial",
-        "playstyle": "lvl 7",
-        "dateRange": null,
-        "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
-        "isPublic": true,
-        "stats": null,
-        "metaStats": {
-          "avgPlace": 4.65,
-          "pickRate": 0.07,
-          "winRate": 13.8,
-          "top4Rate": 46.5
-        },
-        "traits": [],
-        "board": [
-          {
-            "unitId": "DA_Draven19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_InfinityEdge",
-              "DA_SpearOfShojin",
-              "DA_StrikersFlail"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Braum19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_Crownguard",
-              "DA_GargoyleStoneplate",
-              "DA_SpiritVisage"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Kaisa19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_GuinsoosRageblade",
-              "DA_KrakensFury",
-              "DA_KrakensFury"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Yorick19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_Crownguard",
-              "DA_GargoyleStoneplate",
-              "DA_WarmogsArmor"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Gragas19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Gnar19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Olaf19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          }
-        ],
-        "carries": [
-          {
-            "unitId": "DA_Draven19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_InfinityEdge",
-                "count": 2283,
-                "place": 4.07,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_SpearOfShojin",
-                "count": 2283,
-                "place": 4.07,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_StrikersFlail",
-                "count": 2283,
-                "place": 4.07,
-                "top4Rate": null
-              }
-            ]
-          },
-          {
-            "unitId": "DA_Braum19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_Crownguard",
-                "count": 1885,
-                "place": 3.93,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_GargoyleStoneplate",
-                "count": 1885,
-                "place": 3.93,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_SpiritVisage",
-                "count": 1885,
-                "place": 3.93,
-                "top4Rate": null
-              }
-            ]
-          },
-          {
-            "unitId": "DA_Kaisa19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_GuinsoosRageblade",
-                "count": 267,
-                "place": 3.71,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_KrakensFury",
-                "count": 267,
-                "place": 3.71,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_KrakensFury",
-                "count": 267,
-                "place": 3.71,
-                "top4Rate": null
-              }
-            ]
-          }
-        ],
-        "recommendedAugments": [],
-        "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Draven19-DA_Braum19",
-        "itemBasis": "popular_build"
-      },
-      {
         "id": "metatft-row_431009",
         "source": "metatft",
         "rowId": "row_431009",
@@ -33644,7 +33644,7 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
@@ -33822,14 +33822,14 @@
         "playstyle": "Fast 9",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.76,
           "pickRate": 0.03,
-          "winRate": 16.7,
-          "top4Rate": 44.3
+          "winRate": 16.9,
+          "top4Rate": 44.2
         },
         "traits": [],
         "board": [
@@ -34009,14 +34009,14 @@
         "playstyle": "Fast 9",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.79,
           "pickRate": 0.02,
-          "winRate": 10,
-          "top4Rate": 44.2
+          "winRate": 9.9,
+          "top4Rate": 44.3
         },
         "traits": [],
         "board": [
@@ -34194,14 +34194,14 @@
         "playstyle": "Fast 9",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 4.82,
+          "avgPlace": 4.81,
           "pickRate": 0.02,
-          "winRate": 10.2,
-          "top4Rate": 44.7
+          "winRate": 10.4,
+          "top4Rate": 44.9
         },
         "traits": [],
         "board": [
@@ -34379,13 +34379,13 @@
         "playstyle": "lvl 5",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.85,
           "pickRate": 0.13,
-          "winRate": 14.4,
+          "winRate": 14.5,
           "top4Rate": 42.9
         },
         "traits": [],
@@ -34542,6 +34542,184 @@
         "itemBasis": "popular_build"
       },
       {
+        "id": "metatft-row_431048",
+        "source": "metatft",
+        "rowId": "row_431048",
+        "slug": "DA_Renegade19-DA_Graves19",
+        "hasEmblem": false,
+        "emblemHints": [],
+        "patchId": "19.2b",
+        "rankScope": "Kim Cương+",
+        "queue": 1100,
+        "name": "Renegade Graves",
+        "tier": "C",
+        "tierSource": "editorial",
+        "playstyle": "Fast 8",
+        "dateRange": null,
+        "mayIncludeHotfix": true,
+        "updatedAt": "2026-12-19T15:31:26.981Z",
+        "isPublic": true,
+        "stats": null,
+        "metaStats": {
+          "avgPlace": 4.85,
+          "pickRate": 0.01,
+          "winRate": 7.4,
+          "top4Rate": 45.9
+        },
+        "traits": [],
+        "board": [
+          {
+            "unitId": "DA_Graves19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_EdgeOfNight",
+              "DA_HandOfJustice",
+              "DA_InfinityEdge"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Aurora19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_ArchangelsStaff",
+              "DA_JeweledGauntlet",
+              "DA_NashorsTooth"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Zac19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_DragonsClaw",
+              "DA_GargoyleStoneplate",
+              "DA_SpiritVisage"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Pyke19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_EdgeOfNight",
+              "DA_HandOfJustice",
+              "DA_SteraksGage"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Yorick19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Evelynn19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Samira19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Taric19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          }
+        ],
+        "carries": [
+          {
+            "unitId": "DA_Graves19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_EdgeOfNight",
+                "count": 41,
+                "place": 4.37,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_HandOfJustice",
+                "count": 41,
+                "place": 4.37,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_InfinityEdge",
+                "count": 41,
+                "place": 4.37,
+                "top4Rate": null
+              }
+            ]
+          },
+          {
+            "unitId": "DA_Pyke19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_EdgeOfNight",
+                "count": 20,
+                "place": 3.65,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_HandOfJustice",
+                "count": 20,
+                "place": 3.65,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_SteraksGage",
+                "count": 20,
+                "place": 3.65,
+                "top4Rate": null
+              }
+            ]
+          },
+          {
+            "unitId": "DA_Aurora19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_ArchangelsStaff",
+                "count": 10,
+                "place": 3.4,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_JeweledGauntlet",
+                "count": 10,
+                "place": 3.4,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_NashorsTooth",
+                "count": 10,
+                "place": 3.4,
+                "top4Rate": null
+              }
+            ]
+          }
+        ],
+        "recommendedAugments": [],
+        "sourceUrl": "https://www.metatft.com/comps#DA_Renegade19-DA_Graves19",
+        "itemBasis": "popular_build"
+      },
+      {
         "id": "metatft-row_431041",
         "source": "metatft",
         "rowId": "row_431041",
@@ -34557,14 +34735,14 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 4.85,
+          "avgPlace": 4.86,
           "pickRate": 0.04,
           "winRate": 9,
-          "top4Rate": 42.6
+          "top4Rate": 42.5
         },
         "traits": [],
         "board": [
@@ -34727,184 +34905,6 @@
         "itemBasis": "popular_build"
       },
       {
-        "id": "metatft-row_431048",
-        "source": "metatft",
-        "rowId": "row_431048",
-        "slug": "DA_Renegade19-DA_Graves19",
-        "hasEmblem": false,
-        "emblemHints": [],
-        "patchId": "19.2b",
-        "rankScope": "Kim Cương+",
-        "queue": 1100,
-        "name": "Renegade Graves",
-        "tier": "C",
-        "tierSource": "editorial",
-        "playstyle": "Fast 8",
-        "dateRange": null,
-        "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
-        "isPublic": true,
-        "stats": null,
-        "metaStats": {
-          "avgPlace": 4.86,
-          "pickRate": 0.01,
-          "winRate": 7.1,
-          "top4Rate": 45.6
-        },
-        "traits": [],
-        "board": [
-          {
-            "unitId": "DA_Graves19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_EdgeOfNight",
-              "DA_HandOfJustice",
-              "DA_InfinityEdge"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Aurora19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_ArchangelsStaff",
-              "DA_JeweledGauntlet",
-              "DA_NashorsTooth"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Zac19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_DragonsClaw",
-              "DA_GargoyleStoneplate",
-              "DA_SpiritVisage"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Pyke19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_EdgeOfNight",
-              "DA_HandOfJustice",
-              "DA_SteraksGage"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Yorick19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Evelynn19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Samira19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Taric19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          }
-        ],
-        "carries": [
-          {
-            "unitId": "DA_Graves19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_EdgeOfNight",
-                "count": 41,
-                "place": 4.37,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_HandOfJustice",
-                "count": 41,
-                "place": 4.37,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_InfinityEdge",
-                "count": 41,
-                "place": 4.37,
-                "top4Rate": null
-              }
-            ]
-          },
-          {
-            "unitId": "DA_Pyke19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_EdgeOfNight",
-                "count": 20,
-                "place": 3.65,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_HandOfJustice",
-                "count": 20,
-                "place": 3.65,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_SteraksGage",
-                "count": 20,
-                "place": 3.65,
-                "top4Rate": null
-              }
-            ]
-          },
-          {
-            "unitId": "DA_Aurora19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_ArchangelsStaff",
-                "count": 10,
-                "place": 3.4,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_JeweledGauntlet",
-                "count": 10,
-                "place": 3.4,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_NashorsTooth",
-                "count": 10,
-                "place": 3.4,
-                "top4Rate": null
-              }
-            ]
-          }
-        ],
-        "recommendedAugments": [],
-        "sourceUrl": "https://www.metatft.com/comps#DA_Renegade19-DA_Graves19",
-        "itemBasis": "popular_build"
-      },
-      {
         "id": "metatft-row_431056",
         "source": "metatft",
         "rowId": "row_431056",
@@ -34922,14 +34922,14 @@
         "playstyle": "Fast 9",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.92,
           "pickRate": 0.26,
           "winRate": 16.5,
-          "top4Rate": 41.4
+          "top4Rate": 41.3
         },
         "traits": [],
         "board": [
@@ -35107,14 +35107,14 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.94,
           "pickRate": 0.33,
           "winRate": 9.3,
-          "top4Rate": 41.1
+          "top4Rate": 41.2
         },
         "traits": [],
         "board": [
@@ -35292,14 +35292,14 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 4.95,
+          "avgPlace": 4.97,
           "pickRate": 0.02,
-          "winRate": 5.8,
-          "top4Rate": 41.6
+          "winRate": 5.7,
+          "top4Rate": 41.4
         },
         "traits": [],
         "board": [
@@ -35470,13 +35470,13 @@
         "playstyle": "Fast 9",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 4.98,
           "pickRate": 0.03,
-          "winRate": 14.3,
+          "winRate": 14.2,
           "top4Rate": 39.5
         },
         "traits": [],
@@ -35658,14 +35658,14 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 4.99,
+          "avgPlace": 5,
           "pickRate": 0.02,
           "winRate": 7.5,
-          "top4Rate": 41.3
+          "top4Rate": 41.2
         },
         "traits": [],
         "board": [
@@ -35843,14 +35843,14 @@
         "playstyle": "Fast 9",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
           "avgPlace": 5.07,
           "pickRate": 0.02,
-          "winRate": 14,
-          "top4Rate": 38.8
+          "winRate": 13.9,
+          "top4Rate": 38.7
         },
         "traits": [],
         "board": [
@@ -36028,14 +36028,14 @@
         "playstyle": "lvl 6",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 5.32,
+          "avgPlace": 5.3,
           "pickRate": 0.01,
-          "winRate": 8,
-          "top4Rate": 36.6
+          "winRate": 7.9,
+          "top4Rate": 37.1
         },
         "traits": [],
         "board": [
@@ -36206,14 +36206,14 @@
         "playstyle": "lvl 6",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 5.4,
+          "avgPlace": 5.38,
           "pickRate": 0.01,
-          "winRate": 5.4,
-          "top4Rate": 33.5
+          "winRate": 5.7,
+          "top4Rate": 33.8
         },
         "traits": [],
         "board": [
@@ -36384,14 +36384,14 @@
         "playstyle": "Fast 8",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 5.41,
+          "avgPlace": 5.39,
           "pickRate": 0.01,
-          "winRate": 8.8,
-          "top4Rate": 34.4
+          "winRate": 9,
+          "top4Rate": 34.6
         },
         "traits": [],
         "board": [
@@ -36564,14 +36564,14 @@
         "playstyle": "lvl 7",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 5.44,
+          "avgPlace": 5.43,
           "pickRate": 0.01,
-          "winRate": 6.7,
-          "top4Rate": 31.2
+          "winRate": 6.9,
+          "top4Rate": 31.3
         },
         "traits": [],
         "board": [
@@ -36742,14 +36742,14 @@
         "playstyle": "Fast 9",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 5.49,
+          "avgPlace": 5.5,
           "pickRate": 0.02,
           "winRate": 11,
-          "top4Rate": 30.5
+          "top4Rate": 30.4
         },
         "traits": [],
         "board": [
@@ -36880,6 +36880,177 @@
         "itemBasis": "popular_build"
       },
       {
+        "id": "metatft-row_431039",
+        "source": "metatft",
+        "rowId": "row_431039",
+        "slug": "DA_Frontman19-DA_Illaoi19",
+        "hasEmblem": false,
+        "emblemHints": [],
+        "patchId": "19.2b",
+        "rankScope": "Kim Cương+",
+        "queue": 1100,
+        "name": "Frontman Illaoi",
+        "tier": "D",
+        "tierSource": "editorial",
+        "playstyle": "lvl 6",
+        "dateRange": null,
+        "mayIncludeHotfix": true,
+        "updatedAt": "2026-12-19T15:31:26.981Z",
+        "isPublic": true,
+        "stats": null,
+        "metaStats": {
+          "avgPlace": 5.65,
+          "pickRate": 0.02,
+          "winRate": 6.1,
+          "top4Rate": 27.1
+        },
+        "traits": [],
+        "board": [
+          {
+            "unitId": "DA_Illaoi19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_GargoyleStoneplate",
+              "DA_SpiritVisage",
+              "DA_SpiritVisage"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Ashe19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_Deathblade",
+              "DA_GuinsoosRageblade",
+              "DA_InfinityEdge"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Seraphine19_Indie",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_BlueBuff",
+              "DA_JeweledGauntlet",
+              "DA_Morellonomicon"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Renekton19",
+            "stars": 0,
+            "isCarry": true,
+            "items": [
+              "DA_Evenshroud",
+              "DA_GargoyleStoneplate",
+              "DA_SunfireCape"
+            ],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Bard19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Braum19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          },
+          {
+            "unitId": "DA_Taric19",
+            "stars": 0,
+            "isCarry": false,
+            "items": [],
+            "boardIndex": null
+          }
+        ],
+        "carries": [
+          {
+            "unitId": "DA_Ashe19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_Deathblade",
+                "count": 379,
+                "place": 4.7,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_GuinsoosRageblade",
+                "count": 379,
+                "place": 4.7,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_InfinityEdge",
+                "count": 379,
+                "place": 4.7,
+                "top4Rate": null
+              }
+            ]
+          },
+          {
+            "unitId": "DA_Illaoi19",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_GargoyleStoneplate",
+                "count": 91,
+                "place": 4.26,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_SpiritVisage",
+                "count": 91,
+                "place": 4.26,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_SpiritVisage",
+                "count": 91,
+                "place": 4.26,
+                "top4Rate": null
+              }
+            ]
+          },
+          {
+            "unitId": "DA_Seraphine19_Indie",
+            "avgItems": null,
+            "items": [
+              {
+                "itemId": "DA_BlueBuff",
+                "count": 46,
+                "place": 3.7,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_JeweledGauntlet",
+                "count": 46,
+                "place": 3.7,
+                "top4Rate": null
+              },
+              {
+                "itemId": "DA_Morellonomicon",
+                "count": 46,
+                "place": 3.7,
+                "top4Rate": null
+              }
+            ]
+          }
+        ],
+        "recommendedAugments": [],
+        "sourceUrl": "https://www.metatft.com/comps#DA_Frontman19-DA_Illaoi19",
+        "itemBasis": "popular_build"
+      },
+      {
         "id": "metatft-row_431067",
         "source": "metatft",
         "rowId": "row_431067",
@@ -36897,14 +37068,14 @@
         "playstyle": "Standard",
         "dateRange": null,
         "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
+        "updatedAt": "2026-12-19T15:31:26.981Z",
         "isPublic": true,
         "stats": null,
         "metaStats": {
-          "avgPlace": 5.64,
+          "avgPlace": 5.65,
           "pickRate": 0.03,
-          "winRate": 7.2,
-          "top4Rate": 27.1
+          "winRate": 7.1,
+          "top4Rate": 27.3
         },
         "traits": [],
         "board": [
@@ -37060,177 +37231,6 @@
         ],
         "recommendedAugments": [],
         "sourceUrl": "https://www.metatft.com/comps#DA_Jazz19-DA_Galio19",
-        "itemBasis": "popular_build"
-      },
-      {
-        "id": "metatft-row_431039",
-        "source": "metatft",
-        "rowId": "row_431039",
-        "slug": "DA_Frontman19-DA_Illaoi19",
-        "hasEmblem": false,
-        "emblemHints": [],
-        "patchId": "19.2b",
-        "rankScope": "Kim Cương+",
-        "queue": 1100,
-        "name": "Frontman Illaoi",
-        "tier": "D",
-        "tierSource": "editorial",
-        "playstyle": "lvl 6",
-        "dateRange": null,
-        "mayIncludeHotfix": true,
-        "updatedAt": "2026-12-19T15:29:50.885Z",
-        "isPublic": true,
-        "stats": null,
-        "metaStats": {
-          "avgPlace": 5.66,
-          "pickRate": 0.02,
-          "winRate": 5.9,
-          "top4Rate": 26.8
-        },
-        "traits": [],
-        "board": [
-          {
-            "unitId": "DA_Illaoi19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_GargoyleStoneplate",
-              "DA_SpiritVisage",
-              "DA_SpiritVisage"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Ashe19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_Deathblade",
-              "DA_GuinsoosRageblade",
-              "DA_InfinityEdge"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Seraphine19_Indie",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_BlueBuff",
-              "DA_JeweledGauntlet",
-              "DA_Morellonomicon"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Renekton19",
-            "stars": 0,
-            "isCarry": true,
-            "items": [
-              "DA_Evenshroud",
-              "DA_GargoyleStoneplate",
-              "DA_SunfireCape"
-            ],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Bard19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Braum19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          },
-          {
-            "unitId": "DA_Taric19",
-            "stars": 0,
-            "isCarry": false,
-            "items": [],
-            "boardIndex": null
-          }
-        ],
-        "carries": [
-          {
-            "unitId": "DA_Ashe19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_Deathblade",
-                "count": 379,
-                "place": 4.7,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_GuinsoosRageblade",
-                "count": 379,
-                "place": 4.7,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_InfinityEdge",
-                "count": 379,
-                "place": 4.7,
-                "top4Rate": null
-              }
-            ]
-          },
-          {
-            "unitId": "DA_Illaoi19",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_GargoyleStoneplate",
-                "count": 91,
-                "place": 4.26,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_SpiritVisage",
-                "count": 91,
-                "place": 4.26,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_SpiritVisage",
-                "count": 91,
-                "place": 4.26,
-                "top4Rate": null
-              }
-            ]
-          },
-          {
-            "unitId": "DA_Seraphine19_Indie",
-            "avgItems": null,
-            "items": [
-              {
-                "itemId": "DA_BlueBuff",
-                "count": 46,
-                "place": 3.7,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_JeweledGauntlet",
-                "count": 46,
-                "place": 3.7,
-                "top4Rate": null
-              },
-              {
-                "itemId": "DA_Morellonomicon",
-                "count": 46,
-                "place": 3.7,
-                "top4Rate": null
-              }
-            ]
-          }
-        ],
-        "recommendedAugments": [],
-        "sourceUrl": "https://www.metatft.com/comps#DA_Frontman19-DA_Illaoi19",
         "itemBasis": "popular_build"
       }
     ]
@@ -59139,14 +59139,14 @@
           "playstyle": "lvl 6",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.07,
             "pickRate": 0.44,
-            "winRate": 14.6,
-            "top4Rate": 58.8
+            "winRate": 14.7,
+            "top4Rate": 58.7
           },
           "traits": [],
           "board": [
@@ -59312,14 +59312,14 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.25,
             "pickRate": 0.52,
             "winRate": 9.6,
-            "top4Rate": 55.8
+            "top4Rate": 55.7
           },
           "traits": [],
           "board": [
@@ -59482,6 +59482,177 @@
           "itemBasis": "popular_build"
         },
         {
+          "id": "metatft-row_431022",
+          "source": "metatft",
+          "rowId": "row_431022",
+          "slug": "DA_Trickshot19-DA_Draven19",
+          "hasEmblem": false,
+          "emblemHints": [],
+          "patchId": "19.2b",
+          "rankScope": "Kim Cương+",
+          "queue": 1100,
+          "name": "Trickshot Draven",
+          "tier": "A",
+          "tierSource": "editorial",
+          "playstyle": "lvl 7",
+          "dateRange": null,
+          "mayIncludeHotfix": true,
+          "updatedAt": "2026-12-19T15:31:26.981Z",
+          "isPublic": true,
+          "stats": null,
+          "metaStats": {
+            "avgPlace": 4.32,
+            "pickRate": 0.4,
+            "winRate": 16.4,
+            "top4Rate": 52.6
+          },
+          "traits": [],
+          "board": [
+            {
+              "unitId": "DA_Draven19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_InfinityEdge",
+                "DA_SpearOfShojin",
+                "DA_StrikersFlail"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Braum19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Crownguard",
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Kaisa19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_KrakensFury",
+                "DA_LastWhisper"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Swain19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage",
+                "DA_WarmogsArmor"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Vayne19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Illaoi19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Olaf19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Draven19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_InfinityEdge",
+                  "count": 17032,
+                  "place": 3.99,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_SpearOfShojin",
+                  "count": 17032,
+                  "place": 3.99,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_StrikersFlail",
+                  "count": 17032,
+                  "place": 3.99,
+                  "top4Rate": null
+                }
+              ]
+            },
+            {
+              "unitId": "DA_Kaisa19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_GuinsoosRageblade",
+                  "count": 11300,
+                  "place": 3.83,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_KrakensFury",
+                  "count": 11300,
+                  "place": 3.83,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_LastWhisper",
+                  "count": 11300,
+                  "place": 3.83,
+                  "top4Rate": null
+                }
+              ]
+            },
+            {
+              "unitId": "DA_Braum19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_Crownguard",
+                  "count": 10525,
+                  "place": 3.78,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_GargoyleStoneplate",
+                  "count": 10525,
+                  "place": 3.78,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_SpiritVisage",
+                  "count": 10525,
+                  "place": 3.78,
+                  "top4Rate": null
+                }
+              ]
+            }
+          ],
+          "recommendedAugments": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Draven19",
+          "itemBasis": "popular_build"
+        },
+        {
           "id": "metatft-row_431013",
           "source": "metatft",
           "rowId": "row_431013",
@@ -59497,14 +59668,14 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.32,
             "pickRate": 0.61,
             "winRate": 9.7,
-            "top4Rate": 55
+            "top4Rate": 55.1
           },
           "traits": [],
           "board": [
@@ -59667,177 +59838,6 @@
           "itemBasis": "popular_build"
         },
         {
-          "id": "metatft-row_431022",
-          "source": "metatft",
-          "rowId": "row_431022",
-          "slug": "DA_Trickshot19-DA_Draven19",
-          "hasEmblem": false,
-          "emblemHints": [],
-          "patchId": "19.2b",
-          "rankScope": "Kim Cương+",
-          "queue": 1100,
-          "name": "Trickshot Draven",
-          "tier": "A",
-          "tierSource": "editorial",
-          "playstyle": "lvl 7",
-          "dateRange": null,
-          "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
-          "isPublic": true,
-          "stats": null,
-          "metaStats": {
-            "avgPlace": 4.32,
-            "pickRate": 0.4,
-            "winRate": 16.4,
-            "top4Rate": 52.5
-          },
-          "traits": [],
-          "board": [
-            {
-              "unitId": "DA_Draven19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_InfinityEdge",
-                "DA_SpearOfShojin",
-                "DA_StrikersFlail"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Braum19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_Crownguard",
-                "DA_GargoyleStoneplate",
-                "DA_SpiritVisage"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Kaisa19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_GuinsoosRageblade",
-                "DA_KrakensFury",
-                "DA_LastWhisper"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Swain19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_GargoyleStoneplate",
-                "DA_SpiritVisage",
-                "DA_WarmogsArmor"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Vayne19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Illaoi19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Olaf19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            }
-          ],
-          "carries": [
-            {
-              "unitId": "DA_Draven19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_InfinityEdge",
-                  "count": 17032,
-                  "place": 3.99,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_SpearOfShojin",
-                  "count": 17032,
-                  "place": 3.99,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_StrikersFlail",
-                  "count": 17032,
-                  "place": 3.99,
-                  "top4Rate": null
-                }
-              ]
-            },
-            {
-              "unitId": "DA_Kaisa19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_GuinsoosRageblade",
-                  "count": 11300,
-                  "place": 3.83,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_KrakensFury",
-                  "count": 11300,
-                  "place": 3.83,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_LastWhisper",
-                  "count": 11300,
-                  "place": 3.83,
-                  "top4Rate": null
-                }
-              ]
-            },
-            {
-              "unitId": "DA_Braum19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_Crownguard",
-                  "count": 10525,
-                  "place": 3.78,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_GargoyleStoneplate",
-                  "count": 10525,
-                  "place": 3.78,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_SpiritVisage",
-                  "count": 10525,
-                  "place": 3.78,
-                  "top4Rate": null
-                }
-              ]
-            }
-          ],
-          "recommendedAugments": [],
-          "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Draven19",
-          "itemBasis": "popular_build"
-        },
-        {
           "id": "metatft-row_431004",
           "source": "metatft",
           "rowId": "row_431004",
@@ -59855,13 +59855,13 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.36,
             "pickRate": 0.47,
-            "winRate": 14.5,
+            "winRate": 14.4,
             "top4Rate": 52.1
           },
           "traits": [],
@@ -60040,7 +60040,7 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
@@ -60218,7 +60218,7 @@
           "playstyle": "lvl 6",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
@@ -60394,14 +60394,14 @@
           "playstyle": "Fast 9",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 4.38,
+            "avgPlace": 4.39,
             "pickRate": 0.17,
             "winRate": 17,
-            "top4Rate": 51
+            "top4Rate": 50.9
           },
           "traits": [],
           "board": [
@@ -60581,14 +60581,14 @@
           "playstyle": "Fast 9",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.4,
             "pickRate": 0.27,
             "winRate": 14,
-            "top4Rate": 51
+            "top4Rate": 50.9
           },
           "traits": [],
           "board": [
@@ -60766,14 +60766,14 @@
           "playstyle": "Fast 9",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 4.45,
+            "avgPlace": 4.44,
             "pickRate": 0.35,
             "winRate": 13.5,
-            "top4Rate": 50
+            "top4Rate": 50.1
           },
           "traits": [],
           "board": [
@@ -60951,14 +60951,14 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.46,
             "pickRate": 0.13,
             "winRate": 9.9,
-            "top4Rate": 51.9
+            "top4Rate": 51.8
           },
           "traits": [],
           "board": [
@@ -61121,6 +61121,177 @@
           "itemBasis": "popular_build"
         },
         {
+          "id": "metatft-row_431008",
+          "source": "metatft",
+          "rowId": "row_431008",
+          "slug": "DA_Mosher19-DA_Viego19",
+          "hasEmblem": false,
+          "emblemHints": [],
+          "patchId": "19.2b",
+          "rankScope": "Kim Cương+",
+          "queue": 1100,
+          "name": "Slayer Viego",
+          "tier": "A",
+          "tierSource": "editorial",
+          "playstyle": "lvl 7",
+          "dateRange": null,
+          "mayIncludeHotfix": true,
+          "updatedAt": "2026-12-19T15:31:26.981Z",
+          "isPublic": true,
+          "stats": null,
+          "metaStats": {
+            "avgPlace": 4.47,
+            "pickRate": 0.09,
+            "winRate": 10.9,
+            "top4Rate": 51
+          },
+          "traits": [],
+          "board": [
+            {
+              "unitId": "DA_Viego19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Deathblade",
+                "DA_InfinityEdge",
+                "DA_StrikersFlail"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Amumu19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Crownguard",
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Briar19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Deathblade",
+                "DA_SteraksGage",
+                "DA_TitansResolve"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yasuo19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_HandOfJustice",
+                "DA_InfinityEdge",
+                "DA_SteraksGage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yone19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Camille19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Kayn19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Amumu19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_Crownguard",
+                  "count": 3342,
+                  "place": 4.12,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_GargoyleStoneplate",
+                  "count": 3342,
+                  "place": 4.12,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_SpiritVisage",
+                  "count": 3342,
+                  "place": 4.12,
+                  "top4Rate": null
+                }
+              ]
+            },
+            {
+              "unitId": "DA_Viego19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_Deathblade",
+                  "count": 1238,
+                  "place": 3.71,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_InfinityEdge",
+                  "count": 1238,
+                  "place": 3.71,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_StrikersFlail",
+                  "count": 1238,
+                  "place": 3.71,
+                  "top4Rate": null
+                }
+              ]
+            },
+            {
+              "unitId": "DA_Briar19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_Deathblade",
+                  "count": 1031,
+                  "place": 3.78,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_SteraksGage",
+                  "count": 1031,
+                  "place": 3.78,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_TitansResolve",
+                  "count": 1031,
+                  "place": 3.78,
+                  "top4Rate": null
+                }
+              ]
+            }
+          ],
+          "recommendedAugments": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Mosher19-DA_Viego19",
+          "itemBasis": "popular_build"
+        },
+        {
           "id": "metatft-row_431014",
           "source": "metatft",
           "rowId": "row_431014",
@@ -61138,13 +61309,13 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.47,
             "pickRate": 0.39,
-            "winRate": 9.2,
+            "winRate": 9.1,
             "top4Rate": 50.7
           },
           "traits": [],
@@ -61308,177 +61479,6 @@
           "itemBasis": "popular_build"
         },
         {
-          "id": "metatft-row_431008",
-          "source": "metatft",
-          "rowId": "row_431008",
-          "slug": "DA_Mosher19-DA_Viego19",
-          "hasEmblem": false,
-          "emblemHints": [],
-          "patchId": "19.2b",
-          "rankScope": "Kim Cương+",
-          "queue": 1100,
-          "name": "Slayer Viego",
-          "tier": "A",
-          "tierSource": "editorial",
-          "playstyle": "lvl 7",
-          "dateRange": null,
-          "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
-          "isPublic": true,
-          "stats": null,
-          "metaStats": {
-            "avgPlace": 4.47,
-            "pickRate": 0.09,
-            "winRate": 10.9,
-            "top4Rate": 51
-          },
-          "traits": [],
-          "board": [
-            {
-              "unitId": "DA_Viego19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_Deathblade",
-                "DA_InfinityEdge",
-                "DA_StrikersFlail"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Amumu19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_Crownguard",
-                "DA_GargoyleStoneplate",
-                "DA_SpiritVisage"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Briar19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_Deathblade",
-                "DA_SteraksGage",
-                "DA_TitansResolve"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Yasuo19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_HandOfJustice",
-                "DA_InfinityEdge",
-                "DA_SteraksGage"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Yone19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Camille19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Kayn19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            }
-          ],
-          "carries": [
-            {
-              "unitId": "DA_Amumu19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_Crownguard",
-                  "count": 3342,
-                  "place": 4.12,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_GargoyleStoneplate",
-                  "count": 3342,
-                  "place": 4.12,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_SpiritVisage",
-                  "count": 3342,
-                  "place": 4.12,
-                  "top4Rate": null
-                }
-              ]
-            },
-            {
-              "unitId": "DA_Viego19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_Deathblade",
-                  "count": 1238,
-                  "place": 3.71,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_InfinityEdge",
-                  "count": 1238,
-                  "place": 3.71,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_StrikersFlail",
-                  "count": 1238,
-                  "place": 3.71,
-                  "top4Rate": null
-                }
-              ]
-            },
-            {
-              "unitId": "DA_Briar19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_Deathblade",
-                  "count": 1031,
-                  "place": 3.78,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_SteraksGage",
-                  "count": 1031,
-                  "place": 3.78,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_TitansResolve",
-                  "count": 1031,
-                  "place": 3.78,
-                  "top4Rate": null
-                }
-              ]
-            }
-          ],
-          "recommendedAugments": [],
-          "sourceUrl": "https://www.metatft.com/comps#DA_Mosher19-DA_Viego19",
-          "itemBasis": "popular_build"
-        },
-        {
           "id": "metatft-row_431000",
           "source": "metatft",
           "rowId": "row_431000",
@@ -61494,14 +61494,14 @@
           "playstyle": "lvl 6",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 4.48,
+            "avgPlace": 4.47,
             "pickRate": 0.2,
             "winRate": 6.6,
-            "top4Rate": 52.1
+            "top4Rate": 52.2
           },
           "traits": [],
           "board": [
@@ -61672,13 +61672,13 @@
           "playstyle": "lvl 7",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.48,
             "pickRate": 0.14,
-            "winRate": 14.4,
+            "winRate": 14.3,
             "top4Rate": 51.2
           },
           "traits": [],
@@ -61850,14 +61850,14 @@
           "playstyle": "lvl 7",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.49,
             "pickRate": 0.07,
             "winRate": 12.9,
-            "top4Rate": 50.4
+            "top4Rate": 50.5
           },
           "traits": [],
           "board": [
@@ -62021,14 +62021,14 @@
           "playstyle": "lvl 7",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 4.51,
+            "avgPlace": 4.5,
             "pickRate": 0.04,
-            "winRate": 17.5,
-            "top4Rate": 48.5
+            "winRate": 17.8,
+            "top4Rate": 48.6
           },
           "traits": [],
           "board": [
@@ -62194,7 +62194,7 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
@@ -62379,13 +62379,13 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.55,
             "pickRate": 0.07,
-            "winRate": 14.4,
+            "winRate": 14.3,
             "top4Rate": 48
           },
           "traits": [],
@@ -62566,7 +62566,7 @@
           "playstyle": "lvl 7",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
@@ -62737,13 +62737,13 @@
           "playstyle": "Fast 9",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 4.64,
+            "avgPlace": 4.63,
             "pickRate": 0.02,
-            "winRate": 18.7,
+            "winRate": 18.6,
             "top4Rate": 45.5
           },
           "traits": [],
@@ -62889,6 +62889,177 @@
           "itemBasis": "popular_build"
         },
         {
+          "id": "metatft-row_431021",
+          "source": "metatft",
+          "rowId": "row_431021",
+          "slug": "DA_Trickshot19-DA_Draven19-DA_Braum19",
+          "hasEmblem": false,
+          "emblemHints": [],
+          "patchId": "19.2b",
+          "rankScope": "Kim Cương+",
+          "queue": 1100,
+          "name": "Trickshot Draven Braum",
+          "tier": "B",
+          "tierSource": "editorial",
+          "playstyle": "lvl 7",
+          "dateRange": null,
+          "mayIncludeHotfix": true,
+          "updatedAt": "2026-12-19T15:31:26.981Z",
+          "isPublic": true,
+          "stats": null,
+          "metaStats": {
+            "avgPlace": 4.65,
+            "pickRate": 0.07,
+            "winRate": 13.8,
+            "top4Rate": 46.5
+          },
+          "traits": [],
+          "board": [
+            {
+              "unitId": "DA_Draven19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_InfinityEdge",
+                "DA_SpearOfShojin",
+                "DA_StrikersFlail"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Braum19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Crownguard",
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Kaisa19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_KrakensFury",
+                "DA_KrakensFury"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yorick19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Crownguard",
+                "DA_GargoyleStoneplate",
+                "DA_WarmogsArmor"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Gragas19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Gnar19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Olaf19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Draven19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_InfinityEdge",
+                  "count": 2283,
+                  "place": 4.07,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_SpearOfShojin",
+                  "count": 2283,
+                  "place": 4.07,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_StrikersFlail",
+                  "count": 2283,
+                  "place": 4.07,
+                  "top4Rate": null
+                }
+              ]
+            },
+            {
+              "unitId": "DA_Braum19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_Crownguard",
+                  "count": 1885,
+                  "place": 3.93,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_GargoyleStoneplate",
+                  "count": 1885,
+                  "place": 3.93,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_SpiritVisage",
+                  "count": 1885,
+                  "place": 3.93,
+                  "top4Rate": null
+                }
+              ]
+            },
+            {
+              "unitId": "DA_Kaisa19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_GuinsoosRageblade",
+                  "count": 267,
+                  "place": 3.71,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_KrakensFury",
+                  "count": 267,
+                  "place": 3.71,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_KrakensFury",
+                  "count": 267,
+                  "place": 3.71,
+                  "top4Rate": null
+                }
+              ]
+            }
+          ],
+          "recommendedAugments": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Draven19-DA_Braum19",
+          "itemBasis": "popular_build"
+        },
+        {
           "id": "metatft-row_431031",
           "source": "metatft",
           "rowId": "row_431031",
@@ -62906,7 +63077,7 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
@@ -63076,177 +63247,6 @@
           "itemBasis": "popular_build"
         },
         {
-          "id": "metatft-row_431021",
-          "source": "metatft",
-          "rowId": "row_431021",
-          "slug": "DA_Trickshot19-DA_Draven19-DA_Braum19",
-          "hasEmblem": false,
-          "emblemHints": [],
-          "patchId": "19.2b",
-          "rankScope": "Kim Cương+",
-          "queue": 1100,
-          "name": "Trickshot Draven Braum",
-          "tier": "B",
-          "tierSource": "editorial",
-          "playstyle": "lvl 7",
-          "dateRange": null,
-          "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
-          "isPublic": true,
-          "stats": null,
-          "metaStats": {
-            "avgPlace": 4.65,
-            "pickRate": 0.07,
-            "winRate": 13.8,
-            "top4Rate": 46.5
-          },
-          "traits": [],
-          "board": [
-            {
-              "unitId": "DA_Draven19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_InfinityEdge",
-                "DA_SpearOfShojin",
-                "DA_StrikersFlail"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Braum19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_Crownguard",
-                "DA_GargoyleStoneplate",
-                "DA_SpiritVisage"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Kaisa19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_GuinsoosRageblade",
-                "DA_KrakensFury",
-                "DA_KrakensFury"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Yorick19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_Crownguard",
-                "DA_GargoyleStoneplate",
-                "DA_WarmogsArmor"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Gragas19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Gnar19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Olaf19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            }
-          ],
-          "carries": [
-            {
-              "unitId": "DA_Draven19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_InfinityEdge",
-                  "count": 2283,
-                  "place": 4.07,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_SpearOfShojin",
-                  "count": 2283,
-                  "place": 4.07,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_StrikersFlail",
-                  "count": 2283,
-                  "place": 4.07,
-                  "top4Rate": null
-                }
-              ]
-            },
-            {
-              "unitId": "DA_Braum19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_Crownguard",
-                  "count": 1885,
-                  "place": 3.93,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_GargoyleStoneplate",
-                  "count": 1885,
-                  "place": 3.93,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_SpiritVisage",
-                  "count": 1885,
-                  "place": 3.93,
-                  "top4Rate": null
-                }
-              ]
-            },
-            {
-              "unitId": "DA_Kaisa19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_GuinsoosRageblade",
-                  "count": 267,
-                  "place": 3.71,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_KrakensFury",
-                  "count": 267,
-                  "place": 3.71,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_KrakensFury",
-                  "count": 267,
-                  "place": 3.71,
-                  "top4Rate": null
-                }
-              ]
-            }
-          ],
-          "recommendedAugments": [],
-          "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Draven19-DA_Braum19",
-          "itemBasis": "popular_build"
-        },
-        {
           "id": "metatft-row_431009",
           "source": "metatft",
           "rowId": "row_431009",
@@ -63262,7 +63262,7 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
@@ -63440,14 +63440,14 @@
           "playstyle": "Fast 9",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.76,
             "pickRate": 0.03,
-            "winRate": 16.7,
-            "top4Rate": 44.3
+            "winRate": 16.9,
+            "top4Rate": 44.2
           },
           "traits": [],
           "board": [
@@ -63627,14 +63627,14 @@
           "playstyle": "Fast 9",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.79,
             "pickRate": 0.02,
-            "winRate": 10,
-            "top4Rate": 44.2
+            "winRate": 9.9,
+            "top4Rate": 44.3
           },
           "traits": [],
           "board": [
@@ -63812,14 +63812,14 @@
           "playstyle": "Fast 9",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 4.82,
+            "avgPlace": 4.81,
             "pickRate": 0.02,
-            "winRate": 10.2,
-            "top4Rate": 44.7
+            "winRate": 10.4,
+            "top4Rate": 44.9
           },
           "traits": [],
           "board": [
@@ -63997,13 +63997,13 @@
           "playstyle": "lvl 5",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.85,
             "pickRate": 0.13,
-            "winRate": 14.4,
+            "winRate": 14.5,
             "top4Rate": 42.9
           },
           "traits": [],
@@ -64160,6 +64160,184 @@
           "itemBasis": "popular_build"
         },
         {
+          "id": "metatft-row_431048",
+          "source": "metatft",
+          "rowId": "row_431048",
+          "slug": "DA_Renegade19-DA_Graves19",
+          "hasEmblem": false,
+          "emblemHints": [],
+          "patchId": "19.2b",
+          "rankScope": "Kim Cương+",
+          "queue": 1100,
+          "name": "Renegade Graves",
+          "tier": "C",
+          "tierSource": "editorial",
+          "playstyle": "Fast 8",
+          "dateRange": null,
+          "mayIncludeHotfix": true,
+          "updatedAt": "2026-12-19T15:31:26.981Z",
+          "isPublic": true,
+          "stats": null,
+          "metaStats": {
+            "avgPlace": 4.85,
+            "pickRate": 0.01,
+            "winRate": 7.4,
+            "top4Rate": 45.9
+          },
+          "traits": [],
+          "board": [
+            {
+              "unitId": "DA_Graves19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_EdgeOfNight",
+                "DA_HandOfJustice",
+                "DA_InfinityEdge"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Aurora19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_ArchangelsStaff",
+                "DA_JeweledGauntlet",
+                "DA_NashorsTooth"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Zac19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_DragonsClaw",
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Pyke19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_EdgeOfNight",
+                "DA_HandOfJustice",
+                "DA_SteraksGage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yorick19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Evelynn19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Samira19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Taric19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Graves19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_EdgeOfNight",
+                  "count": 41,
+                  "place": 4.37,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_HandOfJustice",
+                  "count": 41,
+                  "place": 4.37,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_InfinityEdge",
+                  "count": 41,
+                  "place": 4.37,
+                  "top4Rate": null
+                }
+              ]
+            },
+            {
+              "unitId": "DA_Pyke19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_EdgeOfNight",
+                  "count": 20,
+                  "place": 3.65,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_HandOfJustice",
+                  "count": 20,
+                  "place": 3.65,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_SteraksGage",
+                  "count": 20,
+                  "place": 3.65,
+                  "top4Rate": null
+                }
+              ]
+            },
+            {
+              "unitId": "DA_Aurora19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_ArchangelsStaff",
+                  "count": 10,
+                  "place": 3.4,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_JeweledGauntlet",
+                  "count": 10,
+                  "place": 3.4,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_NashorsTooth",
+                  "count": 10,
+                  "place": 3.4,
+                  "top4Rate": null
+                }
+              ]
+            }
+          ],
+          "recommendedAugments": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Renegade19-DA_Graves19",
+          "itemBasis": "popular_build"
+        },
+        {
           "id": "metatft-row_431041",
           "source": "metatft",
           "rowId": "row_431041",
@@ -64175,14 +64353,14 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 4.85,
+            "avgPlace": 4.86,
             "pickRate": 0.04,
             "winRate": 9,
-            "top4Rate": 42.6
+            "top4Rate": 42.5
           },
           "traits": [],
           "board": [
@@ -64345,184 +64523,6 @@
           "itemBasis": "popular_build"
         },
         {
-          "id": "metatft-row_431048",
-          "source": "metatft",
-          "rowId": "row_431048",
-          "slug": "DA_Renegade19-DA_Graves19",
-          "hasEmblem": false,
-          "emblemHints": [],
-          "patchId": "19.2b",
-          "rankScope": "Kim Cương+",
-          "queue": 1100,
-          "name": "Renegade Graves",
-          "tier": "C",
-          "tierSource": "editorial",
-          "playstyle": "Fast 8",
-          "dateRange": null,
-          "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
-          "isPublic": true,
-          "stats": null,
-          "metaStats": {
-            "avgPlace": 4.86,
-            "pickRate": 0.01,
-            "winRate": 7.1,
-            "top4Rate": 45.6
-          },
-          "traits": [],
-          "board": [
-            {
-              "unitId": "DA_Graves19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_EdgeOfNight",
-                "DA_HandOfJustice",
-                "DA_InfinityEdge"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Aurora19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_ArchangelsStaff",
-                "DA_JeweledGauntlet",
-                "DA_NashorsTooth"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Zac19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_DragonsClaw",
-                "DA_GargoyleStoneplate",
-                "DA_SpiritVisage"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Pyke19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_EdgeOfNight",
-                "DA_HandOfJustice",
-                "DA_SteraksGage"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Yorick19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Evelynn19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Samira19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Taric19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            }
-          ],
-          "carries": [
-            {
-              "unitId": "DA_Graves19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_EdgeOfNight",
-                  "count": 41,
-                  "place": 4.37,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_HandOfJustice",
-                  "count": 41,
-                  "place": 4.37,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_InfinityEdge",
-                  "count": 41,
-                  "place": 4.37,
-                  "top4Rate": null
-                }
-              ]
-            },
-            {
-              "unitId": "DA_Pyke19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_EdgeOfNight",
-                  "count": 20,
-                  "place": 3.65,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_HandOfJustice",
-                  "count": 20,
-                  "place": 3.65,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_SteraksGage",
-                  "count": 20,
-                  "place": 3.65,
-                  "top4Rate": null
-                }
-              ]
-            },
-            {
-              "unitId": "DA_Aurora19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_ArchangelsStaff",
-                  "count": 10,
-                  "place": 3.4,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_JeweledGauntlet",
-                  "count": 10,
-                  "place": 3.4,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_NashorsTooth",
-                  "count": 10,
-                  "place": 3.4,
-                  "top4Rate": null
-                }
-              ]
-            }
-          ],
-          "recommendedAugments": [],
-          "sourceUrl": "https://www.metatft.com/comps#DA_Renegade19-DA_Graves19",
-          "itemBasis": "popular_build"
-        },
-        {
           "id": "metatft-row_431056",
           "source": "metatft",
           "rowId": "row_431056",
@@ -64540,14 +64540,14 @@
           "playstyle": "Fast 9",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.92,
             "pickRate": 0.26,
             "winRate": 16.5,
-            "top4Rate": 41.4
+            "top4Rate": 41.3
           },
           "traits": [],
           "board": [
@@ -64725,14 +64725,14 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.94,
             "pickRate": 0.33,
             "winRate": 9.3,
-            "top4Rate": 41.1
+            "top4Rate": 41.2
           },
           "traits": [],
           "board": [
@@ -64910,14 +64910,14 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 4.95,
+            "avgPlace": 4.97,
             "pickRate": 0.02,
-            "winRate": 5.8,
-            "top4Rate": 41.6
+            "winRate": 5.7,
+            "top4Rate": 41.4
           },
           "traits": [],
           "board": [
@@ -65088,13 +65088,13 @@
           "playstyle": "Fast 9",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 4.98,
             "pickRate": 0.03,
-            "winRate": 14.3,
+            "winRate": 14.2,
             "top4Rate": 39.5
           },
           "traits": [],
@@ -65276,14 +65276,14 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 4.99,
+            "avgPlace": 5,
             "pickRate": 0.02,
             "winRate": 7.5,
-            "top4Rate": 41.3
+            "top4Rate": 41.2
           },
           "traits": [],
           "board": [
@@ -65461,14 +65461,14 @@
           "playstyle": "Fast 9",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
             "avgPlace": 5.07,
             "pickRate": 0.02,
-            "winRate": 14,
-            "top4Rate": 38.8
+            "winRate": 13.9,
+            "top4Rate": 38.7
           },
           "traits": [],
           "board": [
@@ -65646,14 +65646,14 @@
           "playstyle": "lvl 6",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 5.32,
+            "avgPlace": 5.3,
             "pickRate": 0.01,
-            "winRate": 8,
-            "top4Rate": 36.6
+            "winRate": 7.9,
+            "top4Rate": 37.1
           },
           "traits": [],
           "board": [
@@ -65824,14 +65824,14 @@
           "playstyle": "lvl 6",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 5.4,
+            "avgPlace": 5.38,
             "pickRate": 0.01,
-            "winRate": 5.4,
-            "top4Rate": 33.5
+            "winRate": 5.7,
+            "top4Rate": 33.8
           },
           "traits": [],
           "board": [
@@ -66002,14 +66002,14 @@
           "playstyle": "Fast 8",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 5.41,
+            "avgPlace": 5.39,
             "pickRate": 0.01,
-            "winRate": 8.8,
-            "top4Rate": 34.4
+            "winRate": 9,
+            "top4Rate": 34.6
           },
           "traits": [],
           "board": [
@@ -66182,14 +66182,14 @@
           "playstyle": "lvl 7",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 5.44,
+            "avgPlace": 5.43,
             "pickRate": 0.01,
-            "winRate": 6.7,
-            "top4Rate": 31.2
+            "winRate": 6.9,
+            "top4Rate": 31.3
           },
           "traits": [],
           "board": [
@@ -66360,14 +66360,14 @@
           "playstyle": "Fast 9",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 5.49,
+            "avgPlace": 5.5,
             "pickRate": 0.02,
             "winRate": 11,
-            "top4Rate": 30.5
+            "top4Rate": 30.4
           },
           "traits": [],
           "board": [
@@ -66498,6 +66498,177 @@
           "itemBasis": "popular_build"
         },
         {
+          "id": "metatft-row_431039",
+          "source": "metatft",
+          "rowId": "row_431039",
+          "slug": "DA_Frontman19-DA_Illaoi19",
+          "hasEmblem": false,
+          "emblemHints": [],
+          "patchId": "19.2b",
+          "rankScope": "Kim Cương+",
+          "queue": 1100,
+          "name": "Frontman Illaoi",
+          "tier": "D",
+          "tierSource": "editorial",
+          "playstyle": "lvl 6",
+          "dateRange": null,
+          "mayIncludeHotfix": true,
+          "updatedAt": "2026-12-19T15:31:26.981Z",
+          "isPublic": true,
+          "stats": null,
+          "metaStats": {
+            "avgPlace": 5.65,
+            "pickRate": 0.02,
+            "winRate": 6.1,
+            "top4Rate": 27.1
+          },
+          "traits": [],
+          "board": [
+            {
+              "unitId": "DA_Illaoi19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage",
+                "DA_SpiritVisage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Ashe19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Deathblade",
+                "DA_GuinsoosRageblade",
+                "DA_InfinityEdge"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Seraphine19_Indie",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_BlueBuff",
+                "DA_JeweledGauntlet",
+                "DA_Morellonomicon"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Renekton19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Evenshroud",
+                "DA_GargoyleStoneplate",
+                "DA_SunfireCape"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Bard19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Braum19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Taric19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Ashe19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_Deathblade",
+                  "count": 379,
+                  "place": 4.7,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_GuinsoosRageblade",
+                  "count": 379,
+                  "place": 4.7,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_InfinityEdge",
+                  "count": 379,
+                  "place": 4.7,
+                  "top4Rate": null
+                }
+              ]
+            },
+            {
+              "unitId": "DA_Illaoi19",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_GargoyleStoneplate",
+                  "count": 91,
+                  "place": 4.26,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_SpiritVisage",
+                  "count": 91,
+                  "place": 4.26,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_SpiritVisage",
+                  "count": 91,
+                  "place": 4.26,
+                  "top4Rate": null
+                }
+              ]
+            },
+            {
+              "unitId": "DA_Seraphine19_Indie",
+              "avgItems": null,
+              "items": [
+                {
+                  "itemId": "DA_BlueBuff",
+                  "count": 46,
+                  "place": 3.7,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_JeweledGauntlet",
+                  "count": 46,
+                  "place": 3.7,
+                  "top4Rate": null
+                },
+                {
+                  "itemId": "DA_Morellonomicon",
+                  "count": 46,
+                  "place": 3.7,
+                  "top4Rate": null
+                }
+              ]
+            }
+          ],
+          "recommendedAugments": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Frontman19-DA_Illaoi19",
+          "itemBasis": "popular_build"
+        },
+        {
           "id": "metatft-row_431067",
           "source": "metatft",
           "rowId": "row_431067",
@@ -66515,14 +66686,14 @@
           "playstyle": "Standard",
           "dateRange": null,
           "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
+          "updatedAt": "2026-12-19T15:31:26.981Z",
           "isPublic": true,
           "stats": null,
           "metaStats": {
-            "avgPlace": 5.64,
+            "avgPlace": 5.65,
             "pickRate": 0.03,
-            "winRate": 7.2,
-            "top4Rate": 27.1
+            "winRate": 7.1,
+            "top4Rate": 27.3
           },
           "traits": [],
           "board": [
@@ -66678,177 +66849,6 @@
           ],
           "recommendedAugments": [],
           "sourceUrl": "https://www.metatft.com/comps#DA_Jazz19-DA_Galio19",
-          "itemBasis": "popular_build"
-        },
-        {
-          "id": "metatft-row_431039",
-          "source": "metatft",
-          "rowId": "row_431039",
-          "slug": "DA_Frontman19-DA_Illaoi19",
-          "hasEmblem": false,
-          "emblemHints": [],
-          "patchId": "19.2b",
-          "rankScope": "Kim Cương+",
-          "queue": 1100,
-          "name": "Frontman Illaoi",
-          "tier": "D",
-          "tierSource": "editorial",
-          "playstyle": "lvl 6",
-          "dateRange": null,
-          "mayIncludeHotfix": true,
-          "updatedAt": "2026-12-19T15:29:50.885Z",
-          "isPublic": true,
-          "stats": null,
-          "metaStats": {
-            "avgPlace": 5.66,
-            "pickRate": 0.02,
-            "winRate": 5.9,
-            "top4Rate": 26.8
-          },
-          "traits": [],
-          "board": [
-            {
-              "unitId": "DA_Illaoi19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_GargoyleStoneplate",
-                "DA_SpiritVisage",
-                "DA_SpiritVisage"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Ashe19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_Deathblade",
-                "DA_GuinsoosRageblade",
-                "DA_InfinityEdge"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Seraphine19_Indie",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_BlueBuff",
-                "DA_JeweledGauntlet",
-                "DA_Morellonomicon"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Renekton19",
-              "stars": 0,
-              "isCarry": true,
-              "items": [
-                "DA_Evenshroud",
-                "DA_GargoyleStoneplate",
-                "DA_SunfireCape"
-              ],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Bard19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Braum19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            },
-            {
-              "unitId": "DA_Taric19",
-              "stars": 0,
-              "isCarry": false,
-              "items": [],
-              "boardIndex": null
-            }
-          ],
-          "carries": [
-            {
-              "unitId": "DA_Ashe19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_Deathblade",
-                  "count": 379,
-                  "place": 4.7,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_GuinsoosRageblade",
-                  "count": 379,
-                  "place": 4.7,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_InfinityEdge",
-                  "count": 379,
-                  "place": 4.7,
-                  "top4Rate": null
-                }
-              ]
-            },
-            {
-              "unitId": "DA_Illaoi19",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_GargoyleStoneplate",
-                  "count": 91,
-                  "place": 4.26,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_SpiritVisage",
-                  "count": 91,
-                  "place": 4.26,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_SpiritVisage",
-                  "count": 91,
-                  "place": 4.26,
-                  "top4Rate": null
-                }
-              ]
-            },
-            {
-              "unitId": "DA_Seraphine19_Indie",
-              "avgItems": null,
-              "items": [
-                {
-                  "itemId": "DA_BlueBuff",
-                  "count": 46,
-                  "place": 3.7,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_JeweledGauntlet",
-                  "count": 46,
-                  "place": 3.7,
-                  "top4Rate": null
-                },
-                {
-                  "itemId": "DA_Morellonomicon",
-                  "count": 46,
-                  "place": 3.7,
-                  "top4Rate": null
-                }
-              ]
-            }
-          ],
-          "recommendedAugments": [],
-          "sourceUrl": "https://www.metatft.com/comps#DA_Frontman19-DA_Illaoi19",
           "itemBasis": "popular_build"
         }
       ]

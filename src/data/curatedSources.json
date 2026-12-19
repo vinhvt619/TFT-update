@@ -1,6 +1,6 @@
 {
   "meta": {
-    "consensusCapturedAt": "2026-12-19T15:29:50.885Z",
+    "consensusCapturedAt": "2026-12-19T15:31:26.981Z",
     "tftAcademy": {
       "name": "TFTAcademy",
       "url": "https://tftacademy.com/tierlist/comps",
@@ -19,7 +19,7 @@
       "url": "https://www.metatft.com/comps",
       "patch": "19.2b",
       "scope": "Kim Cương+ · Xếp hạng · 3 ngày gần nhất (40.392 đội hình)",
-      "capturedAt": "2026-12-19T15:29:50.885Z"
+      "capturedAt": "2026-12-19T15:31:26.981Z"
     }
   },
   "enrichments": [
@@ -128,13 +128,13 @@
         "tier": "S",
         "avgPlace": 4.07,
         "pickRate": 0.44,
-        "winRate": 14.6,
+        "winRate": 14.7,
         "playstyleLabel": "lvl 6",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T15:29:50.885Z",
+        "capturedAt": "2026-12-19T15:31:26.981Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "Không Ấn (7 tướng cốt lõi, không có Aurora)"
       },
@@ -305,7 +305,7 @@
       "metaTft": {
         "title": "Gu Feng Xayah",
         "tier": "A",
-        "avgPlace": 4.38,
+        "avgPlace": 4.39,
         "pickRate": 0.17,
         "winRate": 17,
         "playstyleLabel": "Fast 9",
@@ -313,7 +313,7 @@
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T15:29:50.885Z",
+        "capturedAt": "2026-12-19T15:31:26.981Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "8/8 tướng cốt lõi + Dr. Mundo ở cấp 9"
       },
@@ -619,13 +619,13 @@
         "tier": "A",
         "avgPlace": 4.48,
         "pickRate": 0.14,
-        "winRate": 14.4,
+        "winRate": 14.3,
         "playstyleLabel": "lvl 7",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T15:29:50.885Z",
+        "capturedAt": "2026-12-19T15:31:26.981Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_TrueDamage19-DA_Senna19",
         "matchNote": "Khớp đúng 8/8 tướng (không Ấn)"
       },
@@ -691,15 +691,15 @@
       "metaTft": {
         "title": "Heartsteel Ezreal",
         "tier": "D",
-        "avgPlace": 5.4,
+        "avgPlace": 5.38,
         "pickRate": 0.01,
-        "winRate": 5.4,
+        "winRate": 5.7,
         "playstyleLabel": "lvl 6",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T15:29:50.885Z",
+        "capturedAt": "2026-12-19T15:31:26.981Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Heartsteel19-DA_Ezreal19",
         "matchNote": "Khớp đúng 8/8 tướng (không Ấn)"
       },
@@ -730,13 +730,13 @@
         "tier": "C",
         "avgPlace": 4.85,
         "pickRate": 0.13,
-        "winRate": 14.4,
+        "winRate": 14.5,
         "playstyleLabel": "lvl 5",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T15:29:50.885Z",
+        "capturedAt": "2026-12-19T15:31:26.981Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_GlitterBomb19-DA_Kobuko19",
         "matchNote": "Khớp 7/8 tướng cốt lõi (không Ấn)"
       },
