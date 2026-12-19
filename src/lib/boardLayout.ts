@@ -76,17 +76,29 @@ function addObject(placed: PlacedUnit[], id: string, cell: Pick<PlacedUnit, 'row
   });
 }
 
-export function buildBoardLayout(comp: CompEntry): { placed: PlacedUnit[]; exact: boolean } {
-  const positions = comp.board.map((unit) => unit.boardIndex);
-  const exact = positions.length > 0 &&
+function hasExactPositions(board: CompBoardUnit[]): boolean {
+  const positions = board.map((unit) => unit.boardIndex);
+  return positions.length > 0 &&
     positions.every((index) => typeof index === 'number' && Number.isInteger(index) && index >= 0 && index < 28) &&
     new Set(positions).size === positions.length;
+}
+
+export function buildBoardLayout(comp: CompEntry, baseBoard?: CompBoardUnit[]): { placed: PlacedUnit[]; exact: boolean } {
+  const exact = hasExactPositions(comp.board);
   const placed = exact ? comp.board.map((unit) => unitAtIndex(unit, unit.boardIndex!)) : [];
   const carries = new Set(comp.carries.slice(0, 3).map((c) => c.unitId));
   const isCarry = (unit: CompBoardUnit) => unit.isCarry || carries.has(unit.unitId);
 
   if (!exact) {
-    const ordered = [...comp.board].filter((u) => !isBoardObject(u.unitId)).sort((a, b) =>
+    if (baseBoard && hasExactPositions(baseBoard)) {
+      const units = new Map(comp.board.map((unit) => [unit.unitId, unit]));
+      for (const base of baseBoard) {
+        const unit = units.get(base.unitId) ?? (isBoardObject(base.unitId) ? base : null);
+        if (unit) placed.push(unitAtIndex(unit, base.boardIndex!));
+      }
+    }
+    const alreadyPlaced = new Set(placed.map(({ unit }) => unit.unitId));
+    const ordered = comp.board.filter((u) => !isBoardObject(u.unitId) && !alreadyPlaced.has(u.unitId)).sort((a, b) =>
       Number(isCarry(b)) - Number(isCarry(a)) || b.items.length - a.items.length);
     for (const unit of ordered) {
       const primary = suggestedRow(unit, isCarry(unit));

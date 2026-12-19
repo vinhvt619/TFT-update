@@ -1096,6 +1096,7 @@ export function applyMetaTftUpdate(prevCurated, liveEntries, livePatchId, captur
     const exactMatches = candidates.filter((c) => {
       if (c.patchId !== mt.patchId) return false;
       if (!isMetaTftEmblemCompatible(c, mt)) return false;
+      if (mt.levelUpUnitId && !c.board.some((unit) => unit.unitId === mt.levelUpUnitId)) return false;
       const core = enrich.expectedCoreUnits || [];
       if (core.length === 0) return true;
       const unitSet = new Set(c.board.map((u) => u.unitId));

@@ -589,6 +589,9 @@ function CompCard({
                 </span>
               )}
               {tierEv.isSituational && <span className="badge badge-purple">Tình huống / Điều kiện riêng</span>}
+              {card.metaTft?.levelUpUnitId && card.sourceBoards.metatft && matchesCompPatch(card.metaTft.patchId, activePatch.id, true) && (
+                <span className="badge badge-info">Cấp 9 thêm {snapshot.dictionaries.champions[card.metaTft.levelUpUnitId]?.nameVi ?? card.metaTft.levelUpUnitId}</span>
+              )}
               {!isReference && ev.rankedSourceCount === 0 && !ev.hasSituationalAcademy && (
                 <span className="badge">
                   {matchesCompPatch(card.tacticsTools?.patchId, activePatch.id, true) ? 'Chưa xếp hạng · Số liệu Tactics.Tools' : 'Chưa xếp hạng'}

@@ -9,6 +9,7 @@ interface HexBoardProps {
   comp: CompEntry;
   snapshot: TftSnapshot;
   onSelectChampion: (unitId: string) => void;
+  levelUp?: { baseBoard: CompEntry['board']; unitName: string };
 }
 
 const ROW_LABELS = [
@@ -62,11 +63,13 @@ function buildPositioningGuidance(
   return tips;
 }
 
-export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
-  const { placed, exact } = useMemo(() => buildBoardLayout(comp), [comp]);
+export function HexBoard({ comp, snapshot, onSelectChampion, levelUp }: HexBoardProps) {
+  const { placed, exact } = useMemo(() => buildBoardLayout(comp, levelUp?.baseBoard), [comp, levelUp?.baseBoard]);
   const isSuggested = !exact;
   const hasSuggestedObjects = placed.some((p) => p.suggestedObject);
-  const reason = exact
+  const reason = levelUp
+    ? `Giữ khung cấp 8 và thêm ${levelUp.unitName}. Trang bị theo bộ mẫu MetaTFT.`
+    : exact
     ? 'Hàng 1 gần phía đối thủ; hàng 4 gần phía người chơi.'
     : 'Chống chịu đứng trước, chủ lực cận chiến né ô nhận sát thương đầu, chủ lực tầm xa đứng sau.';
 
@@ -106,11 +109,13 @@ export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
           </h3>
           <p className="hex-board-reason">
             {reason}
-            {itemBasisNote ? ` ${itemBasisNote}` : ''}
+            {itemBasisNote && !levelUp ? ` ${itemBasisNote}` : ''}
           </p>
         </div>
         <span className={isSuggested ? 'source-label is-suggested' : 'source-label is-exact'}>
-          {isSuggested ? `Gợi ý xếp cờ · ${sourceName} ${comp.patchId} (không kèm tọa độ)` : `Tọa độ tướng · ${sourceName} ${comp.patchId}${hasSuggestedObjects ? ' · Ô đạo cụ bổ sung có chấm vàng' : ''}`}
+            {levelUp
+              ? `Vị trí gốc từ TFTAcademy · Ô ${levelUp.unitName} là gợi ý`
+              : isSuggested ? `Gợi ý xếp cờ · ${sourceName} ${comp.patchId} (không kèm tọa độ)` : `Tọa độ tướng · ${sourceName} ${comp.patchId}${hasSuggestedObjects ? ' · Ô đạo cụ bổ sung có chấm vàng' : ''}`}
         </span>
       </div>
 
