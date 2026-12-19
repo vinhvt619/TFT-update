@@ -2,8 +2,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  applyMetaTftUpdate,
+  applyTftFlexUpdate,
   assertValid,
   auditCuratedEnrichments,
+  buildMetaTftEntries,
+  buildTftFlexEntries,
   classifyItemCategory,
   discoverDdragonVersion,
   extractSvelteKitPatch,
@@ -13,7 +17,6 @@ import {
   KNOWN_TT_PATCH_CODES,
   parseTftFlexHtml,
   preserveVerifiedTtLinks,
-  applyTftFlexUpdate,
   stripVolatileCuratedFields,
   stripVolatileSnapshotFields,
   transformTacticsTools,
@@ -21,6 +24,7 @@ import {
   validateDictionaries,
   validateMetaTftProbe,
 } from './lib/refresh-core.mjs';
+import { extractMetaTftDom, findChromeBinary } from './lib/metatft-dom.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -811,41 +815,104 @@ async function main() {
     sourceReports.push({ name: 'Riot Patch Notes', status: err.code || 'failed', detail: `Preserved last-known-good (${err.message})` });
   }
 
-  // 5. TFT Flex (curated slugs ONLY — never imports rejected emblem variants)
+  // 5. TFT Flex (discover ALL live SSR rows into snapshot.comps.tftFlex + update verified curated slugs on same patch)
   try {
     const flexHtml = await fetchText(URLS.tftFlexMeta);
     const parsedFlex = parseTftFlexHtml(flexHtml);
-    const applied = applyTftFlexUpdate(nextCurated, parsedFlex);
-    nextCurated = applied.curated;
-    if (!applied.needsReview) anyAutomatedSucceeded = true;
-    else {
-      for (const reason of applied.reviewReasons) discoveryNotes.push(reason);
+    const liveFlexEntries = buildTftFlexEntries(parsedFlex, nextSnapshot.dictionaries.champions);
+    assertValid(
+      liveFlexEntries.length >= 20 && liveFlexEntries.length === parsedFlex.totalSlugs,
+      `TFT Flex partial/truncated output rejected (${liveFlexEntries.length} built vs ${parsedFlex.totalSlugs} HTML slugs)`,
+      'needs_review',
+    );
+    const prevFlexUpdated = prevSnapshot.comps.tftFlex?.[0]?.updatedAt ?? null;
+    if (isOlderThanExisting(parsedFlex.latestUpdatedAt, prevFlexUpdated)) {
+      sourceReports.push({
+        name: 'TFT Flex',
+        status: 'needs_review',
+        detail: `Ignored older upstream TFT Flex payload (${parsedFlex.latestUpdatedAt} < saved ${prevFlexUpdated}); preserved last-known-good.`,
+      });
+    } else {
+      nextSnapshot.comps.tftFlex = liveFlexEntries;
+      anyAutomatedSucceeded = true;
+      const applied = applyTftFlexUpdate(nextCurated, parsedFlex);
+      nextCurated = applied.curated;
+      if (applied.needsReview) {
+        for (const reason of applied.reviewReasons) discoveryNotes.push(reason);
+      }
+      const changeSummary =
+        applied.changes.length > 0
+          ? `; curated changed: ${applied.changes.map((c) => `${c.slug} ${c.fromTier}->${c.toTier}`).join(', ')}`
+          : '; curated tiers unchanged';
+      sourceReports.push({
+        name: 'TFT Flex',
+        status: applied.needsReview ? 'needs_review' : 'ok',
+        detail: `patch=${parsedFlex.patchId}, ${liveFlexEntries.length} live rows stored, ${applied.updatedCount} curated fingerprint-verified${changeSummary}`,
+      });
     }
-    const changeSummary =
-      applied.changes.length > 0
-        ? `; changed: ${applied.changes.map((c) => `${c.slug} ${c.fromTier}->${c.toTier}`).join(', ')}`
-        : '; tiers unchanged';
-    sourceReports.push({
-      name: 'TFT Flex',
-      status: applied.needsReview ? 'needs_review' : 'ok',
-      detail: `patch=${parsedFlex.patchId}, ${parsedFlex.totalSlugs} live slugs, ${applied.updatedCount} curated fingerprint-verified${changeSummary}`,
-    });
   } catch (err) {
     sourceReports.push({ name: 'TFT Flex', status: err.code || 'failed', detail: `Preserved last-known-good (${err.message})` });
   }
 
-  // 6. MetaTFT (live probe only — preserves verified curated entries because public API omits tier letters)
+  // 6. MetaTFT (bounded headless Chrome DOM extraction for exact Diamond+ / Ranked / Last 3 Days; safe fallback to JSON probe & dated manual entries)
   try {
-    const compsData = await fetchJson(URLS.metaTftCompsData);
-    const cid = compsData?.cluster_id;
-    const statsUrl = `${URLS.metaTftCompsStatsBase}?queue=1100&patch=current&days=3&rank=DIAMOND,MASTER,GRANDMASTER,CHALLENGER&permit_filter_adjustment=false&cluster_id=${encodeURIComponent(cid)}`;
-    const compsStats = await fetchJson(statsUrl);
-    const probe = validateMetaTftProbe(compsData, compsStats);
-    sourceReports.push({
-      name: 'MetaTFT',
-      status: 'manual_review_required',
-      detail: `Live probe OK: patch=${probe.resolvedPatch}, cluster_id=${probe.clusterId}, ${probe.clusterCount} clusters, sample=${probe.sampleSize?.toLocaleString('en-US') ?? '—'}, updated=${probe.updatedAt}. ${probe.reason}`,
-    });
+    let domHandled = false;
+    if (process.env.SKIP_METATFT_DOM !== '1' && findChromeBinary()) {
+      try {
+        const dom = await extractMetaTftDom({ url: 'https://www.metatft.com/comps', timeoutMs: 45000 });
+        if (!dom.validation?.ok) {
+          throw Object.assign(
+            new Error(`MetaTFT DOM validation failed: ${(dom.validation?.errors || []).join('; ')}`),
+            { code: 'needs_review' },
+          );
+        }
+        const liveMetaEntries = buildMetaTftEntries(dom, nextSnapshot.dictionaries.champions, runAt);
+        assertValid(
+          liveMetaEntries.length >= 20 && liveMetaEntries.length === dom.rows.length,
+          `MetaTFT partial DOM output rejected (${liveMetaEntries.length} built vs ${dom.rows.length} rendered rows)`,
+          'needs_review',
+        );
+        // Preserve previous updatedAt on identical semantic rows to avoid timestamp churn
+        const prevMetaRows = (prevSnapshot.comps.metaTft || []).map(({ updatedAt, ...rest }) => rest);
+        const nextMetaRows = liveMetaEntries.map(({ updatedAt, ...rest }) => rest);
+        if (JSON.stringify(prevMetaRows) === JSON.stringify(nextMetaRows) && prevSnapshot.comps.metaTft?.length) {
+          nextSnapshot.comps.metaTft = prevSnapshot.comps.metaTft;
+        } else {
+          nextSnapshot.comps.metaTft = liveMetaEntries;
+        }
+        const appliedMeta = applyMetaTftUpdate(nextCurated, liveMetaEntries, dom.patchId, runAt);
+        nextCurated = appliedMeta.curated;
+        if (appliedMeta.needsReview) {
+          for (const reason of appliedMeta.reviewReasons) discoveryNotes.push(reason);
+        }
+        anyAutomatedSucceeded = true;
+        const metaChanges =
+          appliedMeta.changes.length > 0
+            ? `; curated changed: ${appliedMeta.changes.map((c) => `${c.title} ${c.fromTier}->${c.toTier}`).join(', ')}`
+            : '; curated tiers unchanged';
+        sourceReports.push({
+          name: 'MetaTFT',
+          status: appliedMeta.needsReview ? 'needs_review' : 'ok',
+          detail: `DOM Diamond+ Last 3 Days patch=${dom.patchId}, ${liveMetaEntries.length} live rows (0 placeholders, analyzed=${dom.compsAnalyzed?.toLocaleString('en-US') ?? '—'}), ${appliedMeta.updatedCount} curated exact-verified${metaChanges}`,
+        });
+        domHandled = true;
+      } catch (domErr) {
+        discoveryNotes.push(`MetaTFT headless DOM fallback to JSON probe: ${domErr.message}`);
+      }
+    }
+
+    if (!domHandled) {
+      const compsData = await fetchJson(URLS.metaTftCompsData);
+      const cid = compsData?.cluster_id;
+      const statsUrl = `${URLS.metaTftCompsStatsBase}?queue=1100&patch=current&days=3&rank=DIAMOND,MASTER,GRANDMASTER,CHALLENGER&permit_filter_adjustment=false&cluster_id=${encodeURIComponent(cid)}`;
+      const compsStats = await fetchJson(statsUrl);
+      const probe = validateMetaTftProbe(compsData, compsStats);
+      sourceReports.push({
+        name: 'MetaTFT',
+        status: 'manual_review_required',
+        detail: `Live JSON probe OK: patch=${probe.resolvedPatch}, cluster_id=${probe.clusterId}, ${probe.clusterCount} clusters, sample=${probe.sampleSize?.toLocaleString('en-US') ?? '—'}, updated=${probe.updatedAt}. Preserved last-known-good MetaTFT rows/curated references.`,
+      });
+    }
   } catch (err) {
     sourceReports.push({ name: 'MetaTFT', status: err.code || 'failed', detail: `Preserved last-known-good (${err.message})` });
   }

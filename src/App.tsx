@@ -109,7 +109,7 @@ export function App() {
       home: 'ĐTCL Meta · Mùa 19 Nhạc Hội Muôn Màu',
       compare: `So sánh ${fromPatch.shortLabel} → ${toPatch.shortLabel} · ĐTCL Meta 19`,
       comps: 'Đội hình & Xếp cờ · ĐTCL Meta 19',
-      compDetail: `${activeCompId ? (snapshot.comps.tacticsTools.find((c) => c.id === activeCompId)?.name ?? snapshot.comps.tftAcademy.find((c) => c.id === activeCompId)?.name ?? 'Chi tiết đội hình') : 'Chi tiết đội hình'} · ĐTCL Meta 19`,
+      compDetail: `${activeCompId ? (snapshot.comps.tacticsTools.find((c) => c.id === activeCompId)?.name ?? snapshot.comps.tftAcademy.find((c) => c.id === activeCompId)?.name ?? (snapshot.comps.tftFlex ?? []).find((c) => c.id === activeCompId)?.name ?? (snapshot.comps.metaTft ?? []).find((c) => c.id === activeCompId)?.name ?? 'Chi tiết đội hình') : 'Chi tiết đội hình'} · ĐTCL Meta 19`,
       augments: 'Lõi nâng cấp · ĐTCL Meta 19',
       items: 'Trang bị · ĐTCL Meta 19',
       champions: 'Đồ theo tướng · ĐTCL Meta 19',
@@ -191,7 +191,7 @@ export function App() {
           <>
             <SubpageContextBar
               title="Đội hình & cách xếp cờ"
-              desc="Gộp chung 4 nguồn (Tactics.Tools, TFTAcademy, TFT Flex, MetaTFT) trên một danh sách thống nhất kèm bàn cờ 4×7 và thay đổi Riot."
+              desc="Xếp hạng từ 3 nguồn (TFTAcademy, TFT Flex, MetaTFT), kèm số liệu bổ sung Tactics.Tools, bàn cờ 4×7 và thay đổi Riot."
             />
             <CompsView
               snapshot={snapshot}

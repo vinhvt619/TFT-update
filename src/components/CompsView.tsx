@@ -178,15 +178,15 @@ export function CompsView({
     let ac = 0;
     let fx = 0;
     let mt = 0;
-    for (const c of unifiedComps) {
-      if (c.sourcesCount >= 2) multi++;
+    for (const { card: c, eval: ev } of evaluatedCards) {
+      if (ev.rankedSourceCount >= 2) multi++;
       if (c.tacticsTools) tt++;
       if (c.tftAcademy) ac++;
       if (c.tftFlex) fx++;
       if (c.metaTft) mt++;
     }
     return { multi, tt, ac, fx, mt };
-  }, [unifiedComps]);
+  }, [evaluatedCards]);
 
   const allStyles = useMemo(() => {
     const s = new Set<string>();
@@ -198,8 +198,8 @@ export function CompsView({
 
   const filtered = useMemo(() => {
     return evaluatedCards
-      .filter(({ card }) => {
-        if (sourceFilter === 'multi' && card.sourcesCount < 2) return false;
+      .filter(({ card, eval: ev }) => {
+        if (sourceFilter === 'multi' && ev.rankedSourceCount < 2) return false;
         if (
           sourceFilter !== 'all' &&
           sourceFilter !== 'multi' &&
@@ -207,7 +207,7 @@ export function CompsView({
         ) {
           return false;
         }
-        if (tierFilter !== 'all' && !cardMatchesTierFilter(card, tierFilter, sourceFilter)) {
+        if (tierFilter !== 'all' && !cardMatchesTierFilter(card, tierFilter, sourceFilter, toPatch.id, ev)) {
           return false;
         }
         if (styleFilter !== 'all' && card.playstyle !== styleFilter) return false;
@@ -252,25 +252,24 @@ export function CompsView({
         if (sortKey === 'name') {
           return a.card.name.localeCompare(b.card.name, 'vi');
         }
-        // Default: conservative 4-source evidence order (no Academy/TT priority, no raw Avg Place fallback)
+        // Default: strict 3-source aggregate tier (Tactics.Tools stats never affect combined order)
         return compareCardsDefault(a, b, sourceFilter);
       });
-  }, [evaluatedCards, sourceFilter, tierFilter, styleFilter, onlyAffected, query, sortKey, changesByUnitId, changesByTraitId, snapshot.dictionaries]);
+  }, [evaluatedCards, sourceFilter, tierFilter, styleFilter, onlyAffected, query, sortKey, toPatch.id, changesByUnitId, changesByTraitId, snapshot.dictionaries]);
 
   const isCombinedSourceMode = sourceFilter === 'all' || sourceFilter === 'multi';
-  const tierOptionLabel = (t: 'S' | 'A' | 'B' | 'C' | 'D') =>
-    isCombinedSourceMode ? `Có nguồn xếp ${t}` : `Hạng ${t}`;
+  const tierOptionLabel = (t: 'S' | 'A' | 'B' | 'C' | 'D') => `Hạng ${t}`;
 
   const tierFilterLabel =
     sourceFilter === 'tactics_tools'
-      ? 'Hạng (TT)'
+      ? 'Không xếp phiếu S–D (TT)'
       : sourceFilter === 'tftacademy'
         ? 'Hạng (Academy)'
         : sourceFilter === 'tftflex'
           ? 'Hạng (Flex)'
           : sourceFilter === 'metatft'
             ? 'Hạng (MetaTFT)'
-            : 'Tất cả hạng (4 nguồn)';
+            : 'Tất cả hạng (3 nguồn)';
 
   const rangeLabel =
     mode === 'same'
@@ -289,6 +288,10 @@ export function CompsView({
     return sm === em ? `${Number(sd)}–${Number(ed)}/${Number(em)}` : `${Number(sd)}/${Number(sm)}–${Number(ed)}/${Number(em)}`;
   }, [snapshot.comps.tacticsTools]);
   const acPatch = snapshot.editorialTiers192.compsPatch ?? MANUAL_SOURCES_META.tftAcademy.patch;
+  const flexPatch = snapshot.comps.tftFlex?.[0]?.patchId ?? MANUAL_SOURCES_META.tftFlex.patch;
+  const metaPatch = snapshot.comps.metaTft?.[0]?.patchId ?? MANUAL_SOURCES_META.metaTft.patch;
+  const metaUpdatedAt = snapshot.comps.metaTft?.[0]?.updatedAt ?? MANUAL_SOURCES_META.metaTft.capturedAt;
+  const hasLiveMetaDom = (snapshot.comps.metaTft?.length ?? 0) >= 20;
 
   return (
     <div>
@@ -301,8 +304,8 @@ export function CompsView({
                 <>
                   <strong>Bản 19.2b (Hotfix 18/12):</strong>{' '}
                   {acPatch === '19.2b' ? 'TFTAcademy và MetaTFT đã phản ánh bản ' : 'MetaTFT phản ánh bản '}
-                  <strong>19.2b</strong> (MetaTFT chụp thủ công {formatDateVi(MANUAL_SOURCES_META.metaTft.capturedAt)}).{' '}
-                  Các nguồn <strong>TFT Flex</strong> ({MANUAL_SOURCES_META.tftFlex.patch}) và <strong>Tactics.Tools</strong> (mã 16250{ttDateRangeLabel ? `, ${ttDateRangeLabel}` : ''}) là <strong>tham khảo 19.2</strong>, kết hợp ghi chú Riot trong khoảng <strong>{rangeLabel}</strong>.
+                  <strong>{metaPatch}</strong> ({hasLiveMetaDom ? 'DOM tự động' : 'chụp thủ công'} {formatDateVi(metaUpdatedAt)}).{' '}
+                  Các nguồn <strong>TFT Flex</strong> ({flexPatch}) và <strong>Tactics.Tools</strong> (mã 16250{ttDateRangeLabel ? `, ${ttDateRangeLabel}` : ''}) là <strong>tham khảo {snapshot.comps.tacticsTools?.[0]?.patchId ?? '19.2'}</strong>, kết hợp ghi chú Riot trong khoảng <strong>{rangeLabel}</strong>.
                 </>
               ) : (
                 <>
@@ -342,31 +345,38 @@ export function CompsView({
           value={sourceFilter}
           onChange={(e) => setSourceFilter(e.target.value as SourceFilter)}
         >
-          <option value="all">Tất cả nguồn ({unifiedComps.length})</option>
-          <option value="multi">Đa nguồn ≥ 2 ({sourceCounts.multi})</option>
-          <option value="tactics_tools">Tactics.Tools ({sourceCounts.tt})</option>
+          <option value="all">Tất cả đội hình ({unifiedComps.length})</option>
+          <option value="multi">Đa nguồn xếp hạng ≥ 2 ({sourceCounts.multi})</option>
           <option value="tftacademy">TFTAcademy ({sourceCounts.ac})</option>
           <option value="tftflex">TFT Flex ({sourceCounts.fx})</option>
           <option value="metatft">MetaTFT ({sourceCounts.mt})</option>
+          <option value="tactics_tools">Có số liệu Tactics.Tools ({sourceCounts.tt})</option>
         </select>
         <select
           className="control-select toolbar-select"
           aria-label="Lọc theo hạng đội hình"
           title={
-            isCombinedSourceMode
-              ? 'Lọc đội hình có ít nhất một nguồn xếp hạng tương ứng (S–D) hoặc xếp X tình huống'
-              : 'Lọc theo đúng hạng của nguồn đang chọn'
+            sourceFilter === 'tactics_tools'
+              ? 'Tactics.Tools chỉ là số liệu tham khảo — không xếp phiếu hạng S–D'
+              : isCombinedSourceMode
+                ? 'Lọc theo hạng tổng hợp 3 nguồn (TFTAcademy · TFT Flex · MetaTFT)'
+                : 'Lọc theo đúng hạng của nguồn đang chọn'
           }
           value={tierFilter}
           onChange={(e) => setTierFilter(e.target.value as 'all' | AcademyTier)}
         >
           <option value="all">{tierFilterLabel}</option>
-          <option value="S">{tierOptionLabel('S')}</option>
-          <option value="A">{tierOptionLabel('A')}</option>
-          <option value="B">{tierOptionLabel('B')}</option>
-          <option value="C">{tierOptionLabel('C')}</option>
-          <option value="D">{tierOptionLabel('D')}</option>
-          <option value="X">X (Tình huống)</option>
+          {sourceFilter !== 'tactics_tools' && (
+            <>
+              <option value="S">{tierOptionLabel('S')}</option>
+              <option value="A">{tierOptionLabel('A')}</option>
+              <option value="B">{tierOptionLabel('B')}</option>
+              <option value="C">{tierOptionLabel('C')}</option>
+              <option value="D">{tierOptionLabel('D')}</option>
+              <option value="X">X (Tình huống)</option>
+            </>
+          )}
+          <option value="unranked">Chưa xếp hạng</option>
         </select>
         <select
           className="control-select toolbar-select"
@@ -387,11 +397,11 @@ export function CompsView({
           value={sortKey}
           onChange={(e) => setSortKey(e.target.value as SortKey)}
         >
-          <option value="default">Sắp xếp: Đa nguồn &amp; Hạng</option>
-          <option value="tt_place">Sắp xếp: TT Hạng TB</option>
-          <option value="meta_place">Sắp xếp: MetaTFT Hạng TB</option>
+          <option value="default">Sắp xếp: Hạng 3 nguồn</option>
           <option value="academy_tier">Sắp xếp: TFTAcademy hạng</option>
           <option value="flex_tier">Sắp xếp: TFT Flex hạng</option>
+          <option value="tt_place">Sắp xếp: TT Hạng TB (số liệu)</option>
+          <option value="meta_place">Sắp xếp: MetaTFT Hạng TB</option>
           <option value="name">Sắp xếp: Tên A–Z</option>
         </select>
         <button
@@ -410,32 +420,35 @@ export function CompsView({
       <div className="section-subhead unified-subhead">
         <h2>
           <Layers size={18} color="var(--gold-bright)" aria-hidden="true" />
-          Danh sách đội hình tổng hợp (4 nguồn)
+          Danh sách đội hình theo 3 nguồn xếp hạng
         </h2>
         <span className="badge badge-gold">
-          {sourceCounts.multi} thẻ đa nguồn · {unifiedComps.length} đội hình duy nhất (gộp từ 52 mục)
+          {sourceCounts.multi} thẻ đa nguồn · {unifiedComps.length} đội hình ({sourceCounts.ac} Academy · {sourceCounts.fx} Flex · {sourceCounts.mt} MetaTFT · {sourceCounts.tt} số liệu TT)
         </span>
       </div>
 
       <details className="unified-help-details">
         <summary>
-          Phạm vi 4 nguồn &amp; quy tắc gộp (ảnh chụp {formatDateVi(MANUAL_SOURCES_META.consensusCapturedAt)})
+          Quy tắc xếp hạng 3 nguồn &amp; khám phá tự động (ảnh chụp {formatDateVi(MANUAL_SOURCES_META.consensusCapturedAt)})
         </summary>
         <ul>
           <li>
-            <strong>Tactics.Tools ({sourceCounts.tt} cụm)</strong>: số liệu Kim Cương+ bản 19.2 (mã <span className="mono">16250</span>, {formatNumberVi(snapshot.comps.totalGames192)} trận{ttDateRangeLabel ? `, gộp ${ttDateRangeLabel}` : ''} có thể lẫn hotfix 19.2b, cập nhật {ttLastUpdated ? formatDateVi(ttLastUpdated) : '—'}).
+            <strong>3 nguồn tính phiếu hạng:</strong>{' '}
+            <strong>TFTAcademy ({sourceCounts.ac}, {acPatch})</strong> · <strong>TFT Flex ({sourceCounts.fx}, {flexPatch})</strong> · <strong>MetaTFT ({sourceCounts.mt}, {metaPatch}{hasLiveMetaDom ? ` · tự động DOM KC+ 3 ngày` : ` · tham khảo thủ công`})</strong>.
           </li>
           <li>
-            <strong>TFTAcademy ({sourceCounts.ac} đội hình, {acPatch})</strong> &amp; <strong>TFT Flex ({sourceCounts.fx} đối chiếu chọn lọc, {MANUAL_SOURCES_META.tftFlex.patch})</strong>: hạng biên tập (không kèm số trận). Hạng <strong>X</strong> giữ nguyên nhãn tình huống, không tính phiếu hạng.
+            <strong>Quy tắc 1 chữ hạng minh bạch:</strong> đủ 3 phiếu lấy <strong>trung vị</strong> (VD: <span className="mono">S/A/B → A</span>); có 2 phiếu lấy <strong>mức thấp hơn</strong> (VD: <span className="mono">A/B → B</span>); có 1 phiếu giữ <strong>đúng hạng công bố</strong> kèm nhãn <span className="mono">1/3</span>. Hạng <strong>X</strong> là tình huống/điều kiện riêng (không tính phiếu).
           </li>
           <li>
-            <strong>MetaTFT ({sourceCounts.mt} đối chiếu chọn lọc, {MANUAL_SOURCES_META.metaTft.patch})</strong>: xếp hạng Kim Cương+ 3 ngày gần nhất, <em>cập nhật thủ công ngày {formatDateVi(MANUAL_SOURCES_META.metaTft.capturedAt)}</em> (có thể trễ hơn nguồn tự động). <strong>Không cộng gộp số trận</strong> và không lấy trung bình Hạng TB giữa Tactics.Tools và MetaTFT.
+            <strong>Tactics.Tools ({sourceCounts.tt} cụm số liệu, bản 19.2 · mã <span className="mono">16250</span>, {formatNumberVi(snapshot.comps.totalGames192)} trận{ttDateRangeLabel ? `, ${ttDateRangeLabel}` : ''}, cập nhật {ttLastUpdated ? formatDateVi(ttLastUpdated) : '—'})</strong>: chỉ hiển thị <em>số liệu bổ sung</em> (Hạng TB, Top 4%, Top 1%, số trận và sắp xếp tùy chọn) — <strong>không tính phiếu hạng S–D</strong>. Cụm chưa khớp nguồn xếp hạng nằm phía dưới với nhãn <em>Chưa xếp hạng · Số liệu Tactics.Tools</em>.
           </li>
           <li>
-            4 cụm Tactics.Tools khớp chính xác <span className="mono">equivalentCompId</span> đã gộp vào thẻ TFTAcademy tương ứng. <strong>Hitmaker Xayah &amp; Ngộ Không</strong> (TT) được giữ tách riêng khỏi <strong>BEAST Gu Feng (X)</strong>. Các biến thể Ấn (<span className="mono">Slayer Emblem</span>, <span className="mono">K/DA Emblem</span>...) không tính chung phiếu.
+            <strong>Khám phá đội hình mới:</strong> mọi đội hình công khai mới trên TFTAcademy, TFT Flex SSR và MetaTFT DOM Kim Cương+ đều tự hiển thị thành thẻ độc lập (không giới hạn số lượng, không tự gộp mờ, giữ nguyên biến thể Ấn). Thẻ Flex/MetaTFT độc lập chỉ hiển thị tướng đã xác thực từ nguồn, không bịa sao hay tọa độ bàn cờ 4×7. Khi nguồn đổi bản vá hoặc đổi chủ lực/Ấn, phiếu cũ sẽ tự tạm giữ (<em>Cần đối chiếu lại</em>) để tránh trộn dữ liệu lệch bản.
           </li>
           <li>
-            <strong>Huy hiệu hạng &amp; thứ tự mặc định</strong>: khi xem <em>Tất cả nguồn</em> / <em>Đa nguồn</em>, huy hiệu hiển thị <strong>khoảng hạng tham khảo</strong> từ tất cả nguồn xếp hạng khớp (VD: <span className="mono">A–S</span>; hạng <strong>X</strong> không tính vào S–D). Thứ tự mặc định ưu tiên đội hình đa nguồn, sau đó theo <strong>mức hạng thấp nhất → cao nhất → số nguồn xếp hạng → tên A–Z</strong> (không trộn Hạng TB giữa TT và MetaTFT). Bộ lọc hạng sẽ khớp bất kỳ nguồn nào xếp mức đó. Khi chọn 1 nguồn riêng, huy hiệu, lọc và thứ tự chỉ dùng đúng nguồn đó.
+            <strong>Phạm vi MetaTFT:</strong> {hasLiveMetaDom
+              ? <>đã tự động đọc bảng công khai Kim Cương+ 3 ngày gần nhất (cập nhật {formatDateVi(metaUpdatedAt)}, không sao chép công thức tính điểm hay đăng nhập). Nếu trình duyệt headless không khả dụng hoặc không xác minh đủ bộ lọc <span className="mono">Diamond+</span>, hệ thống tự quay về dữ liệu tốt gần nhất.</>
+              : <>API JSON công khai không trả chữ hạng S/A/B/C/D; các đối chiếu đã xác minh được giữ nguyên ngày chụp ({formatDateVi(metaUpdatedAt)}) làm tham khảo.</>}
           </li>
         </ul>
       </details>
@@ -545,14 +558,15 @@ function CompCard({
   const hasNotes = Boolean(
     card.conditionNote || card.proRefNote || card.rejectedVariants.length > 0 || card.heldReferences.length > 0,
   );
-  const showSourcesStrip = card.sourcesCount >= 2 || hasNotes || ev.status === 'reference_only';
+  const showSourcesStrip =
+    card.votingSourceCount >= 2 || card.tacticsTools !== null || hasNotes || ev.status === 'reference_only';
 
   return (
     <article className={`comp-card ${hasQuantitative ? 'is-stats' : ''}`}>
       <div className="comp-head">
         <div className="comp-title-block">
           <span
-            className={`tier-pill ${tierEv.subLabel ? 'is-range' : ''} ${tierClass(tierEv.lowTier)}`}
+            className={`tier-pill ${tierEv.subLabel ? 'is-range' : ''} ${tierClass(tierEv.aggregateTier ?? tierEv.lowTier)}`}
             title={tierEv.tooltip}
             aria-label={tierEv.tooltip}
           >
@@ -565,14 +579,14 @@ function CompCard({
               {card.aliasVi && <span className="comp-alias"> · {card.aliasVi}</span>}
             </h3>
             <div className="comp-tags">
-              {card.sourcesCount >= 2 && (
+              {ev.rankedSourceCount >= 2 && (
                 <span className={statusBadgeClass(ev.status)}>
-                  {STATUS_LABELS[ev.status]} · {card.sourcesCount}/4 nguồn
+                  {STATUS_LABELS[ev.status]} · {ev.rankedSourceCount}/3 phiếu
                 </span>
               )}
-              {isCombinedMode(sourceFilter) && tierEv.isRange && (
+              {isCombinedMode(sourceFilter) && tierEv.rangeLabel && (
                 <span className="badge" title={tierEv.tooltip}>
-                  Khoảng hạng tham khảo ({tierEv.rankedCount} nguồn)
+                  Khoảng: {tierEv.rangeLabel}
                 </span>
               )}
               {card.heldReferences.length > 0 && (
@@ -580,16 +594,27 @@ function CompCard({
                   Cần đối chiếu lại
                 </span>
               )}
+              {card.hasEmblem && <span className="badge badge-purple">Biến thể có Ấn</span>}
               {isReference && (
                 <span className="badge badge-warn">
-                  Tham khảo {card.tftAcademy?.patchId ?? card.tacticsTools?.patchId ?? '19.2'}
+                  Tham khảo {card.tftAcademy?.patchId ?? card.tftFlex?.patchId ?? card.metaTft?.patchId ?? card.tacticsTools?.patchId ?? snapshot.editorialTiers192.compsPatch ?? toPatch.shortLabel}
                 </span>
               )}
               {tierEv.isSituational && <span className="badge badge-purple">Tình huống / Điều kiện riêng</span>}
-              {tierEv.lowTier === 'unranked' && <span className="badge">Chưa xếp hạng</span>}
+              {ev.rankedSourceCount === 0 && !ev.hasSituationalAcademy && (
+                <span className="badge">
+                  {card.tacticsTools ? 'Chưa xếp hạng · Số liệu Tactics.Tools' : 'Chưa xếp hạng'}
+                </span>
+              )}
               <span className="badge">{card.playstyle}</span>
               <span className="badge">
-                {card.boardSource === 'tftacademy' ? 'Bàn cờ: TFTAcademy' : 'Gợi ý xếp cờ: Tactics.Tools'}
+                {card.boardSource === 'tftacademy'
+                  ? 'Bàn cờ: TFTAcademy'
+                  : card.boardSource === 'tftflex'
+                    ? `Nguồn: TFT Flex (${card.board.length} tướng)`
+                    : card.boardSource === 'metatft'
+                      ? `Nguồn: MetaTFT (${card.board.length} tướng)`
+                      : 'Gợi ý xếp cờ: Tactics.Tools'}
               </span>
               <a
                 href={detailHref}
@@ -601,7 +626,11 @@ function CompCard({
                 }}
               >
                 <LayoutGrid size={12} aria-hidden="true" />
-                {card.hasExactBoard ? 'Cách xếp đội hình' : 'Gợi ý xếp cờ'}
+                {card.hasExactBoard
+                  ? 'Cách xếp đội hình'
+                  : card.boardSource === 'tftflex' || card.boardSource === 'metatft'
+                    ? 'Xem chi tiết nguồn'
+                    : 'Gợi ý xếp cờ'}
                 <ArrowRight size={12} aria-hidden="true" />
               </a>
             </div>
@@ -653,26 +682,10 @@ function CompCard({
         )}
       </div>
 
-      {/* Compact 4-source evidence bar (multi-source cards or cards with conditions/variant notes) */}
+      {/* Compact 3-source voting evidence + Tactics.Tools supplementary stats bar */}
       {showSourcesStrip && (
-        <div className="comp-sources-strip" aria-label="Đối chiếu 4 nguồn">
+        <div className="comp-sources-strip" aria-label="Đối chiếu 3 nguồn xếp hạng và số liệu">
           <div className="comp-sources-chips">
-            {card.tacticsTools && (
-              <a
-                href={card.tacticsTools.sourceUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="comp-src-chip"
-                title={`Tactics.Tools ${card.tacticsTools.patchId} (16250 · Kim Cương+ · ${formatNumberVi(card.tacticsTools.games)} trận)`}
-              >
-                <span className={`tier-pill is-xs ${tierClass(card.tacticsTools.tier)}`}>
-                  {card.tacticsTools.tier}
-                </span>
-                <span className="comp-src-name">Tactics.Tools</span>
-                <span className="mono comp-src-meta">{formatPlace(card.tacticsTools.avgPlace)} · {card.tacticsTools.patchId}</span>
-                <ExternalLink size={10} aria-hidden="true" />
-              </a>
-            )}
             {card.tftAcademy && (
               <a
                 href={card.tftAcademy.sourceUrl}
@@ -713,7 +726,7 @@ function CompCard({
                 target="_blank"
                 rel="noreferrer"
                 className="comp-src-chip"
-                title={`MetaTFT ${card.metaTft.patchId} (Kim Cương+ · 3 ngày): ${card.metaTft.title} — Pick ${card.metaTft.pickRate.toFixed(2)}, Top 1 ${formatPercent(card.metaTft.winRate)}`}
+                title={`MetaTFT ${card.metaTft.patchId} (Kim Cương+ · 3 ngày · chụp thủ công ${formatDateVi(card.metaTft.capturedAt)}): ${card.metaTft.title}`}
               >
                 <span className={`tier-pill is-xs ${tierClass(card.metaTft.tier)}`}>
                   {card.metaTft.tier}
@@ -723,7 +736,20 @@ function CompCard({
                 <ExternalLink size={10} aria-hidden="true" />
               </a>
             )}
-            {card.sourcesCount >= 2 && (
+            {card.tacticsTools && (
+              <a
+                href={card.tacticsTools.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="comp-src-chip"
+                title={`Số liệu bổ sung Tactics.Tools ${card.tacticsTools.patchId} (16250 · Kim Cương+ · ${formatNumberVi(card.tacticsTools.games)} trận) — không tính phiếu hạng`}
+              >
+                <span className="comp-src-name">Tactics.Tools (số liệu)</span>
+                <span className="mono comp-src-meta">{formatPlace(card.tacticsTools.avgPlace)} · {card.tacticsTools.patchId}</span>
+                <ExternalLink size={10} aria-hidden="true" />
+              </a>
+            )}
+            {ev.rankedSourceCount >= 2 && (
               <span className="comp-sources-reason">{ev.reason}</span>
             )}
           </div>
@@ -875,7 +901,7 @@ function CompCard({
               onClick={() => onSelectChampion(u.unitId)}
               aria-label={`Xem trang bị cho ${label}`}
             >
-              <ChampionAvatar id={u.unitId} champ={champ} stars={u.stars} />
+              <ChampionAvatar id={u.unitId} champ={champ} stars={u.stars >= 3 ? u.stars : undefined} />
               <span className="unit-name">{label}</span>
               {u.items.length > 0 && (
                 <span className="unit-mini-items">

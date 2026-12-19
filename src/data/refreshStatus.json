@@ -1,7 +1,7 @@
 {
-  "runAt": "2026-12-19T11:37:19.384Z",
+  "runAt": "2026-12-19T12:31:16.469Z",
   "snapshotChanged": true,
-  "curatedChanged": false,
+  "curatedChanged": true,
   "anyAutomatedSucceeded": true,
   "sources": [
     {
@@ -12,12 +12,12 @@
     {
       "name": "TFTAcademy",
       "status": "ok",
-      "detail": "patch=19.2b, 48 active comps (excluded 8), 125 items, 333 augments"
+      "detail": "patch=19.2b, 48 active comps (excluded 8), 125 items, 334 augments"
     },
     {
       "name": "Tactics.Tools",
       "status": "ok",
-      "detail": "19.1d(16243) -> 19.2(16250), 242,828 games, 5 comps, updated 2026-12-19T10:44:08.000Z"
+      "detail": "19.1d(16243) -> 19.2(16250), 246,561 games, 5 comps, updated 2026-12-19T11:45:51.000Z"
     },
     {
       "name": "Riot Patch Notes",
@@ -27,12 +27,12 @@
     {
       "name": "TFT Flex",
       "status": "ok",
-      "detail": "patch=19.2, 37 live slugs, 9 curated fingerprint-verified; tiers unchanged"
+      "detail": "patch=19.2, 37 live rows stored, 9 curated fingerprint-verified; curated tiers unchanged"
     },
     {
       "name": "MetaTFT",
-      "status": "manual_review_required",
-      "detail": "Live probe OK: patch=19.2b, cluster_id=431, 68 clusters, sample=138,912, updated=2026-12-19T11:37:24.146Z. MetaTFT public JSON omits client-computed S/A/B/C/D tier letters; curated MetaTFT entries preserved pending manual review."
+      "status": "ok",
+      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 43 live rows (0 placeholders, analyzed=148,000), 7 curated exact-verified; curated changed: Bodyguard Jax A->A, Juggernaut Vayne A->A, Renegade Qiyana S->S, Trickshot Draven A->A, Swiftstriker Kayle S->S, Renegade Aurora A->A, Gu Feng Xayah A->A"
     }
   ],
   "discoveryNotes": []
