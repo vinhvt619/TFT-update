@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-19T11:37:19.384Z",
+  "runAt": "2026-12-19T11:51:56.327Z",
   "snapshotChanged": true,
   "curatedChanged": false,
   "anyAutomatedSucceeded": true,
@@ -32,7 +32,7 @@
     {
       "name": "MetaTFT",
       "status": "manual_review_required",
-      "detail": "Live probe OK: patch=19.2b, cluster_id=431, 68 clusters, sample=138,912, updated=2026-12-19T11:37:24.146Z. MetaTFT public JSON omits client-computed S/A/B/C/D tier letters; curated MetaTFT entries preserved pending manual review."
+      "detail": "Live probe OK: patch=19.2b, cluster_id=431, 68 clusters, sample=141,408, updated=2026-12-19T11:51:59.746Z. MetaTFT public JSON omits client-computed S/A/B/C/D tier letters; curated MetaTFT entries preserved pending manual review."
     }
   ],
   "discoveryNotes": []
