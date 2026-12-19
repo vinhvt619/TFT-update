@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type {
   AugmentDictEntry,
+  BoardObjectDictEntry,
   ChampionDictEntry,
   ItemDictEntry,
   TraitDictEntry,
@@ -48,7 +49,7 @@ export function ChampionAvatar({
           {getInitials(name)}
         </span>
       )}
-      {stars && stars >= 3 && (
+      {typeof stars === 'number' && stars >= 3 && (
         <span className="unit-stars" aria-label="3 sao">
           ★3
         </span>
@@ -153,5 +154,45 @@ export function TraitIcon({
       style={{ width: 16, height: 16, objectFit: 'contain', display: 'block', flexShrink: 0 }}
       onError={() => setFailed(true)}
     />
+  );
+}
+
+export function BoardObjectIcon({
+  obj,
+  id,
+  size = 'md',
+}: {
+  obj?: BoardObjectDictEntry;
+  id: string;
+  size?: 'sm' | 'md' | 'lg';
+}) {
+  const [failed, setFailed] = useState(false);
+  const name = obj?.nameVi || id.replace(/^TFT19_|^DA_|19$/g, '');
+  const kind = obj?.kind || 'Vật thể / đạo cụ bàn cờ';
+  const sizeClass = size === 'sm' ? 'is-sm' : size === 'lg' ? 'is-lg' : '';
+
+  return (
+    <span
+      className={`champ-frame board-obj-frame ${sizeClass}`}
+      title={`${name} — ${kind} (không phải tướng)`}
+      aria-label={`${name} (${kind})`}
+    >
+      {obj?.iconUrl && !failed ? (
+        <img
+          src={obj.iconUrl}
+          alt={name}
+          loading="lazy"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <span
+          className="icon-fallback"
+          style={{ width: '100%', height: '100%', border: 0 }}
+          aria-label={`${name} (${kind})`}
+        >
+          VT
+        </span>
+      )}
+    </span>
   );
 }

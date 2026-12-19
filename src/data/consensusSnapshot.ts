@@ -19,6 +19,8 @@ export interface TftFlexSourceEntry {
   expectedCarry?: string;
 }
 
+export type EmblemPolicy = 'forbid' | 'optional_emblem' | 'required_emblem';
+
 export interface MetaTftSourceEntry {
   title: string;
   tier: SourceTier;
@@ -33,6 +35,8 @@ export interface MetaTftSourceEntry {
   capturedAt: string;
   sourceUrl: string;
   matchNote: string;
+  emblemPolicy?: EmblemPolicy;
+  allowedEmblemIds?: string[];
 }
 
 export interface RejectedVariant {
