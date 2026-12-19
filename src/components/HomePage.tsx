@@ -4,11 +4,15 @@ import {
   formatDateVi,
   formatPercent,
   formatPlace,
-  TIER_SHORT_LABELS,
 } from '../lib/compare';
 import { buildHref, isPlainLeftClick, type RoutePage } from '../lib/router';
 import { COMP_ENRICHMENTS } from '../data/consensusSnapshot';
-import { buildUnifiedComps } from '../lib/consensus';
+import {
+  buildUnifiedComps,
+  compareCardsDefault,
+  evaluateUnifiedConsensus,
+  getCardTierEvidence,
+} from '../lib/consensus';
 import { ChampionAvatar } from './EntityIcons';
 import { PatchChangeLine } from './PatchChangeLine';
 
@@ -59,11 +63,12 @@ export function HomePage({
     .filter((c) => c.patchId === '19.2' && c.targetName === 'Lulu')
     .slice(0, 1);
 
-  const featuredTt = snapshot.comps.tacticsTools.slice(0, 3);
-  const featuredEditorial = snapshot.comps.tftAcademy
-    .filter((c) => c.tier === 'S' || c.tier === 'A')
-    .slice(0, 4);
-  const unifiedCompsCount = buildUnifiedComps(snapshot, COMP_ENRICHMENTS).length;
+  const allUnified = buildUnifiedComps(snapshot, COMP_ENRICHMENTS);
+  const unifiedCompsCount = allUnified.length;
+  const featuredCards = allUnified
+    .map((card) => ({ card, eval: evaluateUnifiedConsensus(card, toPatch.id) }))
+    .sort((a, b) => compareCardsDefault(a, b, 'all'))
+    .slice(0, 6);
 
   const directoryItems: Array<{ page: RoutePage; title: string; meta: string; desc: string }> = [
     {
@@ -76,7 +81,7 @@ export function HomePage({
       page: 'comps',
       title: 'Đội hình & xếp cờ',
       meta: `${unifiedCompsCount} đội hình`,
-      desc: 'Gộp 4 nguồn (Tactics.Tools, TFTAcademy, TFT Flex, MetaTFT) kèm bàn cờ 4×7 và đồ chủ lực.',
+      desc: 'Xếp hạng 3 nguồn (TFTAcademy, TFT Flex, MetaTFT), kèm số liệu Tactics.Tools, bàn cờ 4×7 và đồ chủ lực.',
     },
     {
       page: 'augments',
@@ -200,69 +205,69 @@ export function HomePage({
 
         <div className="home-panel">
           <div className="home-section-head">
-            <h2>Đội hình nổi bật 19.2</h2>
+            <h2>Đội hình nổi bật (3 nguồn)</h2>
             <a {...linkTo('comps')} className="text-link-btn">
               Tất cả ({unifiedCompsCount}) <ArrowRight size={13} aria-hidden="true" />
             </a>
           </div>
           <div className="featured-comp-rows">
-            {featuredTt.map((comp) => (
-              <a
-                key={comp.id}
-                {...linkTo('compDetail', comp.id)}
-                className="featured-comp-row"
-              >
-                <span className={`tier-pill is-sm tier-${comp.tier}`}>
-                  {TIER_SHORT_LABELS[comp.tier]}
-                </span>
-                <div className="featured-comp-avatars">
-                  {comp.carries.slice(0, 2).map((c) => (
-                    <ChampionAvatar
-                      key={c.unitId}
-                      id={c.unitId}
-                      champ={snapshot.dictionaries.champions[c.unitId]}
-                      size="sm"
-                    />
-                  ))}
-                </div>
-                <div className="featured-comp-info">
-                  <div className="featured-comp-name">{comp.name}</div>
-                  <div className="featured-comp-sub">
-                    Tactics.Tools · Hạng TB <span className="mono">{formatPlace(comp.stats?.place)}</span> · Top 4{' '}
-                    <span className="mono">{formatPercent(comp.stats?.top4Rate)}</span>
+            {featuredCards.map(({ card, eval: ev }) => {
+              const tierEv = getCardTierEvidence(card, 'all', toPatch.id, ev);
+              const badgeTier = tierEv.aggregateTier ?? tierEv.lowTier;
+              const pillClass = badgeTier === 'D' ? 'C' : badgeTier;
+              const sourceNames = [
+                card.tftAcademy ? 'Academy' : null,
+                card.tftFlex ? 'Flex' : null,
+                card.metaTft ? 'MetaTFT' : null,
+              ]
+                .filter(Boolean)
+                .join(' · ');
+              return (
+                <a
+                  key={card.id}
+                  {...linkTo('compDetail', card.detailCompId)}
+                  className="featured-comp-row"
+                  title={tierEv.tooltip}
+                >
+                  <span className={`tier-pill is-sm ${tierEv.subLabel ? 'is-range' : ''} tier-${pillClass}`}>
+                    <span className="tier-pill-main">{tierEv.label}</span>
+                    {tierEv.subLabel && <span className="tier-pill-sub">{tierEv.subLabel}</span>}
+                  </span>
+                  <div className="featured-comp-avatars">
+                    {(card.carries.length > 0 ? card.carries : card.board).slice(0, 2).map((c) => (
+                      <ChampionAvatar
+                        key={c.unitId}
+                        id={c.unitId}
+                        champ={snapshot.dictionaries.champions[c.unitId]}
+                        size="sm"
+                      />
+                    ))}
                   </div>
-                </div>
-                <ArrowRight size={15} className="directory-arrow" aria-hidden="true" />
-              </a>
-            ))}
-            {featuredEditorial.map((comp) => (
-              <a
-                key={comp.id}
-                {...linkTo('compDetail', comp.id)}
-                className="featured-comp-row"
-              >
-                <span className={`tier-pill is-sm tier-${comp.tier}`}>
-                  {TIER_SHORT_LABELS[comp.tier]}
-                </span>
-                <div className="featured-comp-avatars">
-                  {comp.carries.slice(0, 2).map((c) => (
-                    <ChampionAvatar
-                      key={c.unitId}
-                      id={c.unitId}
-                      champ={snapshot.dictionaries.champions[c.unitId]}
-                      size="sm"
-                    />
-                  ))}
-                </div>
-                <div className="featured-comp-info">
-                  <div className="featured-comp-name">{comp.name}</div>
-                  <div className="featured-comp-sub">
-                    TFTAcademy · {comp.playstyle} · có bàn cờ 4×7
+                  <div className="featured-comp-info">
+                    <div className="featured-comp-name">
+                      {card.name}
+                      {card.aliasVi ? ` · ${card.aliasVi}` : ''}
+                    </div>
+                    <div className="featured-comp-sub">
+                      {sourceNames || 'Chưa xếp hạng'}
+                      {card.tacticsTools ? (
+                        <>
+                          {' '}· TT TB <span className="mono">{formatPlace(card.tacticsTools.avgPlace)}</span> · Top 4{' '}
+                          <span className="mono">{formatPercent(card.tacticsTools.top4Rate)}</span>
+                        </>
+                      ) : card.metaTft ? (
+                        <>
+                          {' '}· MetaTFT TB <span className="mono">{formatPlace(card.metaTft.avgPlace)}</span>
+                        </>
+                      ) : (
+                        <> · {card.playstyle}</>
+                      )}
+                    </div>
                   </div>
-                </div>
-                <ArrowRight size={15} className="directory-arrow" aria-hidden="true" />
-              </a>
-            ))}
+                  <ArrowRight size={15} className="directory-arrow" aria-hidden="true" />
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -1,4 +1,4 @@
-export type Tier = 'S' | 'A' | 'B' | 'C' | 'X' | 'unranked';
+export type Tier = 'S' | 'A' | 'B' | 'C' | 'D' | 'X' | 'unranked';
 export type ItemCategory = 'craftable' | 'artifact' | 'radiant' | 'emblem' | 'other';
 export type AugmentRarity = 'silver' | 'gold' | 'prismatic';
 export type AugmentStage = 'All' | '2-1' | '3-2' | '4-2';
@@ -135,7 +135,11 @@ export interface CompCarry {
 
 export interface CompEntry {
   id: string;
-  source: 'tactics_tools' | 'tftacademy';
+  source: 'tactics_tools' | 'tftacademy' | 'tftflex' | 'metatft';
+  slug?: string;
+  rowId?: string;
+  hasEmblem?: boolean;
+  emblemHints?: string[];
   patchId: string;
   rankScope: string;
   queue: number | null;
@@ -152,6 +156,12 @@ export interface CompEntry {
     place: number;
     top4Rate: number;
     winRate: number;
+  } | null;
+  metaStats?: {
+    avgPlace: number;
+    pickRate: number;
+    winRate: number;
+    top4Rate: number;
   } | null;
   traits: CompTraitRef[];
   board: CompBoardUnit[];
@@ -213,6 +223,8 @@ export interface TftSnapshot {
   comps: {
     tacticsTools: CompEntry[];
     tftAcademy: CompEntry[];
+    tftFlex?: CompEntry[];
+    metaTft?: CompEntry[];
     totalGames192: number;
   };
   editorialTiers192: {

@@ -24,7 +24,7 @@ interface AugmentsViewProps {
   onJumpToPatch: (patchId: string) => void;
 }
 
-const TIER_ORDER: Record<Tier, number> = { S: 0, A: 1, B: 2, C: 3, X: 4, unranked: 5 };
+const TIER_ORDER: Record<Tier, number> = { S: 0, A: 1, B: 2, C: 3, D: 4, X: 5, unranked: 6 };
 
 function rarityBadgeClass(rarity: AugmentRarity): string {
   switch (rarity) {

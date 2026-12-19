@@ -255,6 +255,7 @@ export const TIER_SHORT_LABELS: Record<Tier, string> = {
   A: 'A',
   B: 'B',
   C: 'C',
+  D: 'D',
   X: 'X',
   unranked: '—',
 };
@@ -264,6 +265,7 @@ export const TIER_FULL_LABELS: Record<Tier, string> = {
   A: 'Hạng A',
   B: 'Hạng B',
   C: 'Hạng C',
+  D: 'Hạng D',
   X: 'X (Tình huống)',
   unranked: 'Chưa xếp hạng',
 };

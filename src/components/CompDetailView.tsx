@@ -6,6 +6,13 @@ import type {
   PatchInfo,
   TftSnapshot,
 } from '../data/types';
+import { COMP_ENRICHMENTS } from '../data/consensusSnapshot';
+import {
+  buildUnifiedComps,
+  evaluateUnifiedConsensus,
+  getCardTierEvidence,
+  STATUS_LABELS,
+} from '../lib/consensus';
 import {
   canCompareStats,
   computePlaceDelta,
@@ -13,8 +20,6 @@ import {
   formatPercent,
   formatPlace,
   formatSignedDelta,
-  TIER_FULL_LABELS,
-  TIER_SHORT_LABELS,
 } from '../lib/compare';
 import { buildHref, isPlainLeftClick, type RoutePage } from '../lib/router';
 import { AugmentIcon, ChampionAvatar, ItemIcon, TraitIcon } from './EntityIcons';
@@ -49,9 +54,19 @@ export function CompDetailView({
     () =>
       snapshot.comps.tacticsTools.find((c) => c.id === compId) ??
       snapshot.comps.tftAcademy.find((c) => c.id === compId) ??
+      (snapshot.comps.tftFlex ?? []).find((c) => c.id === compId) ??
+      (snapshot.comps.metaTft ?? []).find((c) => c.id === compId) ??
       null,
     [snapshot, compId],
   );
+
+  const unifiedInfo = useMemo(() => {
+    const card = buildUnifiedComps(snapshot, COMP_ENRICHMENTS).find((c) => c.detailCompId === compId) ?? null;
+    if (!card) return null;
+    const ev = evaluateUnifiedConsensus(card, toPatch.id);
+    const tierEv = getCardTierEvidence(card, 'all', toPatch.id, ev);
+    return { card, ev, tierEv };
+  }, [snapshot, compId, toPatch.id]);
 
   const champCmp = useMemo(
     () => canCompareStats(snapshot, fromPatch, toPatch, 'champions'),
@@ -139,15 +154,33 @@ export function CompDetailView({
       <header className="detail-header">
         <div className="detail-title-row">
           <span
-            className={`tier-pill tier-${comp.tier}`}
-            title={TIER_FULL_LABELS[comp.tier]}
+            className={`tier-pill ${unifiedInfo?.tierEv.subLabel ? 'is-range' : ''} tier-${(unifiedInfo?.tierEv.aggregateTier ?? unifiedInfo?.tierEv.lowTier ?? comp.tier) === 'D' ? 'C' : (unifiedInfo?.tierEv.aggregateTier ?? unifiedInfo?.tierEv.lowTier ?? comp.tier)}`}
+            title={unifiedInfo ? unifiedInfo.tierEv.tooltip : 'Chi tiết đội hình'}
+            aria-label={unifiedInfo ? unifiedInfo.tierEv.tooltip : 'Chi tiết đội hình'}
           >
-            {TIER_SHORT_LABELS[comp.tier]}
+            <span className="tier-pill-main">{unifiedInfo ? unifiedInfo.tierEv.label : '—'}</span>
+            {unifiedInfo?.tierEv.subLabel && (
+              <span className="tier-pill-sub">{unifiedInfo.tierEv.subLabel}</span>
+            )}
           </span>
           <div>
             <h1 className="page-title" style={{ margin: 0 }}>{comp.name}</h1>
             <div className="detail-sub-meta">
-              <span>{isStats ? `Số liệu · Tactics.Tools (${comp.rankScope})` : 'Biên tập · TFTAcademy'}</span>
+              <span>
+                {unifiedInfo && unifiedInfo.ev.rankedSourceCount >= 2
+                  ? `${STATUS_LABELS[unifiedInfo.ev.status]} · ${unifiedInfo.ev.rankedSourceCount}/3 phiếu (${unifiedInfo.tierEv.rangeLabel ? `khoảng ${unifiedInfo.tierEv.rangeLabel}` : unifiedInfo.tierEv.label})`
+                  : isStats
+                    ? unifiedInfo && unifiedInfo.ev.rankedSourceCount >= 1
+                      ? `Số liệu · Tactics.Tools (${comp.rankScope} · ${unifiedInfo.ev.rankedSourceCount}/3 phiếu)`
+                      : `Số liệu · Tactics.Tools (${comp.rankScope}) — chưa xếp hạng 3 nguồn`
+                    : comp.source === 'tftflex'
+                      ? 'Biên tập · TFT Flex (1/3 nguồn)'
+                      : comp.source === 'metatft'
+                        ? `Số liệu & Hạng · MetaTFT (${comp.rankScope} · 3 ngày gần nhất · 1/3 nguồn)`
+                        : comp.tier === 'X'
+                          ? 'Biên tập · TFTAcademy (X · Tình huống)'
+                          : 'Biên tập · TFTAcademy (1/3 nguồn)'}
+              </span>
               <span>·</span>
               <span>{comp.playstyle}</span>
               {comp.tier === 'X' && (
@@ -189,6 +222,29 @@ export function CompDetailView({
               <span className="metric-value">{formatNumberVi(comp.stats.count)}</span>
             </div>
           </div>
+        ) : comp.source === 'metatft' && comp.metaStats ? (
+          <div className="detail-metrics" aria-label={`Số liệu MetaTFT ${comp.patchId} Kim Cương+ 3 ngày`}>
+            <div className="metric-box">
+              <span className="metric-label">Hạng TB ({comp.patchId})</span>
+              <span className="metric-value is-gold">{formatPlace(comp.metaStats.avgPlace)}</span>
+            </div>
+            <div className="metric-box">
+              <span className="metric-label">Pick Rate</span>
+              <span className="metric-value">{comp.metaStats.pickRate.toFixed(2)}</span>
+            </div>
+            <div className="metric-box">
+              <span className="metric-label">Top 4</span>
+              <span className="metric-value">{formatPercent(comp.metaStats.top4Rate)}</span>
+            </div>
+            <div className="metric-box">
+              <span className="metric-label">Top 1</span>
+              <span className="metric-value">{formatPercent(comp.metaStats.winRate)}</span>
+            </div>
+          </div>
+        ) : comp.source === 'metatft' ? (
+          <div className="comp-editorial-note">
+            MetaTFT ({comp.rankScope} · {comp.patchId}) — không có số liệu đi kèm ở bản này
+          </div>
         ) : (
           <div className="comp-editorial-note">
             Hạng biên tập — không kèm số liệu trận đấu
@@ -225,8 +281,62 @@ export function CompDetailView({
         </div>
       )}
 
-      {/* 4x7 Hex Board */}
-      <HexBoard comp={comp} snapshot={snapshot} onSelectChampion={onSelectChampion} />
+      {/* 4x7 Hex Board (verified TFTAcademy, suggested TT, or honest unit-list for TFT Flex / MetaTFT) */}
+      {comp.source === 'tftflex' || comp.source === 'metatft' ? (
+        <section
+          className="hex-board-section"
+          aria-label={comp.source === 'tftflex' ? 'Tướng công khai từ TFT Flex' : 'Tướng công khai từ MetaTFT'}
+        >
+          <div className="hex-board-head">
+            <div>
+              <h3 className="hex-board-title">
+                {comp.source === 'tftflex' ? 'Tướng công khai từ TFT Flex' : 'Tướng công khai từ MetaTFT'}
+              </h3>
+              <p className="hex-board-reason">
+                {comp.source === 'metatft'
+                  ? comp.hasEmblem
+                    ? 'Biến thể có Ấn trên MetaTFT — giữ tách riêng khỏi đội hình không Ấn và không kèm tọa độ bàn cờ 4×7.'
+                    : 'Bảng công khai MetaTFT (Kim Cương+ 3 ngày) không kèm tọa độ ô 4×7. Mở trang gốc để xem cách xếp cờ đầy đủ.'
+                  : comp.board.length <= 2
+                    ? 'Trang tổng hợp công khai của TFT Flex chỉ hiển thị tướng đại diện, không kèm tọa độ bàn cờ 4×7. Mở trang gốc để xem đủ đội hình và vị trí.'
+                    : 'TFT Flex không kèm tọa độ ô 4×7 trong bảng tổng hợp. Dưới đây là các tướng đã xác thực từ nguồn; mở trang gốc để xem hướng dẫn xếp cờ.'}
+              </p>
+            </div>
+            <span className="source-label is-suggested">
+              {comp.hasEmblem ? 'Biến thể có Ấn · Không có tọa độ 4×7' : 'Không có tọa độ 4×7'}
+            </span>
+          </div>
+          {comp.board.length > 0 && (
+            <div className="board-row" style={{ marginTop: 12 }}>
+              {comp.board.map((u, idx) => {
+                const champ = snapshot.dictionaries.champions[u.unitId];
+                const label = champ?.nameVi || u.unitId.replace(/^DA_|19$/g, '');
+                return (
+                  <button
+                    key={`${u.unitId}-${idx}`}
+                    type="button"
+                    className="unit-chip"
+                    onClick={() => champ && onSelectChampion(u.unitId)}
+                  >
+                    <ChampionAvatar id={u.unitId} champ={champ} />
+                    <span className="unit-name">
+                      {label}
+                      {u.isCarry && comp.source === 'tftflex' ? ' (Chủ lực)' : ''}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          <div style={{ marginTop: 14 }}>
+            <a href={comp.sourceUrl} target="_blank" rel="noreferrer" className="action-btn">
+              {comp.source === 'tftflex' ? 'Mở trang đội hình gốc trên TFT Flex' : 'Mở trang MetaTFT gốc'} <ExternalLink size={13} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+      ) : (
+        <HexBoard comp={comp} snapshot={snapshot} onSelectChampion={onSelectChampion} />
+      )}
 
       {/* Traits */}
       {comp.traits.length > 0 && (
