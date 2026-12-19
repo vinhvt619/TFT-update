@@ -2193,25 +2193,21 @@ code {
 }
 
 .hex-row-cells {
+  --hex-gap: 6px;
+  --hex-shift: calc((100% + var(--hex-gap)) / 15);
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
-  padding-right: 4%;
+  gap: var(--hex-gap);
+  padding-inline-end: var(--hex-shift);
 }
 
 .hex-row-cells.is-staggered {
-  padding-left: 4%;
-  padding-right: 0;
+  padding-inline: var(--hex-shift) 0;
 }
 
 @media (max-width: 540px) {
   .hex-row-cells {
-    gap: 3px;
-    padding-right: 2.5%;
-  }
-  .hex-row-cells.is-staggered {
-    padding-left: 2.5%;
-    padding-right: 0;
+    --hex-gap: 3px;
   }
 }
 
@@ -2260,7 +2256,19 @@ code {
 }
 
 .hex-slot.is-unit .hex-face {
+  position: relative;
+  isolation: isolate;
   background: #1d222c;
+  justify-content: end;
+  padding: 0 0 10%;
+}
+
+.hex-slot.is-unit .hex-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 44%, rgb(10 12 16 / 82%) 100%);
+  pointer-events: none;
 }
 
 .hex-slot.is-unit:hover {
@@ -2289,21 +2297,46 @@ code {
 }
 
 .hex-unit-img-wrap {
-  display: flex;
-  justify-content: center;
+  position: absolute;
+  inset: 0;
 }
 
 .hex-unit-img-wrap .champ-frame.is-sm {
-  width: 34px;
-  height: 34px;
-  border-width: 1.5px;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.hex-unit-img-wrap .champ-frame img {
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.hex-unit-img-wrap .unit-stars {
+  z-index: 1;
+  top: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hex-slot.is-unit .hex-cell-name,
+.hex-slot.is-unit .hex-cell-items {
+  position: relative;
+  z-index: 1;
+}
+
+.hex-suggestion-dot {
+  position: absolute;
+  right: 22%;
+  top: 25%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-bright);
 }
 
 @media (max-width: 680px) {
-  .hex-unit-img-wrap .champ-frame.is-sm {
-    width: 28px;
-    height: 28px;
-  }
   .hex-face {
     gap: 0;
     padding: 0;
@@ -3238,58 +3271,6 @@ dialog.modal-dialog::backdrop {
   color: var(--text-primary);
 }
 
-/* Exact-patch Trước / Sau switcher */
-.patch-side-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.patch-side-tab {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  padding: 10px 14px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  color: var(--text-secondary);
-  cursor: pointer;
-  text-align: left;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.patch-side-tab:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-surface-alt);
-}
-
-.patch-side-tab.is-active {
-  border-color: var(--border-gold);
-  background: var(--gold-soft);
-  color: var(--text-primary);
-}
-
-.patch-side-kicker {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-}
-
-.patch-side-tab.is-active .patch-side-kicker {
-  color: var(--gold-bright);
-}
-
-.patch-side-count {
-  margin-left: auto;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
 /* Board object / summoned instrument visual frame */
 .board-obj-frame {
   border-style: dashed;
@@ -3345,8 +3326,7 @@ dialog.modal-dialog::backdrop {
   margin-top: 4px;
 }
 
-.incomplete-roster-box,
-.other-patch-refs-box {
+.incomplete-roster-box {
   margin-top: 20px;
   padding: 14px 16px;
   border-radius: var(--radius-md);
@@ -3387,21 +3367,4 @@ dialog.modal-dialog::backdrop {
   border-radius: var(--radius-sm);
   background: var(--bg-surface-alt);
   border: 1px solid var(--border-subtle);
-}
-
-.other-patch-refs-summary {
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-@media (max-width: 480px) {
-  .patch-side-tab {
-    padding: 8px 10px;
-  }
-  .patch-side-count {
-    width: 100%;
-    margin-left: 0;
-  }
 }

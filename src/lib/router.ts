@@ -5,8 +5,6 @@ export interface ParsedRoute {
   compId: string | null;
   fromPatchId: string | null;
   toPatchId: string | null;
-  side: 'from' | 'to' | null;
-  viewPatchId: string | null;
 }
 
 export const PAGE_PATHS: Record<Exclude<RoutePage, 'compDetail'>, string> = {
@@ -23,38 +21,35 @@ export function parseLocation(pathname: string, search: string): ParsedRoute {
   const params = new URLSearchParams(search);
   const fromPatchId = params.get('from');
   const toPatchId = params.get('to');
-  const rawSide = params.get('side');
-  const side: 'from' | 'to' | null = rawSide === 'from' ? 'from' : rawSide === 'to' ? 'to' : null;
-  const viewPatchId = params.get('viewPatch') || params.get('patch') || null;
 
   // Legacy ?view=tong-hop and ?view=danh-sach all land on the unified /doi-hinh list
   if (cleanPath === '/' || cleanPath === '') {
-    return { page: 'home', compId: null, fromPatchId, toPatchId, side, viewPatchId };
+    return { page: 'home', compId: null, fromPatchId, toPatchId };
   }
   if (cleanPath === '/so-sanh') {
-    return { page: 'compare', compId: null, fromPatchId, toPatchId, side, viewPatchId };
+    return { page: 'compare', compId: null, fromPatchId, toPatchId };
   }
   if (cleanPath === '/doi-hinh') {
-    return { page: 'comps', compId: null, fromPatchId, toPatchId, side, viewPatchId };
+    return { page: 'comps', compId: null, fromPatchId, toPatchId };
   }
   if (cleanPath.startsWith('/doi-hinh/')) {
     const rawId = cleanPath.slice('/doi-hinh/'.length);
     try {
-      return { page: 'compDetail', compId: decodeURIComponent(rawId), fromPatchId, toPatchId, side, viewPatchId };
+      return { page: 'compDetail', compId: decodeURIComponent(rawId), fromPatchId, toPatchId };
     } catch {
-      return { page: 'compDetail', compId: rawId, fromPatchId, toPatchId, side, viewPatchId };
+      return { page: 'compDetail', compId: rawId, fromPatchId, toPatchId };
     }
   }
   if (cleanPath === '/loi-nang-cap') {
-    return { page: 'augments', compId: null, fromPatchId, toPatchId, side, viewPatchId };
+    return { page: 'augments', compId: null, fromPatchId, toPatchId };
   }
   if (cleanPath === '/trang-bi') {
-    return { page: 'items', compId: null, fromPatchId, toPatchId, side, viewPatchId };
+    return { page: 'items', compId: null, fromPatchId, toPatchId };
   }
   if (cleanPath === '/do-theo-tuong') {
-    return { page: 'champions', compId: null, fromPatchId, toPatchId, side, viewPatchId };
+    return { page: 'champions', compId: null, fromPatchId, toPatchId };
   }
-  return { page: 'home', compId: null, fromPatchId, toPatchId, side, viewPatchId };
+  return { page: 'home', compId: null, fromPatchId, toPatchId };
 }
 
 export function buildHref(
@@ -63,7 +58,6 @@ export function buildHref(
     compId?: string | null;
     fromPatchId?: string;
     toPatchId?: string;
-    side?: 'from' | 'to' | null;
     defaultFrom?: string;
     defaultTo?: string;
   },
@@ -81,9 +75,6 @@ export function buildHref(
   }
   if (options?.toPatchId && options.toPatchId !== options.defaultTo) {
     params.set('to', options.toPatchId);
-  }
-  if ((page === 'comps' || page === 'compDetail') && options?.side === 'from') {
-    params.set('side', 'from');
   }
   const qs = params.toString();
   return qs ? `${base}?${qs}` : base;

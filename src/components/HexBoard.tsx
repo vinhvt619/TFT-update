@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { Info } from 'lucide-react';
-import type { CompBoardUnit, CompEntry, TftSnapshot } from '../data/types';
+import type { CompEntry, TftSnapshot } from '../data/types';
 import { getCostColor } from '../lib/compare';
+import { buildBoardLayout, type PlacedUnit } from '../lib/boardLayout';
 import { BoardObjectIcon, ChampionAvatar, ItemIcon } from './EntityIcons';
 
 interface HexBoardProps {
@@ -17,63 +18,8 @@ const ROW_LABELS = [
   { row: 3, title: 'Hàng 4', sub: 'Hậu tuyến' },
 ];
 
-// Deterministic heuristic for Tactics.Tools clusters lacking provider boardIndex.
-// Clearly labeled "Gợi ý xếp cờ" — never claims provider-verified coordinates!
-const TANK_TRAIT_HINTS = ['Juggernaut', 'Bodyguard', 'Mosher', 'Brawler', 'Defender', 'Warden', 'Sentinel'];
-const RANGED_NAME_HINTS = ['Seraphine', 'Ahri', 'Vayne', 'Xayah', 'Jinx', 'Ashe', 'Kai', 'Ziggs', 'Twisted', 'Aurora', 'Ezreal', 'Caitlyn', 'Lucian', 'Miss Fortune', 'Jhin', 'Aphelios', 'Karthus', 'Sona', 'Lulu', 'Yuumi', 'Renata', 'Malzahar', 'Vel', 'Syndra', 'Orianna', 'Bard', 'Janna'];
-
-function buildSuggestedLayout(comp: CompEntry, snapshot: TftSnapshot): {
-  placed: Array<{ unit: CompBoardUnit; row: number; col: number }>;
-  reason: string;
-} {
-  const carryIds = new Set(comp.carries.slice(0, 2).map((c) => c.unitId));
-  const frontline: CompBoardUnit[] = [];
-  const meleeCarry: CompBoardUnit[] = [];
-  const backline: CompBoardUnit[] = [];
-
-  for (const u of comp.board) {
-    const ch = snapshot.dictionaries.champions[u.unitId];
-    const nameEn = ch?.nameEn ?? u.unitId;
-    const isRanged = RANGED_NAME_HINTS.some((h) => nameEn.toLowerCase().includes(h.toLowerCase()));
-    const isTankItem = u.items.some((it) => /Warmog|Bramble|Dragon|Gargoyle|SpiritVisage|Sunfire|Crownguard|Steadfast|Protector|Ionic|Evenshroud/i.test(it));
-    const hasTankTrait = TANK_TRAIT_HINTS.some((t) => comp.traits.some((tr) => tr.traitId.includes(t)));
-
-    if (isRanged) {
-      backline.push(u);
-    } else if (carryIds.has(u.unitId) && !isTankItem) {
-      meleeCarry.push(u);
-    } else if (isTankItem || hasTankTrait || frontline.length < 4) {
-      frontline.push(u);
-    } else {
-      backline.push(u);
-    }
-  }
-
-  const placed: Array<{ unit: CompBoardUnit; row: number; col: number }> = [];
-  const frontCols = [3, 2, 4, 1, 5, 0, 6];
-  frontline.slice(0, 7).forEach((u, i) => {
-    placed.push({ unit: u, row: 0, col: frontCols[i] ?? i });
-  });
-  const secondCols = [0, 6, 2, 4, 1, 5, 3];
-  meleeCarry.forEach((u, i) => {
-    placed.push({ unit: u, row: 1, col: secondCols[i] ?? i });
-  });
-  const backCols = [0, 6, 1, 5, 2, 4, 3];
-  backline.forEach((u, i) => {
-    const row = i < 4 ? 3 : 2;
-    const col = backCols[i % 7];
-    placed.push({ unit: u, row, col });
-  });
-
-  return {
-    placed,
-    reason:
-      'Xếp gợi ý theo vai trò và trang bị: chống chịu ở hàng 1, chủ lực cận chiến lệch cánh hàng 2 để né dồn sát thương đầu giao tranh, chủ lực tầm xa ở góc hàng 4.',
-  };
-}
-
 function buildPositioningGuidance(
-  placed: Array<{ unit: CompBoardUnit; row: number; col: number }>,
+  placed: PlacedUnit[],
   snapshot: TftSnapshot,
   isSuggested: boolean,
 ): string[] {
@@ -83,73 +29,48 @@ function buildPositioningGuidance(
     snapshot.dictionaries.boardObjects?.[unitId]?.nameVi ||
     unitId.replace(/^DA_|19$/g, '');
 
-  const front = placed.filter((p) => p.row === 0);
-  const back = placed.filter((p) => p.row === 3);
+  const isChampion = (p: PlacedUnit) => Boolean(snapshot.dictionaries.champions[p.unit.unitId]);
+  const front = placed.filter((p) => p.row === 0 && isChampion(p));
+  const back = placed.filter((p) => p.row === 3 && isChampion(p));
   const mainFront = front.find((p) => p.unit.items.length > 0) || front[0];
   const mainBack = back.find((p) => p.unit.items.length > 0) || back[0];
   const row2Carries = placed.filter((p) => p.row === 1 && p.unit.isCarry);
 
   if (mainFront) {
     tips.push(
-      `Tiền tuyến (Hàng 1): Đặt ${getLabel(mainFront.unit.unitId)} ở cột ${mainFront.col + 1} để nhận sát thương đầu tiên${front.length > 1 ? `, giữ ${front.length} tướng hàng 1 che chắn trục giữa` : ''}.`,
+      `Tiền tuyến (hàng 1) đặt ${getLabel(mainFront.unit.unitId)} ở cột ${mainFront.col + 1}.`,
     );
   }
   if (mainBack) {
-    const side = mainBack.col <= 2 ? 'góc trái' : mainBack.col >= 4 ? 'góc phải' : 'giữa hàng sau';
     tips.push(
-      `Chủ lực sau (Hàng 4): Giữ ${getLabel(mainBack.unit.unitId)} ở ${side} (cột ${mainBack.col + 1}) và kẹp tướng bảo kê gần ô lân cận để câu thời gian tích năng lượng.`,
+      `Hậu tuyến (hàng 4) đặt ${getLabel(mainBack.unit.unitId)} ở cột ${mainBack.col + 1}.`,
     );
   }
   if (row2Carries.length > 0) {
     tips.push(
-      `Chủ lực cận chiến (Hàng 2): ${row2Carries.map((x) => `${getLabel(x.unit.unitId)} (cột ${x.col + 1})`).join(', ')} đặt lệch sau dàn chống chịu để tránh bị chọn mục tiêu đầu tiên.`,
+      `Hàng 2 có ${row2Carries.map((x) => `${getLabel(x.unit.unitId)} (cột ${x.col + 1})`).join(', ')}.`,
     );
   }
   const hasObjects = placed.some((p) => Boolean(snapshot.dictionaries.boardObjects?.[p.unit.unitId]));
   if (hasObjects) {
-    tips.push('Vật thể triệu hồi/đạo cụ được giữ nguyên đúng ô từ nguồn; không thay bằng tướng khác.');
+    tips.push(placed.some((p) => p.suggestedObject)
+      ? 'Các ô ghi “vị trí gợi ý” được bổ sung theo tộc đã kích hoạt. Đặt đạo cụ Beach Pop cạnh các tướng cần hiệu ứng.'
+      : 'Các ô vật thể và đạo cụ lấy từ sơ đồ của nguồn.');
   }
-  tips.push(
-    isSuggested
-      ? 'Điều chỉnh giao tranh: Đổi góc chủ lực nếu đối thủ có khống chế diện rộng hoặc sát thủ đánh từ cánh cùng phía.'
-      : 'Điều chỉnh giao tranh: Linh hoạt đảo bên chủ lực hàng 4 theo hướng đội hình địch để né kỹ năng xuyên tuyến.',
-  );
+  if (isSuggested) tips.push('Điều chỉnh vị trí chủ lực theo cách xếp cờ của đối thủ.');
 
   return tips;
 }
 
 export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
-  const hasExactIndices =
-    comp.board.length > 0 &&
-    comp.board.every(
-      (u) => typeof u.boardIndex === 'number' && Number.isInteger(u.boardIndex) && u.boardIndex >= 0 && u.boardIndex <= 27,
-    );
+  const { placed, exact } = useMemo(() => buildBoardLayout(comp), [comp]);
+  const isSuggested = !exact;
+  const hasSuggestedObjects = placed.some((p) => p.suggestedObject);
+  const reason = exact
+    ? 'Hàng 1 gần phía đối thủ; hàng 4 gần phía người chơi.'
+    : 'Chống chịu đứng trước, chủ lực cận chiến né ô nhận sát thương đầu, chủ lực tầm xa đứng sau.';
 
-  const { placed, isSuggested, reason } = useMemo(() => {
-    if (hasExactIndices) {
-      return {
-        placed: comp.board.map((u) => ({
-          unit: u,
-          row: Math.floor((u.boardIndex as number) / 7),
-          col: (u.boardIndex as number) % 7,
-        })),
-        isSuggested: false,
-        reason: 'Sơ đồ 4×7 theo bảng xếp cờ TFTAcademy (Hàng 1 là tiền tuyến gần địch, Hàng 4 là hậu tuyến).',
-      };
-    }
-    const sug = buildSuggestedLayout(comp, snapshot);
-    return {
-      placed: sug.placed,
-      isSuggested: true,
-      reason: sug.reason,
-    };
-  }, [comp, snapshot, hasExactIndices]);
-
-  const cellMap = useMemo(() => {
-    const map = new Map<string, CompBoardUnit>();
-    for (const p of placed) map.set(`${p.row}-${p.col}`, p.unit);
-    return map;
-  }, [placed]);
+  const cellMap = useMemo(() => new Map(placed.map((p) => [`${p.row}-${p.col}`, p])), [placed]);
 
   const guidance = useMemo(
     () => buildPositioningGuidance(placed, snapshot, isSuggested),
@@ -189,7 +110,7 @@ export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
           </p>
         </div>
         <span className={isSuggested ? 'source-label is-suggested' : 'source-label is-exact'}>
-          {isSuggested ? `Gợi ý xếp cờ · ${sourceName} ${comp.patchId} (không kèm tọa độ)` : `Tọa độ xác thực · TFTAcademy ${comp.patchId}`}
+          {isSuggested ? `Gợi ý xếp cờ · ${sourceName} ${comp.patchId} (không kèm tọa độ)` : `Tọa độ tướng · ${sourceName} ${comp.patchId}${hasSuggestedObjects ? ' · Ô đạo cụ bổ sung có chấm vàng' : ''}`}
         </span>
       </div>
 
@@ -211,7 +132,8 @@ export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
                 </div>
                 <div className={`hex-row-cells ${isStaggered ? 'is-staggered' : ''}`}>
                   {[0, 1, 2, 3, 4, 5, 6].map((col) => {
-                    const unit = cellMap.get(`${row}-${col}`);
+                    const position = cellMap.get(`${row}-${col}`);
+                    const unit = position?.unit;
                     if (!unit) {
                       return (
                         <div
@@ -234,15 +156,16 @@ export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
                       return (
                         <div
                           key={col}
-                          className="hex-slot is-object"
+                          className={`hex-slot is-object${position?.suggestedObject ? ' is-suggested-object' : ''}`}
                           title={`${obj.nameVi} — ${obj.kind} (không phải tướng · ${title}, cột ${col + 1})`}
-                          aria-label={`${title}, cột ${col + 1}: ${obj.nameVi} (${obj.kind})`}
+                          aria-label={`${title}, cột ${col + 1}: ${obj.nameVi} (${obj.kind}${position?.suggestedObject ? ' · vị trí gợi ý' : ''})`}
                         >
                           <div className="hex-face">
                             <span className="hex-unit-img-wrap">
                               <BoardObjectIcon obj={obj} id={unit.unitId} size="sm" />
                             </span>
                             <span className="hex-cell-name">{obj.nameVi}</span>
+                            {position?.suggestedObject && <span className="hex-suggestion-dot" aria-hidden="true" />}
                           </div>
                         </div>
                       );
@@ -306,7 +229,7 @@ export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
       <div className="pos-readout">
         <div className="pos-readout-title">Vị trí chi tiết (không cần rê chuột)</div>
         <div className="pos-readout-grid">
-          {sortedSummary.map(({ unit, row, col }) => {
+          {sortedSummary.map(({ unit, row, col, suggestedObject }) => {
             const champ = snapshot.dictionaries.champions[unit.unitId];
             const obj = snapshot.dictionaries.boardObjects?.[unit.unitId];
             const name = obj?.nameVi || champ?.nameVi || unit.unitId.replace(/^DA_|19$/g, '');
@@ -316,7 +239,7 @@ export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
                 <span className="pos-unit-name">
                   {name}
                   {!obj && unit.stars >= 3 && <span className="pos-star"> ★3</span>}
-                  {obj && <span className="pos-obj-tag"> ({obj.kind})</span>}
+                  {obj && <span className="pos-obj-tag"> ({obj.kind}{suggestedObject ? ' · vị trí gợi ý' : ''})</span>}
                 </span>
                 {unit.items.length > 0 && (
                   <span className="pos-items">

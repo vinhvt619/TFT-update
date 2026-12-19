@@ -2,18 +2,20 @@ import { useMemo } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import type {
   BalanceChange,
-  ComparisonMode,
   PatchInfo,
   TftSnapshot,
 } from '../data/types';
 import { COMP_ENRICHMENTS } from '../data/consensusSnapshot';
 import {
-  resolveCompDetailForPatch,
+  matchesCompPatch,
+  resolveCurrentCompDetail,
+  MIN_FULL_BOARD_UNITS,
   STATUS_LABELS,
 } from '../lib/consensus';
 import {
   canCompareStats,
   computePlaceDelta,
+  getComparisonMode,
   formatDateVi,
   formatNumberVi,
   formatPercent,
@@ -30,11 +32,9 @@ interface CompDetailViewProps {
   snapshot: TftSnapshot;
   fromPatch: PatchInfo;
   toPatch: PatchInfo;
-  mode: ComparisonMode;
-  activeSide: 'from' | 'to';
-  onChangeSide: (side: 'from' | 'to') => void;
+  activePatch: PatchInfo;
   balanceChanges: BalanceChange[];
-  onNavigate: (page: RoutePage, compId?: string | null, side?: 'from' | 'to') => void;
+  onNavigate: (page: RoutePage, compId?: string | null) => void;
   onSelectChampion: (unitId: string) => void;
 }
 
@@ -43,40 +43,21 @@ export function CompDetailView({
   snapshot,
   fromPatch,
   toPatch,
-  mode,
-  activeSide,
-  onChangeSide,
+  activePatch,
   balanceChanges,
   onNavigate,
   onSelectChampion,
 }: CompDetailViewProps) {
+  const mode = getComparisonMode(fromPatch, toPatch);
   const defaultFrom = snapshot.meta.defaultFromPatch;
   const defaultTo = snapshot.meta.defaultToPatch;
-  const activePatch = mode !== 'same' && activeSide === 'from' ? fromPatch : toPatch;
 
   const unifiedInfo = useMemo(
-    () => resolveCompDetailForPatch(snapshot, COMP_ENRICHMENTS, compId, activePatch.id),
+    () => resolveCurrentCompDetail(snapshot, COMP_ENRICHMENTS, compId, activePatch.id),
     [snapshot, compId, activePatch.id],
   );
 
-  const comp = useMemo(() => {
-    if (unifiedInfo) return unifiedInfo.displayComp;
-    // Fallback for any raw archived comp outside unified families
-    const arch = snapshot.compsArchive;
-    if (arch) {
-      for (const srcKey of ['tftacademy', 'tftflex', 'metatft', 'tactics_tools'] as const) {
-        const hit = arch[srcKey]?.[activePatch.id]?.find((c) => c.id === compId);
-        if (hit) return hit;
-      }
-    }
-    return (
-      snapshot.comps.tacticsTools.find((c) => c.id === compId) ??
-      snapshot.comps.tftAcademy.find((c) => c.id === compId) ??
-      (snapshot.comps.tftFlex ?? []).find((c) => c.id === compId) ??
-      (snapshot.comps.metaTft ?? []).find((c) => c.id === compId) ??
-      null
-    );
-  }, [unifiedInfo, snapshot, compId, activePatch.id]);
+  const comp = unifiedInfo?.displayComp ?? null;
 
   const boardItemOptionsByUnit = useMemo(() => {
     const map = new Map<string, boolean>();
@@ -95,7 +76,6 @@ export function CompDetailView({
   const backHref = buildHref('comps', {
     fromPatchId: fromPatch.id,
     toPatchId: toPatch.id,
-    side: mode !== 'same' ? activeSide : null,
     defaultFrom,
     defaultTo,
   });
@@ -112,7 +92,7 @@ export function CompDetailView({
           onClick={(e) => {
             if (!isPlainLeftClick(e)) return;
             e.preventDefault();
-            onNavigate('comps', null, activeSide);
+            onNavigate('comps');
           }}
         >
           <ArrowLeft size={15} /> Quay lại danh sách đội hình
@@ -122,7 +102,7 @@ export function CompDetailView({
   }
 
   const isStats = comp.source === 'tactics_tools' && comp.stats !== null;
-  const isMatchingPatch = comp.patchId === activePatch.id;
+  const isMatchingPatch = matchesCompPatch(comp.patchId, activePatch.id, true);
   const equivalentComp = comp.equivalentCompId
     ? snapshot.comps.tftAcademy.find((c) => c.id === comp.equivalentCompId) ?? null
     : null;
@@ -161,39 +141,15 @@ export function CompDetailView({
           onClick={(e) => {
             if (!isPlainLeftClick(e)) return;
             e.preventDefault();
-            onNavigate('comps', null, activeSide);
+            onNavigate('comps');
           }}
         >
-          <ArrowLeft size={15} aria-hidden="true" /> Đội hình ({activePatch.shortLabel})
+          <ArrowLeft size={15} aria-hidden="true" /> Đội hình
         </a>
         <span aria-hidden="true" style={{ color: 'var(--text-dim)' }}>/</span>
         <span style={{ color: 'var(--text-secondary)' }}>{comp.name}</span>
       </div>
 
-      {mode !== 'same' && (
-        <div className="patch-side-tabs" role="tablist" aria-label="Chọn bản Trước hoặc Sau cho chi tiết đội hình" style={{ marginBottom: 14 }}>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeSide === 'from'}
-            className={`patch-side-tab ${activeSide === 'from' ? 'is-active' : ''}`}
-            onClick={() => onChangeSide('from')}
-          >
-            <span className="patch-side-kicker">Trước</span>
-            <strong className="mono">{fromPatch.shortLabel}</strong>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeSide === 'to'}
-            className={`patch-side-tab ${activeSide === 'to' ? 'is-active' : ''}`}
-            onClick={() => onChangeSide('to')}
-          >
-            <span className="patch-side-kicker">Sau</span>
-            <strong className="mono">{toPatch.shortLabel}</strong>
-          </button>
-        </div>
-      )}
 
       {/* Header */}
       <header className="detail-header">
@@ -213,9 +169,9 @@ export function CompDetailView({
             <div className="detail-sub-meta">
               <span>
                 {unifiedInfo && unifiedInfo.eval.rankedSourceCount >= 2
-                  ? `${STATUS_LABELS[unifiedInfo.eval.status]} · ${unifiedInfo.eval.rankedSourceCount}/3 phiếu (${activePatch.shortLabel}${unifiedInfo.tierEv.rangeLabel ? ` · khoảng ${unifiedInfo.tierEv.rangeLabel}` : ''})`
+                  ? `${STATUS_LABELS[unifiedInfo.eval.status]} · ${unifiedInfo.eval.rankedSourceCount}/3 phiếu${unifiedInfo.tierEv.rangeLabel ? ` · khoảng ${unifiedInfo.tierEv.rangeLabel}` : ''}`
                   : unifiedInfo && unifiedInfo.eval.rankedSourceCount === 1
-                    ? `${unifiedInfo.tierEv.sourceLabel} · 1/3 phiếu (${activePatch.shortLabel})`
+                    ? `${unifiedInfo.tierEv.sourceLabel} · 1/3 phiếu`
                     : isStats
                       ? `Số liệu · Tactics.Tools (${comp.rankScope}) — chưa xếp hạng ${activePatch.shortLabel}`
                       : comp.source === 'tftflex'
@@ -332,7 +288,7 @@ export function CompDetailView({
       {unifiedInfo && (unifiedInfo.eval.rankedSourceCount >= 1 || unifiedInfo.eval.otherPatchRefs.length > 0) && (
         <div className="comp-sources-strip" style={{ marginBottom: 16 }} aria-label="Nguồn phiếu bản đang xét và tham khảo bản khác">
           <div className="comp-sources-chips">
-            {unifiedInfo.card.tftAcademy && unifiedInfo.card.tftAcademy.patchId === activePatch.id && (
+            {unifiedInfo.card.tftAcademy && matchesCompPatch(unifiedInfo.card.tftAcademy.patchId, activePatch.id, true) && (
               <a href={unifiedInfo.card.tftAcademy.sourceUrl} target="_blank" rel="noreferrer" className="comp-src-chip">
                 <span className={`tier-pill is-xs tier-${unifiedInfo.card.tftAcademy.tier === 'D' ? 'C' : unifiedInfo.card.tftAcademy.tier}`}>
                   {unifiedInfo.card.tftAcademy.tier === 'unranked' ? '—' : unifiedInfo.card.tftAcademy.tier}
@@ -342,7 +298,7 @@ export function CompDetailView({
                 <ExternalLink size={10} aria-hidden="true" />
               </a>
             )}
-            {unifiedInfo.card.tftFlex && unifiedInfo.card.tftFlex.patchId === activePatch.id && (
+            {unifiedInfo.card.tftFlex && matchesCompPatch(unifiedInfo.card.tftFlex.patchId, activePatch.id, true) && (
               <a href={unifiedInfo.card.tftFlex.sourceUrl} target="_blank" rel="noreferrer" className="comp-src-chip">
                 <span className={`tier-pill is-xs tier-${unifiedInfo.card.tftFlex.tier === 'D' ? 'C' : unifiedInfo.card.tftFlex.tier}`}>
                   {unifiedInfo.card.tftFlex.tier}
@@ -352,7 +308,7 @@ export function CompDetailView({
                 <ExternalLink size={10} aria-hidden="true" />
               </a>
             )}
-            {unifiedInfo.card.metaTft && unifiedInfo.card.metaTft.patchId === activePatch.id && (
+            {unifiedInfo.card.metaTft && matchesCompPatch(unifiedInfo.card.metaTft.patchId, activePatch.id, true) && (
               <a href={unifiedInfo.card.metaTft.sourceUrl} target="_blank" rel="noreferrer" className="comp-src-chip">
                 <span className={`tier-pill is-xs tier-${unifiedInfo.card.metaTft.tier === 'D' ? 'C' : unifiedInfo.card.metaTft.tier}`}>
                   {unifiedInfo.card.metaTft.tier}
@@ -410,7 +366,7 @@ export function CompDetailView({
       )}
 
       {/* 4x7 Hex Board (verified TFTAcademy, role-based suggestion for full rosters >= 5, else honest incomplete unit list) */}
-      {comp.board.length < 5 ? (
+      {comp.board.length < MIN_FULL_BOARD_UNITS ? (
         <section
           className="hex-board-section"
           aria-label="Chưa đủ dữ liệu xếp cờ"

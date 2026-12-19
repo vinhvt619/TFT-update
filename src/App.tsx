@@ -11,7 +11,7 @@ import {
   getRelevantBalanceChanges,
 } from './lib/compare';
 import { COMP_ENRICHMENTS } from './data/consensusSnapshot';
-import { resolveCompDetailForPatch } from './lib/consensus';
+import { resolveCurrentCompDetail } from './lib/consensus';
 import { buildHref, isPlainLeftClick, parseLocation, type RoutePage } from './lib/router';
 import { SiteNav } from './components/SiteNav';
 import { HomePage } from './components/HomePage';
@@ -34,14 +34,7 @@ function validatePatchId(id: string | null | undefined, fallback: string): strin
 
 const COMPS_DEFAULT_PAIR = getLatestVerifiedCompPatchPair(snapshot);
 
-function resolveInitialSide(parsed: ReturnType<typeof parseLocation>, fromId: string, toId: string): 'from' | 'to' {
-  if (parsed.side === 'from' || parsed.side === 'to') return parsed.side;
-  if (parsed.viewPatchId) {
-    if (parsed.viewPatchId === fromId) return 'from';
-    if (parsed.viewPatchId === toId) return 'to';
-  }
-  return 'to';
-}
+const CURRENT_COMP_PATCH = getPatchById(snapshot, COMPS_DEFAULT_PAIR.toPatchId);
 
 export function App() {
   const initialRoute = useMemo(() => parseLocation(window.location.pathname, window.location.search), []);
@@ -60,9 +53,6 @@ export function App() {
   const [activeCompId, setActiveCompId] = useState<string | null>(initialRoute.compId);
   const [fromPatchId, setFromPatchId] = useState(() => initialFrom);
   const [toPatchId, setToPatchId] = useState(() => initialTo);
-  const [compSide, setCompSide] = useState<'from' | 'to'>(() =>
-    resolveInitialSide(initialRoute, initialFrom, initialTo),
-  );
   const [userSelectedPatches, setUserSelectedPatches] = useState<boolean>(initialHasExplicitPatches);
   const [selectedChampId, setSelectedChampId] = useState<string | null>(null);
 
@@ -71,14 +61,12 @@ export function App() {
     compId: string | null,
     nextFrom: string,
     nextTo: string,
-    nextSide: 'from' | 'to' = 'to',
     replace = false,
   ) => {
     const href = buildHref(page, {
       compId,
       fromPatchId: nextFrom,
       toPatchId: nextTo,
-      side: page === 'comps' || page === 'compDetail' ? nextSide : null,
       defaultFrom: DEFAULT_FROM,
       defaultTo: DEFAULT_TO,
     });
@@ -107,14 +95,13 @@ export function App() {
       setFromPatchId(nextFrom);
       setToPatchId(nextTo);
       setUserSelectedPatches(hasExplicit);
-      setCompSide(resolveInitialSide(parsed, nextFrom, nextTo));
       setSelectedChampId(null);
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  const navigate = (page: RoutePage, compId: string | null = null, nextSide?: 'from' | 'to') => {
+  const navigate = (page: RoutePage, compId: string | null = null) => {
     const isTargetComps = page === 'comps' || page === 'compDetail';
     let targetFrom = fromPatchId;
     let targetTo = toPatchId;
@@ -129,12 +116,10 @@ export function App() {
       setFromPatchId(targetFrom);
       setToPatchId(targetTo);
     }
-    const targetSide: 'from' | 'to' = nextSide ?? (isTargetComps ? compSide : 'to');
     setActivePage(page);
     setActiveCompId(compId);
-    setCompSide(targetSide);
     setSelectedChampId(null);
-    pushRoute(page, compId, targetFrom, targetTo, targetSide, false);
+    pushRoute(page, compId, targetFrom, targetTo, false);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -142,23 +127,16 @@ export function App() {
     setUserSelectedPatches(true);
     setFromPatchId(nextFrom);
     setToPatchId(nextTo);
-    setCompSide('to');
-    pushRoute(activePage, activeCompId, nextFrom, nextTo, 'to', true);
-  };
-
-  const handleChangeSide = (nextSide: 'from' | 'to') => {
-    setCompSide(nextSide);
-    pushRoute(activePage, activeCompId, fromPatchId, toPatchId, nextSide, true);
+    pushRoute(activePage, activeCompId, nextFrom, nextTo, true);
   };
 
   const presetAndGo = (nextFrom: string, nextTo: string, page: RoutePage) => {
     setUserSelectedPatches(true);
     setFromPatchId(nextFrom);
     setToPatchId(nextTo);
-    setCompSide('to');
     setActivePage(page);
     setActiveCompId(null);
-    pushRoute(page, null, nextFrom, nextTo, 'to', false);
+    pushRoute(page, null, nextFrom, nextTo, false);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -173,10 +151,10 @@ export function App() {
 
   // Page document title sync for crisp browser tabs & history
   useEffect(() => {
-    const activeDetailPatch = mode !== 'same' && compSide === 'from' ? fromPatch.id : toPatch.id;
+    const activeDetailPatch = CURRENT_COMP_PATCH.id;
     const compTitle =
       activePage === 'compDetail' && activeCompId
-        ? (resolveCompDetailForPatch(snapshot, COMP_ENRICHMENTS, activeCompId, activeDetailPatch)?.card.name ?? 'Chi tiết đội hình')
+        ? (resolveCurrentCompDetail(snapshot, COMP_ENRICHMENTS, activeCompId, activeDetailPatch)?.card.name ?? 'Chi tiết đội hình')
         : 'Chi tiết đội hình';
     const titles: Record<RoutePage, string> = {
       home: 'ĐTCL Meta · Mùa 19 Nhạc Hội Muôn Màu',
@@ -188,7 +166,7 @@ export function App() {
       champions: 'Đồ theo tướng · ĐTCL Meta 19',
     };
     document.title = titles[activePage];
-  }, [activePage, activeCompId, compSide, mode, fromPatch.id, fromPatch.shortLabel, toPatch.id, toPatch.shortLabel]);
+  }, [activePage, activeCompId, fromPatch.id, fromPatch.shortLabel, toPatch.id, toPatch.shortLabel]);
 
   const SubpageContextBar = ({ title, desc }: { title: string; desc: string }) => (
     <div className="subpage-head">
@@ -262,22 +240,21 @@ export function App() {
 
         {activePage === 'comps' && (
           <>
-            <SubpageContextBar
-              title="Đội hình & cách xếp cờ"
-              desc="Xếp hạng từ 3 nguồn (TFTAcademy, TFT Flex, MetaTFT), kèm số liệu bổ sung Tactics.Tools, bàn cờ 4×7 và thay đổi Riot."
-            />
+            <div className="subpage-head">
+              <div>
+                <h1 className="page-title">Đội hình &amp; cách xếp cờ</h1>
+                <p className="page-desc">TFTAcademy, TFT Flex và MetaTFT · Bàn cờ 4×7, đồ chủ lực và số liệu Tactics.Tools.</p>
+              </div>
+            </div>
             <CompsView
               snapshot={snapshot}
               fromPatch={fromPatch}
               toPatch={toPatch}
               mode={mode}
-              activeSide={compSide}
-              onChangeSide={handleChangeSide}
+              activePatch={CURRENT_COMP_PATCH}
               balanceChanges={balanceChanges}
               onSelectChampion={setSelectedChampId}
-              onOpenCompDetail={(id, side) => navigate('compDetail', id, side)}
-              onJumpToPatch192={() => updatePatches(fromPatchId, '19.2')}
-              onOpenChanges={() => navigate('compare')}
+              onOpenCompDetail={(id) => navigate('compDetail', id)}
             />
           </>
         )}
@@ -288,9 +265,7 @@ export function App() {
             snapshot={snapshot}
             fromPatch={fromPatch}
             toPatch={toPatch}
-            mode={mode}
-            activeSide={compSide}
-            onChangeSide={handleChangeSide}
+            activePatch={CURRENT_COMP_PATCH}
             balanceChanges={balanceChanges}
             onNavigate={navigate}
             onSelectChampion={setSelectedChampId}

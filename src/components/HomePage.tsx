@@ -4,11 +4,12 @@ import {
   formatDateVi,
   formatPercent,
   formatPlace,
+  getLatestVerifiedCompPatchPair,
 } from '../lib/compare';
 import { buildHref, isPlainLeftClick, type RoutePage } from '../lib/router';
 import { COMP_ENRICHMENTS } from '../data/consensusSnapshot';
 import {
-  buildUnifiedComps,
+  buildCurrentComps,
   compareCardsDefault,
   evaluateUnifiedConsensus,
   getCardTierEvidence,
@@ -63,10 +64,11 @@ export function HomePage({
     .filter((c) => c.patchId === '19.2' && c.targetName === 'Lulu')
     .slice(0, 1);
 
-  const allUnified = buildUnifiedComps(snapshot, COMP_ENRICHMENTS);
+  const compPatch = getLatestVerifiedCompPatchPair(snapshot).toPatchId;
+  const allUnified = buildCurrentComps(snapshot, COMP_ENRICHMENTS, compPatch);
   const unifiedCompsCount = allUnified.length;
   const featuredCards = allUnified
-    .map((card) => ({ card, eval: evaluateUnifiedConsensus(card, toPatch.id) }))
+    .map((card) => ({ card, eval: evaluateUnifiedConsensus(card, compPatch, true) }))
     .sort((a, b) => compareCardsDefault(a, b, 'all'))
     .slice(0, 6);
 
@@ -212,7 +214,7 @@ export function HomePage({
           </div>
           <div className="featured-comp-rows">
             {featuredCards.map(({ card, eval: ev }) => {
-              const tierEv = getCardTierEvidence(card, 'all', toPatch.id, ev);
+              const tierEv = getCardTierEvidence(card, 'all', compPatch, ev, true);
               const badgeTier = tierEv.aggregateTier ?? tierEv.lowTier;
               const pillClass = badgeTier === 'D' ? 'C' : badgeTier;
               const sourceNames = [
