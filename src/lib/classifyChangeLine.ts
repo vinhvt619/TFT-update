@@ -93,15 +93,16 @@ export function classifyChangeLine(line: string, fallback: ChangeDirection = 'ad
   const allEqual = beforeNums.every((n, i) => n === afterNums[i]);
   if (allEqual) return 'adjust';
 
-  // Careful word-boundary / phrase matching so "giáp" (Armor) and "giá trị" (Value) NEVER match "giá" (cost)!
+  // Careful word-boundary / phrase matching so "giáp" (Armor) and "giá trị" (Value) NEVER match "giá" (cost),
+  // and "thưởng năng lượng / năng lượng nhận được / bonus mana / mana gained" stay positive (higher = better)!
   const isStatReductionPositive =
-    /(?:giảm kháng|shred|giảm giáp|sunder|rút ngắn|hút máu|hồi máu|mana regen|năng lượng hồi|phục hồi|tốc độ|mana reduction|giảm năng lượng|giảm tiêu hao|giáp|armor|kháng phép|magic resist|giá trị lá chắn)/.test(
+    /(?:giảm kháng|shred|giảm giáp|sunder|rút ngắn|hút máu|hồi máu|mana regen|năng lượng hồi|phục hồi|tốc độ|mana reduction|giảm năng lượng|giảm tiêu hao|thưởng năng lượng|năng lượng nhận được|bonus mana|mana gained|giáp|armor|kháng phép|magic resist|giá trị lá chắn)/.test(
       label,
     );
 
   const isLowerBetter =
     !isStatReductionPositive &&
-    /(?:^|\s)(?:năng lượng|tổng năng lượng|mana|total mana|thời gian hồi|cooldown|yêu cầu|required|requirement|needed|fame needed|số lần thi triển cần|máu tối thiểu|ngưỡng|minimum|giá vàng|giá mua|cost|phạt|penalty)(?:\s|$|:|-)/i.test(
+    /(?:^|\s)(?:năng lượng|tổng năng lượng|mana|total mana|thời gian hồi|cooldown|yêu cầu|required|requirement|needed|fame needed|số lần thi triển cần|máu tối thiểu|ngưỡng|minimum|giá vàng|giá mua|cost|phạt|penalty|vàng cần|cần để rút thưởng|gold required|gold needed|cashout requirement)(?:\s|$|:|-)/i.test(
       ` ${label} `,
     );
 
@@ -133,4 +134,27 @@ export function classifyChangeLine(line: string, fallback: ChangeDirection = 'ad
   if (ups > 0 && downs === 0) return isLowerBetter ? 'nerf' : 'buff';
   if (downs > 0 && ups === 0) return isLowerBetter ? 'buff' : 'nerf';
   return 'adjust';
+}
+
+/**
+ * Single shared overall direction aggregator used by both ingestion (sync-data.mjs)
+ * and tests/UI consistency checks.
+ * - Preserves explicit Riot 'new' / 'bugfix' section overrides.
+ * - Classifies each line purely with classifyChangeLine (no circular fallback).
+ * - Ignores incidental 'bugfix' lines when non-bugfix balance lines exist.
+ * - Mixed buff + nerf -> 'adjust'.
+ */
+export function aggregateChangeDirection(
+  lines: string[],
+  fallback: ChangeDirection = 'adjust',
+): ChangeDirection {
+  if (fallback === 'new' || fallback === 'bugfix') return fallback;
+  const dirs = lines.map((line) => classifyChangeLine(line, 'adjust')).filter((d) => d !== 'bugfix');
+  if (dirs.length === 0) return 'bugfix';
+  const hasBuff = dirs.includes('buff');
+  const hasNerf = dirs.includes('nerf');
+  if (hasBuff && !hasNerf) return 'buff';
+  if (hasNerf && !hasBuff) return 'nerf';
+  if (hasBuff && hasNerf) return 'adjust';
+  return fallback || 'adjust';
 }

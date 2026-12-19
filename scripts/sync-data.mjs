@@ -25,6 +25,7 @@ import {
   validateMetaTftProbe,
 } from './lib/refresh-core.mjs';
 import { extractMetaTftDom, findChromeBinary } from './lib/metatft-dom.mjs';
+import { aggregateChangeDirection } from '../src/lib/classifyChangeLine.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -174,82 +175,6 @@ function flattenChildren(node, prefix = '') {
   return out;
 }
 
-function parseFirstNumber(str) {
-  if (!str) return null;
-  const cleaned = str
-    .replace(/\./g, (m, offset, s) => {
-      const after = s.slice(offset + 1);
-      return /^\d{3}(\D|$)/.test(after) ? '' : '.';
-    })
-    .replace(/,/g, '.');
-  const m = cleaned.match(/-?\d+(?:\.\d+)?/);
-  return m ? Number(m[0]) : null;
-}
-
-function parseNumberList(str) {
-  if (!str) return [];
-  const normalized = str.replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2').replace(/(\d),(\d)/g, '$1.$2');
-  const matches = normalized.match(/\d+(?:\.\d+)?/g);
-  return matches ? matches.map(Number) : [];
-}
-
-function inferLineDirection(line) {
-  const lower = line.toLowerCase();
-  if (/sửa lỗi|fixed|no longer visually|now correctly|mô tả giờ|tooltip/.test(lower) && !line.includes('→')) {
-    return 'bugfix';
-  }
-  if (!line.includes('→')) return 'adjust';
-  const parts = line.split('→');
-  if (parts.length < 2) return 'adjust';
-  const beforeRaw = parts[0].split(':').slice(-1)[0];
-  const afterRaw = parts[1];
-  const isLowerBetter =
-    /(?:năng lượng|mana|thời gian hồi|cooldown|yêu cầu|required|needed|số lần thi triển cần|giá|cost|máu tối thiểu|ngưỡng|minimum|tổng năng lượng|total mana)/.test(lower) &&
-    !/(?:giảm kháng|shred|giảm giáp|sunder|rút ngắn|hút máu|hồi máu|mana regen|năng lượng hồi|phục hồi|tốc độ|mana reduction|giảm năng lượng|giảm tiêu hao)/.test(lower);
-  const isManaPair = /năng lượng|mana/.test(lower) && /\d+\s*\/\s*\d+/.test(beforeRaw) && /\d+\s*\/\s*\d+/.test(afterRaw);
-  const beforeNums = parseNumberList(beforeRaw);
-  const afterNums = parseNumberList(afterRaw);
-  if (beforeNums.length === 0 || afterNums.length === 0) return 'adjust';
-  if (isManaPair && beforeNums.length >= 2 && afterNums.length >= 2) {
-    const dStart = afterNums[0] - beforeNums[0];
-    const dMax = afterNums[1] - beforeNums[1];
-    if (dMax < 0 && dStart >= 0) return 'buff';
-    if (dMax > 0 && dStart <= 0) return 'nerf';
-    if (dStart > 0 && dMax === 0) return 'buff';
-    if (dStart < 0 && dMax === 0) return 'nerf';
-    return 'adjust';
-  }
-  const len = Math.min(beforeNums.length, afterNums.length);
-  let ups = 0;
-  let downs = 0;
-  for (let i = 0; i < len; i++) {
-    if (afterNums[i] > beforeNums[i]) ups++;
-    else if (afterNums[i] < beforeNums[i]) downs++;
-  }
-  if (ups > 0 && downs === 0) return isLowerBetter ? 'nerf' : 'buff';
-  if (downs > 0 && ups === 0) return isLowerBetter ? 'buff' : 'nerf';
-  if (ups === 0 && downs === 0) {
-    const b = parseFirstNumber(beforeRaw);
-    const a = parseFirstNumber(afterRaw);
-    if (b !== null && a !== null && a !== b) return (a > b) !== isLowerBetter ? 'buff' : 'nerf';
-  }
-  return 'adjust';
-}
-
-function aggregateDirection(lines, fallback = 'adjust') {
-  if (fallback === 'new' || fallback === 'bugfix') return fallback;
-  const dirs = lines.map(inferLineDirection).filter((d) => d !== 'bugfix');
-  if (dirs.length === 0) return 'bugfix';
-  const hasBuff = dirs.includes('buff');
-  const hasNerf = dirs.includes('nerf');
-  const hasAdjust = dirs.includes('adjust');
-  if (hasBuff && !hasNerf) return 'buff';
-  if (hasNerf && !hasBuff) return 'nerf';
-  if (hasBuff && hasNerf) return 'adjust';
-  if (hasAdjust) return fallback;
-  return 'adjust';
-}
-
 function normKey(s) {
   return String(s || '')
     .toLowerCase()
@@ -262,11 +187,25 @@ function normKey(s) {
     .trim();
 }
 
-function buildLookup(dict) {
+function normAugmentKey(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/[’'`]/g, '')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\s*\+\s*/g, '+ ')
+    .replace(/[^a-z0-9+]+/g, ' ')
+    .replace(/\s*\+/g, '+')
+    .trim();
+}
+
+function buildLookup(dict, keyFn = normKey) {
   const byName = new Map();
   for (const [id, entry] of Object.entries(dict)) {
-    const kVi = normKey(entry.nameVi);
-    const kEn = normKey(entry.nameEn);
+    const kVi = keyFn(entry.nameVi);
+    const kEn = keyFn(entry.nameEn);
     if (kVi && !byName.has(kVi)) byName.set(kVi, id);
     if (kEn && !byName.has(kEn)) byName.set(kEn, id);
   }
@@ -275,6 +214,15 @@ function buildLookup(dict) {
 
 function matchTargetId(name, category, lookups) {
   const raw = String(name || '').trim();
+  if (category === 'augment') {
+    const ka = normAugmentKey(raw);
+    if (!ka) return null;
+    if (lookups.augments.has(ka)) return lookups.augments.get(ka);
+    // Preserve explicit '+' variants: NEVER fall back from a missing '+' augment into a base augment
+    if (ka.includes('+')) return null;
+    const cleanedAug = normAugmentKey(raw.replace(/:/g, ' '));
+    return lookups.augments.has(cleanedAug) ? lookups.augments.get(cleanedAug) : null;
+  }
   const k = normKey(raw);
   if (!k) return null;
   if (category === 'champion' && k === 'akali') {
@@ -291,9 +239,7 @@ function matchTargetId(name, category, lookups) {
         ? lookups.traits
         : category === 'item'
           ? lookups.items
-          : category === 'augment'
-            ? lookups.augments
-            : null;
+          : null;
   if (primary && primary.has(k)) return primary.get(k);
   const cleaned = normKey(raw.replace(/\+/g, '').replace(/:/g, ' '));
   if (primary && primary.has(cleaned)) return primary.get(cleaned);
@@ -324,7 +270,7 @@ function parseRiot192Notes(blades, lookups, sourceUrl) {
       category,
       targetId,
       targetName: resolvedName,
-      direction: aggregateDirection(cleanLines, forceDir || 'adjust'),
+      direction: aggregateChangeDirection(cleanLines, forceDir || 'adjust'),
       lines: cleanLines,
       sourceUrl,
     });
@@ -374,8 +320,13 @@ function parseRiot192Notes(blades, lookups, sourceUrl) {
             continue;
           }
           for (const item of group.children) {
-            if (item.children.length === 0) pushChange('19.2', 'augment', groupName, [item.text], isNewGroup ? 'new' : null);
-            else pushChange('19.2', 'augment', item.text, item.children.flatMap((c) => flattenChildren(c)), isNewGroup ? 'new' : null);
+            if (item.children.length === 0) {
+              // Suppress bare duplicate subheading where Riot HTML repeats the augment's own name (e.g. Nhân Bản)
+              if (normKey(item.text) && normKey(item.text) === normKey(groupName)) continue;
+              pushChange('19.2', 'augment', groupName, [item.text], isNewGroup ? 'new' : null);
+            } else {
+              pushChange('19.2', 'augment', item.text, item.children.flatMap((c) => flattenChildren(c)), isNewGroup ? 'new' : null);
+            }
           }
         }
       }
@@ -414,7 +365,7 @@ function parseRiot191ViLaunch(blades, lookups, sourceUrl) {
       category,
       targetId: matchTargetId(cleanName, category, lookups),
       targetName: cleanName,
-      direction: forceDir || aggregateDirection(cleanLines, 'adjust'),
+      direction: forceDir || aggregateChangeDirection(cleanLines, 'adjust'),
       lines: cleanLines,
       sourceUrl,
     });
@@ -470,7 +421,7 @@ function parseRiot191MidPatches(blades, lookups, sourceUrl) {
       category,
       targetId,
       targetName: resolvedName,
-      direction: forceDir || aggregateDirection(cleanLines, 'adjust'),
+      direction: forceDir || aggregateChangeDirection(cleanLines, 'adjust'),
       lines: cleanLines,
       sourceUrl,
     });
@@ -539,7 +490,7 @@ function buildLookups(dicts) {
     champions: buildLookup(dicts.champions),
     traits: buildLookup(dicts.traits),
     items: buildLookup(dicts.items),
-    augments: buildLookup(dicts.augments),
+    augments: buildLookup(dicts.augments, normAugmentKey),
     championsById: new Map(Object.entries(dicts.champions)),
     traitsById: new Map(Object.entries(dicts.traits)),
     itemsById: new Map(Object.entries(dicts.items)),
