@@ -1,8 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { COMP_ENRICHMENTS } from '../src/data/consensusSnapshot.ts';
 import {
   buildUnifiedComps,
-  cardHasSource,
   cardMatchesTierFilter,
   compareCardsDefault,
   evaluateUnifiedConsensus,
@@ -10,6 +8,7 @@ import {
 } from '../src/lib/consensus.ts';
 
 const snapshot = JSON.parse(readFileSync(new URL('../src/data/snapshot.json', import.meta.url), 'utf8'));
+const curated = JSON.parse(readFileSync(new URL('../src/data/curatedSources.json', import.meta.url), 'utf8'));
 
 let failed = 0;
 function assert(label, actual, expected) {
@@ -18,105 +17,99 @@ function assert(label, actual, expected) {
   console.log(`${ok ? 'PASS' : 'FAIL'} ${label}: ${actual} (expected ${expected})`);
 }
 
-// 1. Unified 4-source union & deduplication
-const cards = buildUnifiedComps(snapshot, COMP_ENRICHMENTS);
-const ids = cards.map((c) => c.id);
-const uniqueIds = new Set(ids);
+function assertLiveInvariants(label, snap, cur) {
+  const cards = buildUnifiedComps(snap, cur.enrichments);
+  const uniqueIds = new Set(cards.map((c) => c.id));
+  const activeAcad = snap.comps.tftAcademy.filter((c) => c.isPublic === true);
+  const activeAcadIds = new Set(activeAcad.map((c) => c.id));
+  const unmatchedTt = snap.comps.tacticsTools.filter(
+    (t) => !t.equivalentCompId || !activeAcadIds.has(t.equivalentCompId),
+  );
 
-assert('total unified cards === 48 (47 active Academy + 1 unmatched TT)', cards.length, 48);
-assert('zero duplicate canonical IDs', uniqueIds.size, cards.length);
+  assert(`${label}: unified count === active Academy + unmatched TT`, cards.length, activeAcad.length + unmatchedTt.length);
+  assert(`${label}: zero duplicate canonical IDs`, uniqueIds.size, cards.length);
+  assert(`${label}: all active Academy boards present`, activeAcad.every((a) => cards.some((c) => c.tftAcademy?.compId === a.id)), true);
 
-const activeAcad = snapshot.comps.tftAcademy.filter((c) => c.isPublic === true);
-assert('all 47 active Academy boards present', activeAcad.every((a) => cards.some((c) => c.tftAcademy?.compId === a.id)), true);
+  const ttDupOk = snap.comps.tacticsTools.every(
+    (tt) => cards.filter((c) => c.tacticsTools?.compId === tt.id).length === 1,
+  );
+  assert(`${label}: every TT cluster appears exactly once`, ttDupOk, true);
 
-for (const tt of snapshot.comps.tacticsTools) {
-  const matches = cards.filter((c) => c.tacticsTools?.compId === tt.id);
-  assert(`TT cluster ${tt.id} appears exactly once`, matches.length, 1);
+  // Never conflate an active Academy X situational comp with a TT stats cluster
+  const badXMerge = cards.some((c) => c.tftAcademy?.tier === 'X' && c.tacticsTools !== null);
+  assert(`${label}: no conditional Academy X merged with TT`, badXMerge, false);
+
+  // Verify sourcesCount, range badge consistency, and no false strong across mixed scopes
+  let countOk = true;
+  let badgeOk = true;
+  let falseStrong = false;
+  for (const card of cards) {
+    const manualCount =
+      (card.tacticsTools ? 1 : 0) +
+      (card.tftAcademy ? 1 : 0) +
+      (card.tftFlex ? 1 : 0) +
+      (card.metaTft ? 1 : 0);
+    if (card.sourcesCount !== manualCount) countOk = false;
+    const ev = evaluateUnifiedConsensus(card, '19.2');
+    const badge = getCardTierEvidence(card, 'all', '19.2', ev);
+    if (ev.rankedSourceCount >= 2) {
+      const expected = ev.lowestTier === ev.highestTier ? ev.lowestTier : `${ev.lowestTier}–${ev.highestTier}`;
+      if (badge.label !== expected) badgeOk = false;
+    }
+    if (ev.status === 'strong') {
+      const scopes = new Set(
+        [card.tacticsTools, card.tftAcademy, card.tftFlex, card.metaTft]
+          .filter((x) => x && (x.isRanked ?? true))
+          .map((x) => `${x.patchId}|${x.rankScope}|${x.windowKind}`),
+      );
+      if (scopes.size !== 1) falseStrong = true;
+    }
+  }
+  assert(`${label}: sourcesCount consistent`, countOk, true);
+  assert(`${label}: range badges match consensus min/max`, badgeOk, true);
+  assert(`${label}: zero false strong across mixed scopes`, falseStrong, false);
+
+  // Rejected emblem slugs never leak into active tftFlex votes
+  const rejectedSlugs = new Set(['qiyana-evelynn-reroll', 'draven-viego-kaisa-reroll']);
+  const leakedRejected = cards.some((c) => c.tftFlex && rejectedSlugs.has(c.tftFlex.slug));
+  assert(`${label}: no rejected emblem Flex slugs active`, leakedRejected, false);
+
+  // Live verified matches remain intact (zero unexpectedly held references on unmodified live snapshot)
+  if (label === 'live') {
+    const heldCount = cards.reduce((acc, c) => acc + c.heldReferences.length, 0);
+    assert(`${label}: zero valid curated links unexpectedly held`, heldCount, 0);
+  }
+
+  // Legacy patch 19.1d marks ALL cards reference_only with 0 comparable sources
+  const legacyOk = cards.every((c) => {
+    const ev = evaluateUnifiedConsensus(c, '19.1d');
+    return ev.status === 'reference_only' && ev.comparableSourceCount === 0;
+  });
+  assert(`${label}: legacy 19.1d all reference_only`, legacyOk, true);
 }
 
-const ttCount = cards.filter((c) => cardHasSource(c, 'tactics_tools')).length;
-const acCount = cards.filter((c) => cardHasSource(c, 'tftacademy')).length;
-const fxCount = cards.filter((c) => cardHasSource(c, 'tftflex')).length;
-const mtCount = cards.filter((c) => cardHasSource(c, 'metatft')).length;
-const multiCount = cards.filter((c) => c.sourcesCount >= 2).length;
+// 1. Live snapshot invariants (durable across legitimate roster rotation/add/remove!)
+assertLiveInvariants('live', snapshot, curated);
 
-assert('TT source count === 5', ttCount, 5);
-assert('TFTAcademy source count === 47', acCount, 47);
-assert('TFT Flex source count === 9', fxCount, 9);
-assert('MetaTFT source count === 7', mtCount, 7);
-assert('multi-source (>= 2) count === 11', multiCount, 11);
+// 2. Simulated legitimate roster change scenario (added Academy comp, dropped inactive comp, rotated TT cluster)
+const rotatedSnap = structuredClone(snapshot);
+rotatedSnap.comps.tftAcademy.push({
+  ...rotatedSnap.comps.tftAcademy[0],
+  id: 'tfta-set-19-new-meta-comp',
+  name: 'New Meta Comp',
+  isPublic: true,
+  patchId: '19.2b',
+});
+rotatedSnap.comps.tftAcademy.push({
+  ...rotatedSnap.comps.tftAcademy[0],
+  id: 'tfta-set-19-retired-comp',
+  name: 'Retired Comp',
+  isPublic: false,
+});
+rotatedSnap.comps.tacticsTools = rotatedSnap.comps.tacticsTools.slice(0, -1); // rotate out 1 TT cluster
+assertLiveInvariants('roster-rotated', rotatedSnap, curated);
 
-// 2. Exact 4-source badge evidence (all matched ranked sources, NOT Academy-first)
-const byId = new Map(cards.map((c) => [c.id, c]));
-const jax = byId.get('tfta-set-19-jaxdd');
-const vayne = byId.get('tfta-set-19-vayne-graves');
-const qiyana = byId.get('tfta-set-19-samira-qiyana');
-const draven = byId.get('tfta-set-19-draven-kaisa');
-const kayle = byId.get('tfta-set-19-jazz-pentakill');
-const aurora = byId.get('tfta-set-19-backstage-access');
-const hitmaker = byId.get('tt-024054154004113ee43b43c43e441406TFTSet19');
-const beast = byId.get('tfta-set-19-gu-feng');
-const morde = byId.get('tfta-set-19-chordekaiser');
-const jhin = byId.get('tfta-set-19-jhin-flex');
-const ashe = byId.get('tfta-set-19-ashe-lulu');
-const olaf = byId.get('tfta-set-19-axe-crescendo-olaf');
-
-const jaxEv = getCardTierEvidence(jax, 'all', '19.2');
-assert('Jax all-source badge label === A–S', jaxEv.label, 'A–S');
-assert('Jax all-source subLabel === 4 nguồn', jaxEv.subLabel, '4 nguồn');
-assert('Jax all-source isRange === true', jaxEv.isRange, true);
-assert('Jax all-source lowTier === A (conservative floor)', jaxEv.lowTier, 'A');
-assert('Jax TT filter badge === A', getCardTierEvidence(jax, 'tactics_tools', '19.2').label, 'A');
-assert('Jax Academy filter badge === S', getCardTierEvidence(jax, 'tftacademy', '19.2').label, 'S');
-assert('Jax Flex filter badge === S', getCardTierEvidence(jax, 'tftflex', '19.2').label, 'S');
-assert('Jax MetaTFT filter badge === A', getCardTierEvidence(jax, 'metatft', '19.2').label, 'A');
-
-const vayneEv = getCardTierEvidence(vayne, 'all', '19.2');
-assert('Vayne all-source badge label === B–A (TT B, Ac A, Fx A, Mt A)', vayneEv.label, 'B–A');
-assert('Vayne all-source subLabel === 4 nguồn', vayneEv.subLabel, '4 nguồn');
-assert('Vayne all-source isRange === true', vayneEv.isRange, true);
-assert('Vayne TT filter badge === B', getCardTierEvidence(vayne, 'tactics_tools', '19.2').label, 'B');
-assert('Vayne Academy filter badge === A', getCardTierEvidence(vayne, 'tftacademy', '19.2').label, 'A');
-
-assert('Qiyana all-source badge label === A–S', getCardTierEvidence(qiyana, 'all', '19.2').label, 'A–S');
-assert('Draven all-source badge label === A (3 nguồn)', `${getCardTierEvidence(draven, 'all', '19.2').label}/${getCardTierEvidence(draven, 'all', '19.2').subLabel}`, 'A/3 nguồn');
-assert('Kayle all-source badge label === A–S', getCardTierEvidence(kayle, 'all', '19.2').label, 'A–S');
-assert('Aurora all-source badge label === A (3 nguồn)', `${getCardTierEvidence(aurora, 'all', '19.2').label}/${getCardTierEvidence(aurora, 'all', '19.2').subLabel}`, 'A/3 nguồn');
-assert('Hitmaker Xayah all-source badge label === B–A', getCardTierEvidence(hitmaker, 'all', '19.2').label, 'B–A');
-assert('Hitmaker Xayah remains separate from BEAST Gu Feng X', hitmaker.tftAcademy, null);
-assert('BEAST Gu Feng X badge label === X', getCardTierEvidence(beast, 'all', '19.2').label, 'X');
-assert('BEAST Gu Feng X isSituational === true', getCardTierEvidence(beast, 'all', '19.2').isSituational, true);
-assert('Chordekaiser all-source badge label === B (2 nguồn)', `${getCardTierEvidence(morde, 'all', '19.2').label}/${getCardTierEvidence(morde, 'all', '19.2').subLabel}`, 'B/2 nguồn');
-assert('Jazz Jhin all-source badge label === C–B', getCardTierEvidence(jhin, 'all', '19.2').label, 'C–B');
-assert('Ashe Lulu all-source badge label === B–A', getCardTierEvidence(ashe, 'all', '19.2').label, 'B–A');
-
-const olafEv = getCardTierEvidence(olaf, 'all', '19.2');
-assert('Olaf all-source badge label === D (only ordered vote Flex D)', olafEv.label, 'D');
-assert('Olaf keeps isSituational === true (Academy X)', olafEv.isSituational, true);
-assert('Olaf Academy filter badge === X', getCardTierEvidence(olaf, 'tftacademy', '19.2').label, 'X');
-
-// 3. Default ordering reflects ALL 4 sources conservatively (no TT avgPlace fallback, no Academy priority)
-const ordered192 = cards
-  .map((card) => ({ card, eval: evaluateUnifiedConsensus(card, '19.2') }))
-  .sort((a, b) => compareCardsDefault(a, b, 'all'));
-assert('default #1 is JAXDD (A–S, 4 nguồn)', ordered192[0].card.id, 'tfta-set-19-jaxdd');
-assert('Qiyana (A–S, floor A) ranks above Vayne (B–A, floor B)', ordered192.findIndex((x) => x.card.id === 'tfta-set-19-samira-qiyana') < ordered192.findIndex((x) => x.card.id === 'tfta-set-19-vayne-graves'), true);
-assert('Aurora (A, floor A) ranks above Vayne (B–A, floor B)', ordered192.findIndex((x) => x.card.id === 'tfta-set-19-backstage-access') < ordered192.findIndex((x) => x.card.id === 'tfta-set-19-vayne-graves'), true);
-assert('Vayne (B–A, 4 nguồn) ranks above Hitmaker (B–A, 3 nguồn)', ordered192.findIndex((x) => x.card.id === 'tfta-set-19-vayne-graves') < ordered192.findIndex((x) => x.card.id === 'tt-024054154004113ee43b43c43e441406TFTSet19'), true);
-assert('Chordekaiser (B, floor B) ranks above Jazz Jhin (C–B, floor C)', ordered192.findIndex((x) => x.card.id === 'tfta-set-19-chordekaiser') < ordered192.findIndex((x) => x.card.id === 'tfta-set-19-jhin-flex'), true);
-
-// 4. Tier filter semantics ('all' = ANY source has tier; single source = exact provider tier)
-assert('unfiltered tier S matches JAXDD (A–S)', cardMatchesTierFilter(jax, 'S', 'all'), true);
-assert('unfiltered tier A matches JAXDD (A–S)', cardMatchesTierFilter(jax, 'A', 'all'), true);
-assert('unfiltered tier B matches Vayne (B–A)', cardMatchesTierFilter(vayne, 'B', 'all'), true);
-assert('unfiltered tier A matches Vayne (B–A)', cardMatchesTierFilter(vayne, 'A', 'all'), true);
-assert('unfiltered tier X matches BEAST Gu Feng', cardMatchesTierFilter(beast, 'X', 'all'), true);
-assert('unfiltered tier X matches Olaf (Academy X)', cardMatchesTierFilter(olaf, 'X', 'all'), true);
-assert('TT filter tier S does NOT match JAXDD (TT=A)', cardMatchesTierFilter(jax, 'S', 'tactics_tools'), false);
-assert('TT filter tier S matches Qiyana (TT=S)', cardMatchesTierFilter(qiyana, 'S', 'tactics_tools'), true);
-assert('Academy filter tier A does NOT match JAXDD (Ac=S)', cardMatchesTierFilter(jax, 'A', 'tftacademy'), false);
-
-// 5. Prove changing ONLY TFT Flex or MetaTFT alters badge range & default order (Academy untouched)
+// 3. Deterministic pinned fixture tests (badge ranges, default order, Flex/MetaTFT sensitivity, single-source isolation)
 const makeSyn = (overrides) => ({
   id: 'mock',
   name: 'Mock',
@@ -132,6 +125,7 @@ const makeSyn = (overrides) => ({
   detailCompId: 'mock',
   isSituational: false,
   rejectedVariants: [],
+  heldReferences: [],
   tacticsTools: null,
   tftAcademy: { compId: 'x', name: 'Mock', tier: 'A', isRanked: true, patchId: '19.2', playstyle: '', mayIncludeHotfix: false, updatedAt: null, rankScope: 'editorial', windowKind: 'editorial', sourceUrl: '' },
   tftFlex: { slug: 'x', title: 'x', tier: 'A', patchId: '19.2', rankScope: 'editorial', windowKind: 'editorial', methodologyNote: '', updatedAt: '', sourceUrl: '', matchNote: '' },
@@ -141,54 +135,81 @@ const makeSyn = (overrides) => ({
   ...overrides,
 });
 
-const alphaBase = makeSyn({ id: 'a', name: 'Alpha' }); // Ac A, Fx A, Mt A -> A
-const betaBase = makeSyn({ id: 'b', name: 'Beta' }); // Ac A, Fx A, Mt A -> A
-const betaWithMetaS = makeSyn({
-  id: 'b',
-  name: 'Beta',
-  metaTft: { ...betaBase.metaTft, tier: 'S' },
+const fixJax = makeSyn({
+  id: 'jax',
+  name: 'JAXDD',
+  tacticsTools: { compId: 'tt-jax', name: 'Jax', tier: 'A', avgPlace: 4.15, top4Rate: 55.8, winRate: 19.8, games: 14000, patchId: '19.2', dateRange: null, mayIncludeHotfix: true, updatedAt: null, rankScope: 'diamond_plus', windowKind: 'mixed_hotfix', sourceUrl: '', carries: [], traits: [] },
+  tftAcademy: { compId: 'ac-jax', name: 'JAXDD', tier: 'S', isRanked: true, patchId: '19.2', playstyle: '', mayIncludeHotfix: false, updatedAt: null, rankScope: 'editorial', windowKind: 'editorial', sourceUrl: '' },
+  tftFlex: { slug: 'jax', title: 'Jax', tier: 'S', patchId: '19.2', rankScope: 'editorial', windowKind: 'editorial', methodologyNote: '', updatedAt: '', sourceUrl: '', matchNote: '' },
+  metaTft: { title: 'Jax', tier: 'A', avgPlace: 4.35, pickRate: 0.5, winRate: 18.5, playstyleLabel: '', patchId: '19.2b', rankScope: 'diamond_plus', windowKind: 'last_3_days', windowLabel: '', capturedAt: '', sourceUrl: '', matchNote: '' },
+  sourcesCount: 4,
 });
-assert('MetaTFT change alone flips Beta badge A -> A–S', getCardTierEvidence(betaWithMetaS, 'all', '19.2').label, 'A–S');
-const sortMetaTest = [
-  { card: alphaBase, eval: evaluateUnifiedConsensus(alphaBase, '19.2') },
-  { card: betaWithMetaS, eval: evaluateUnifiedConsensus(betaWithMetaS, '19.2') },
-].sort((x, y) => compareCardsDefault(x, y, 'all'));
-assert('MetaTFT S alone moves Beta ahead of Alpha in default order', sortMetaTest[0].card.id, 'b');
-
-const alphaWithFlexB = makeSyn({
-  id: 'a',
-  name: 'Alpha',
-  tftFlex: { ...alphaBase.tftFlex, tier: 'B' },
+const fixVayne = makeSyn({
+  id: 'vayne',
+  name: 'Vayne Graves',
+  tacticsTools: { compId: 'tt-vayne', name: 'Vayne', tier: 'B', avgPlace: 4.3, top4Rate: 55.3, winRate: 9.5, games: 18000, patchId: '19.2', dateRange: null, mayIncludeHotfix: true, updatedAt: null, rankScope: 'diamond_plus', windowKind: 'mixed_hotfix', sourceUrl: '', carries: [], traits: [] },
+  sourcesCount: 4,
 });
-assert('TFT Flex change alone flips Alpha badge A -> B–A', getCardTierEvidence(alphaWithFlexB, 'all', '19.2').label, 'B–A');
-const sortFlexTest = [
-  { card: alphaWithFlexB, eval: evaluateUnifiedConsensus(alphaWithFlexB, '19.2') },
-  { card: betaBase, eval: evaluateUnifiedConsensus(betaBase, '19.2') },
-].sort((x, y) => compareCardsDefault(x, y, 'all'));
-assert('TFT Flex B alone drops Alpha below Beta in default order', sortFlexTest[0].card.id, 'b');
+const fixOlaf = makeSyn({
+  id: 'olaf',
+  name: 'Axe Crescendo Olaf',
+  isSituational: true,
+  tftAcademy: { compId: 'ac-olaf', name: 'Olaf', tier: 'X', isRanked: false, patchId: '19.2', playstyle: '', mayIncludeHotfix: false, updatedAt: null, rankScope: 'editorial', windowKind: 'editorial', sourceUrl: '' },
+  tftFlex: { slug: 'olaf', title: 'Olaf', tier: 'D', patchId: '19.2', rankScope: 'editorial', windowKind: 'editorial', methodologyNote: '', updatedAt: '', sourceUrl: '', matchNote: '' },
+  metaTft: null,
+  sourcesCount: 2,
+});
 
-// Changing MetaTFT/Flex MUST NOT change ordering when filtering strictly to TFTAcademy
-const academyOnlySort = [
-  { card: alphaWithFlexB, eval: evaluateUnifiedConsensus(alphaWithFlexB, '19.2') },
-  { card: betaWithMetaS, eval: evaluateUnifiedConsensus(betaWithMetaS, '19.2') },
-].sort((x, y) => compareCardsDefault(x, y, 'tftacademy'));
-assert('Academy filter sort ignores Flex/MetaTFT (Alpha stays before Beta by name)', academyOnlySort[0].card.id, 'a');
+assert('fixture JAXDD all-source label === A–S', getCardTierEvidence(fixJax, 'all', '19.2').label, 'A–S');
+assert('fixture JAXDD subLabel === 4 nguồn', getCardTierEvidence(fixJax, 'all', '19.2').subLabel, '4 nguồn');
+assert('fixture JAXDD TT filter === A', getCardTierEvidence(fixJax, 'tactics_tools', '19.2').label, 'A');
+assert('fixture JAXDD Academy filter === S', getCardTierEvidence(fixJax, 'tftacademy', '19.2').label, 'S');
+assert('fixture Vayne all-source label === B–A', getCardTierEvidence(fixVayne, 'all', '19.2').label, 'B–A');
+assert('fixture Olaf label === D + isSituational', `${getCardTierEvidence(fixOlaf, 'all', '19.2').label}/${getCardTierEvidence(fixOlaf, 'all', '19.2').isSituational}`, 'D/true');
+assert('legacy 19.1d tooltip marks reference only', /Chỉ tham khảo 19\.2\/19\.2b/.test(getCardTierEvidence(fixJax, 'all', '19.1d').tooltip), true);
+assert('unfiltered tier S matches JAXDD (A–S)', cardMatchesTierFilter(fixJax, 'S', 'all'), true);
+assert('unfiltered tier A matches JAXDD (A–S)', cardMatchesTierFilter(fixJax, 'A', 'all'), true);
+assert('TT filter tier S does NOT match JAXDD (TT=A)', cardMatchesTierFilter(fixJax, 'S', 'tactics_tools'), false);
+assert('unfiltered tier X matches Olaf (Academy X)', cardMatchesTierFilter(fixOlaf, 'X', 'all'), true);
 
-// No cross-provider avgPlace fallback when floor/ceil/counts tie
-const tieMetaLow = makeSyn({ id: 't1', name: 'Zeta', metaTft: { ...alphaBase.metaTft, avgPlace: 3.9 } });
-const tieMetaHigh = makeSyn({ id: 't2', name: 'Alpha', metaTft: { ...alphaBase.metaTft, avgPlace: 4.9 } });
-const noAvgPlaceFallback = [
-  { card: tieMetaLow, eval: evaluateUnifiedConsensus(tieMetaLow, '19.2') },
-  { card: tieMetaHigh, eval: evaluateUnifiedConsensus(tieMetaHigh, '19.2') },
-].sort((x, y) => compareCardsDefault(x, y, 'all'));
-assert('default sort breaks ties by name, not raw avgPlace', noAvgPlaceFallback[0].card.id, 't2');
+// MetaTFT-only and Flex-only sensitivity mutations
+const alphaBase = makeSyn({ id: 'a', name: 'Alpha' });
+const betaBase = makeSyn({ id: 'b', name: 'Beta' });
+const betaMetaS = makeSyn({ id: 'b', name: 'Beta', metaTft: { ...betaBase.metaTft, tier: 'S' } });
+assert('MetaTFT change alone flips Beta badge A -> A–S', getCardTierEvidence(betaMetaS, 'all', '19.2').label, 'A–S');
+assert(
+  'MetaTFT S alone moves Beta ahead of Alpha',
+  [{ card: alphaBase, eval: evaluateUnifiedConsensus(alphaBase, '19.2') }, { card: betaMetaS, eval: evaluateUnifiedConsensus(betaMetaS, '19.2') }]
+    .sort((x, y) => compareCardsDefault(x, y, 'all'))[0].card.id,
+  'b',
+);
 
-// 6. Legacy patch 19.1d -> ALL 48 reference_only & tooltip notes historical scope
-const legacyEvals = cards.map((c) => evaluateUnifiedConsensus(c, '19.1d'));
-assert('legacy 19.1d all 48 reference_only', legacyEvals.every((ev) => ev.status === 'reference_only'), true);
-assert('legacy 19.1d tooltip marks reference only', /Chỉ tham khảo 19\.2\/19\.2b/.test(getCardTierEvidence(jax, 'all', '19.1d').tooltip), true);
+const alphaFlexB = makeSyn({ id: 'a', name: 'Alpha', tftFlex: { ...alphaBase.tftFlex, tier: 'B' } });
+assert('TFT Flex change alone flips Alpha badge A -> B–A', getCardTierEvidence(alphaFlexB, 'all', '19.2').label, 'B–A');
+assert(
+  'TFT Flex B alone drops Alpha below Beta',
+  [{ card: alphaFlexB, eval: evaluateUnifiedConsensus(alphaFlexB, '19.2') }, { card: betaBase, eval: evaluateUnifiedConsensus(betaBase, '19.2') }]
+    .sort((x, y) => compareCardsDefault(x, y, 'all'))[0].card.id,
+  'b',
+);
+assert(
+  'Academy filter sort ignores Flex/MetaTFT (Alpha stays first)',
+  [{ card: alphaFlexB, eval: evaluateUnifiedConsensus(alphaFlexB, '19.2') }, { card: betaMetaS, eval: evaluateUnifiedConsensus(betaMetaS, '19.2') }]
+    .sort((x, y) => compareCardsDefault(x, y, 'tftacademy'))[0].card.id,
+  'a',
+);
 
-// 7. Synthetic strong & weak & X guards
+// No cross-provider avgPlace fallback
+const tieZeta = makeSyn({ id: 't1', name: 'Zeta', metaTft: { ...alphaBase.metaTft, avgPlace: 3.9 } });
+const tieAlpha = makeSyn({ id: 't2', name: 'Alpha', metaTft: { ...alphaBase.metaTft, avgPlace: 4.9 } });
+assert(
+  'default sort breaks ties by name, not raw avgPlace',
+  [{ card: tieZeta, eval: evaluateUnifiedConsensus(tieZeta, '19.2') }, { card: tieAlpha, eval: evaluateUnifiedConsensus(tieAlpha, '19.2') }]
+    .sort((x, y) => compareCardsDefault(x, y, 'all'))[0].card.id,
+  't2',
+);
+
+// Synthetic strong & weak 3/3
 assert(
   'synthetic 3/3 same-scope A/A/S -> strong',
   evaluateUnifiedConsensus(
@@ -214,8 +235,37 @@ assert(
   'moderate',
 );
 
+// Synthetic changed-board / X-transition drift guards inside buildUnifiedComps
+const driftBaseSnap = structuredClone(snapshot);
+const driftJax = driftBaseSnap.comps.tftAcademy.find((c) => c.id === 'tfta-set-19-jaxdd');
+driftJax.board = driftJax.board.filter((u) => u.unitId !== 'DA_Seraphine19_Indie'); // drop required core unit!
+const driftKayle = driftBaseSnap.comps.tftAcademy.find((c) => c.id === 'tfta-set-19-jazz-pentakill');
+driftKayle.tier = 'X'; // non-situational comp flipped to conditional X!
+const driftCards = buildUnifiedComps(driftBaseSnap, curated.enrichments);
+const driftedJaxCard = driftCards.find((c) => c.id === 'tfta-set-19-jaxdd');
+const driftedKayleCard = driftCards.find((c) => c.id === 'tfta-set-19-jazz-pentakill');
+const olafDriftCard = driftCards.find((c) => c.id === 'tfta-set-19-axe-crescendo-olaf');
+
+assert('changed board drops tftFlex from active vote', driftedJaxCard.tftFlex, null);
+assert('changed board drops metaTft from active vote', driftedJaxCard.metaTft, null);
+assert('changed board holds both references with date & reason', driftedJaxCard.heldReferences.length, 2);
+assert('changed board held reference mentions cần đối chiếu lại', /cần đối chiếu lại/i.test(driftedJaxCard.heldReferences[0].reason), true);
+assert('changed board excludes held sources from sourcesCount', driftedJaxCard.sourcesCount, 2); // only Academy + TT remain
+const driftedJaxFlexRef = driftedJaxCard.heldReferences.find((r) => r.source === 'TFT Flex');
+const driftedJaxMetaRef = driftedJaxCard.heldReferences.find((r) => r.source === 'MetaTFT');
+assert('changed board suppresses tftFlex tier filter match', cardMatchesTierFilter(driftedJaxCard, driftedJaxFlexRef.tier, 'tftflex'), false);
+assert('changed board suppresses metaTft tier filter match', cardMatchesTierFilter(driftedJaxCard, driftedJaxMetaRef.tier, 'metatft'), false);
+assert('changed board observedSourceCount excludes held sources', evaluateUnifiedConsensus(driftedJaxCard, '19.2b').observedSourceCount, 2);
+assert('changed board preserves original curated date on held reference', Boolean(driftedJaxCard.heldReferences[0].date), true);
+
+assert('non-situational Academy -> X suppresses Flex/MetaTFT votes', `${driftedKayleCard.tftFlex}/${driftedKayleCard.metaTft}`, 'null/null');
+assert('non-situational Academy -> X preserves heldReferences', driftedKayleCard.heldReferences.length, 2);
+assert('non-situational Academy -> X has 0 rankedSourceCount', evaluateUnifiedConsensus(driftedKayleCard, '19.2b').rankedSourceCount, 0);
+assert('known situational Olaf (isSituational=true, X) KEEPS Flex D vote intact', olafDriftCard.tftFlex?.tier, 'D');
+assert('known situational Olaf has 0 heldReferences', olafDriftCard.heldReferences.length, 0);
+
 if (failed > 0) {
-  console.error(`\n${failed} unified 4-source check(s) failed!`);
+  console.error(`\n${failed} consensus check(s) failed!`);
   process.exit(1);
 }
-console.log('\nAll unified 4-source range/order checks PASSED.');
+console.log('\nAll durable & fixture 4-source consensus checks PASSED.');

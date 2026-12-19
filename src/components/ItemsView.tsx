@@ -47,6 +47,7 @@ export function ItemsView({
   const [sortAsc, setSortAsc] = useState(true);
 
   const cmp = useMemo(() => canCompareStats(snapshot, fromPatch, toPatch, 'items'), [snapshot, fromPatch, toPatch]);
+  const itemsPatch = snapshot.editorialTiers192.itemsPatch ?? '19.2';
 
   const changesByItemId = useMemo(() => {
     const map = new Map<string, BalanceChange[]>();
@@ -185,11 +186,11 @@ export function ItemsView({
         </select>
         <select
           className="control-select toolbar-select"
-          aria-label="Lọc theo hạng biên tập 19.2"
+          aria-label={`Lọc theo hạng biên tập ${itemsPatch}`}
           value={tierFilter}
           onChange={(e) => setTierFilter(e.target.value as 'all' | Tier)}
         >
-          <option value="all">Hạng 19.2: Tất cả</option>
+          <option value="all">Hạng {itemsPatch}: Tất cả</option>
           <option value="S">Hạng S</option>
           <option value="A">Hạng A</option>
           <option value="B">Hạng B</option>
@@ -229,7 +230,7 @@ export function ItemsView({
               <thead>
                 <tr>
                   <th>Trang bị</th>
-                  <th>Hạng 19.2</th>
+                  <th>Hạng {itemsPatch}</th>
                   <th className="is-num">Từ ({fromPatch.shortLabel})</th>
                   <th className="is-num">
                     <button
@@ -319,7 +320,7 @@ export function ItemsView({
                       </td>
                       <td>
                         {editorialTier ? (
-                          <span className={`tier-pill is-sm tier-${editorialTier}`} title="Hạng biên tập TFTAcademy 19.2">
+                          <span className={`tier-pill is-sm tier-${editorialTier}`} title={`Hạng biên tập TFTAcademy ${itemsPatch}`}>
                             {editorialTier}
                           </span>
                         ) : (

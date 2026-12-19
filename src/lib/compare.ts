@@ -159,12 +159,12 @@ export function getCoverageSummary(snapshot: TftSnapshot, fromPatch: PatchInfo, 
   const itemsCmp = canCompareStats(snapshot, fromPatch, toPatch, 'items');
   const champsCmp = canCompareStats(snapshot, fromPatch, toPatch, 'champions');
   const changes = getRelevantBalanceChanges(snapshot, fromPatch, toPatch);
-  const has192To = toPatch.id === '19.2';
+  const augsPatch = snapshot.editorialTiers192.augmentsPatch ?? snapshot.editorialTiers192.augments[0]?.patchId ?? '19.2';
 
   return {
-    compsStatsCount: has192To ? snapshot.comps.tacticsTools.length : 0,
-    compsEditorialCount: has192To ? snapshot.comps.tftAcademy.length : 0,
-    augmentsEditorialCount: has192To ? snapshot.editorialTiers192.augments.length : 0,
+    compsStatsCount: snapshot.comps.tacticsTools.filter((c) => c.patchId === toPatch.id).length,
+    compsEditorialCount: snapshot.comps.tftAcademy.filter((c) => c.patchId === toPatch.id).length,
+    augmentsEditorialCount: augsPatch === toPatch.id ? snapshot.editorialTiers192.augments.length : 0,
     itemsPairedCount:
       itemsCmp.comparable && itemsCmp.fromBucket && itemsCmp.toBucket
         ? Object.keys(itemsCmp.toBucket.items).filter((id) => Boolean(itemsCmp.fromBucket?.items[id])).length

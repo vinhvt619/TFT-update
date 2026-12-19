@@ -82,6 +82,16 @@ export interface TftAcademyEvidence {
   sourceUrl: string;
 }
 
+export interface HeldSourceReference {
+  source: 'TFT Flex' | 'MetaTFT';
+  title: string;
+  tier: SourceTier;
+  patchId: string;
+  date: string;
+  sourceUrl: string;
+  reason: string;
+}
+
 export interface UnifiedComp {
   id: string; // Canonical comp ID (active Academy comp.id when present, else unmatched TT comp.id)
   name: string;
@@ -99,11 +109,12 @@ export interface UnifiedComp {
   conditionNote?: string;
   proRefNote?: string | null;
   rejectedVariants: RejectedVariant[];
+  heldReferences: HeldSourceReference[]; // Suspect curated sources held out of votes/range/sort due to board/condition drift
   tacticsTools: TacticsToolsEvidence | null;
   tftAcademy: TftAcademyEvidence | null;
   tftFlex: TftFlexSourceEntry | null;
   metaTft: MetaTftSourceEntry | null;
-  sourcesCount: number; // Total matched sources (0..4)
+  sourcesCount: number; // Total active compatible matched sources (0..4)
   searchAliases: string[];
 }
 
@@ -168,13 +179,67 @@ function buildAcademyEvidence(ac: TftSnapshot['comps']['tftAcademy'][number]): T
   };
 }
 
+function checkEnrichmentCompatibility(
+  enrich: CompEnrichment | null,
+  board: CompBoardUnit[],
+  academyTier: AcademyTier | null,
+): { compatible: boolean; reason: string | null } {
+  if (!enrich) return { compatible: true, reason: null };
+  if (Array.isArray(enrich.expectedCoreUnits) && enrich.expectedCoreUnits.length > 0) {
+    const unitSet = new Set(board.map((u) => u.unitId));
+    const missing = enrich.expectedCoreUnits.filter((uid) => !unitSet.has(uid));
+    if (missing.length > 0) {
+      return {
+        compatible: false,
+        reason: `Cần đối chiếu lại — đội hình mất tướng cốt lõi: ${missing.join(', ')}.`,
+      };
+    }
+  }
+  if (academyTier === 'X' && !enrich.isSituational) {
+    return {
+      compatible: false,
+      reason: 'Cần đối chiếu lại — TFTAcademy chuyển sang hạng X (tình huống / điều kiện riêng).',
+    };
+  }
+  return { compatible: true, reason: null };
+}
+
+function buildHeldReferences(enrich: CompEnrichment | null, reason: string): HeldSourceReference[] {
+  if (!enrich) return [];
+  const held: HeldSourceReference[] = [];
+  if (enrich.tftFlex) {
+    held.push({
+      source: 'TFT Flex',
+      title: enrich.tftFlex.title,
+      tier: enrich.tftFlex.tier,
+      patchId: enrich.tftFlex.patchId,
+      date: enrich.tftFlex.updatedAt,
+      sourceUrl: enrich.tftFlex.sourceUrl,
+      reason,
+    });
+  }
+  if (enrich.metaTft) {
+    held.push({
+      source: 'MetaTFT',
+      title: enrich.metaTft.title,
+      tier: enrich.metaTft.tier,
+      patchId: enrich.metaTft.patchId,
+      date: enrich.metaTft.capturedAt,
+      sourceUrl: enrich.metaTft.sourceUrl,
+      reason,
+    });
+  }
+  return held;
+}
+
 /**
  * Merge all 4 approved sources into ONE deduplicated list of playable comp cards:
- * - All active public TFTAcademy comps (47)
- * - Exact equivalent Tactics.Tools stats clusters joined via tt.equivalentCompId (4)
- * - Unmatched Tactics.Tools clusters kept standalone (1: Hitmaker Xayah & Ngộ Không)
- * - Curated TFT Flex (9) and MetaTFT (7) matches attached strictly by canonicalId
- * Zero duplication, zero dropped comps, zero unverified merges.
+ * - All active public TFTAcademy comps
+ * - Exact equivalent Tactics.Tools stats clusters joined via verified tt.equivalentCompId
+ * - Unmatched Tactics.Tools clusters kept standalone
+ * - Curated TFT Flex and MetaTFT matches attached strictly by canonicalId ONLY when
+ *   compatible with expectedCoreUnits and situational status; suspect drifted sources are
+ *   preserved in heldReferences ('cần đối chiếu lại') and excluded from active votes/counts/sort.
  */
 export function buildUnifiedComps(snapshot: TftSnapshot, enrichments: CompEnrichment[]): UnifiedComp[] {
   const enrichById = new Map(enrichments.map((e) => [e.canonicalId, e]));
@@ -202,8 +267,10 @@ export function buildUnifiedComps(snapshot: TftSnapshot, enrichments: CompEnrich
     const tt = ttByAcademyId.get(ac.id) ?? null;
     const enrich = enrichById.get(ac.id) ?? null;
     const academyEv = buildAcademyEvidence(ac);
-    const flex = enrich?.tftFlex ?? null;
-    const meta = enrich?.metaTft ?? null;
+    const compat = checkEnrichmentCompatibility(enrich, ac.board, academyEv.tier);
+    const flex = compat.compatible ? (enrich?.tftFlex ?? null) : null;
+    const meta = compat.compatible ? (enrich?.metaTft ?? null) : null;
+    const heldReferences = compat.compatible ? [] : buildHeldReferences(enrich, compat.reason!);
 
     // Preserve TT traits on merged cards when Academy snapshot lacks traits so Riot trait changes never vanish
     const traits = ac.traits.length > 0 ? ac.traits : (tt?.traits ?? []);
@@ -234,6 +301,7 @@ export function buildUnifiedComps(snapshot: TftSnapshot, enrichments: CompEnrich
       conditionNote: enrich?.conditionNote,
       proRefNote: enrich?.proRefNote ?? null,
       rejectedVariants: enrich?.rejectedVariants ?? [],
+      heldReferences,
       tacticsTools: tt,
       tftAcademy: academyEv,
       tftFlex: flex,
@@ -247,8 +315,10 @@ export function buildUnifiedComps(snapshot: TftSnapshot, enrichments: CompEnrich
     const ttEv = buildTtEvidence(tt, snapshot);
     if (!ttEv) continue;
     const enrich = enrichById.get(tt.id) ?? null;
-    const flex = enrich?.tftFlex ?? null;
-    const meta = enrich?.metaTft ?? null;
+    const compat = checkEnrichmentCompatibility(enrich, tt.board, null);
+    const flex = compat.compatible ? (enrich?.tftFlex ?? null) : null;
+    const meta = compat.compatible ? (enrich?.metaTft ?? null) : null;
+    const heldReferences = compat.compatible ? [] : buildHeldReferences(enrich, compat.reason!);
     const sourcesCount = 1 + (flex ? 1 : 0) + (meta ? 1 : 0);
 
     const aliases = [
@@ -274,6 +344,7 @@ export function buildUnifiedComps(snapshot: TftSnapshot, enrichments: CompEnrich
       conditionNote: enrich?.conditionNote,
       proRefNote: enrich?.proRefNote ?? null,
       rejectedVariants: enrich?.rejectedVariants ?? [],
+      heldReferences,
       tacticsTools: ttEv,
       tftAcademy: null,
       tftFlex: flex,

@@ -280,6 +280,15 @@ export function CompsView({
         : `${fromPatch.shortLabel} → ${toPatch.shortLabel}`;
 
   const ttLastUpdated = snapshot.statsByPatch['19.2']?.lastUpdated;
+  const ttDateRangeLabel = useMemo(() => {
+    const sample = snapshot.comps.tacticsTools.find((c) => c.dateRange && c.dateRange.length === 2)?.dateRange;
+    if (!sample) return null;
+    const [, sm, sd] = sample[0].split('-');
+    const [, em, ed] = sample[1].split('-');
+    if (!sd || !ed) return null;
+    return sm === em ? `${Number(sd)}–${Number(ed)}/${Number(em)}` : `${Number(sd)}/${Number(sm)}–${Number(ed)}/${Number(em)}`;
+  }, [snapshot.comps.tacticsTools]);
+  const acPatch = snapshot.editorialTiers192.compsPatch ?? MANUAL_SOURCES_META.tftAcademy.patch;
 
   return (
     <div>
@@ -290,7 +299,10 @@ export function CompsView({
             <div>
               {isPatch192b ? (
                 <>
-                  <strong>Bản 19.2b (Hotfix 18/12):</strong> MetaTFT phản ánh dữ liệu <strong>19.2b</strong> (3 ngày gần nhất, Kim Cương+). Các nguồn <strong>TFTAcademy</strong>, <strong>TFT Flex</strong> (19.2 biên tập) và <strong>Tactics.Tools</strong> (mã 16250, 15–18/12) là <strong>tham khảo 19.2</strong>, kết hợp ghi chú Riot trong khoảng <strong>{rangeLabel}</strong>.
+                  <strong>Bản 19.2b (Hotfix 18/12):</strong>{' '}
+                  {acPatch === '19.2b' ? 'TFTAcademy và MetaTFT đã phản ánh bản ' : 'MetaTFT phản ánh bản '}
+                  <strong>19.2b</strong> (MetaTFT chụp thủ công {formatDateVi(MANUAL_SOURCES_META.metaTft.capturedAt)}).{' '}
+                  Các nguồn <strong>TFT Flex</strong> ({MANUAL_SOURCES_META.tftFlex.patch}) và <strong>Tactics.Tools</strong> (mã 16250{ttDateRangeLabel ? `, ${ttDateRangeLabel}` : ''}) là <strong>tham khảo 19.2</strong>, kết hợp ghi chú Riot trong khoảng <strong>{rangeLabel}</strong>.
                 </>
               ) : (
                 <>
@@ -411,13 +423,13 @@ export function CompsView({
         </summary>
         <ul>
           <li>
-            <strong>Tactics.Tools ({sourceCounts.tt} cụm)</strong>: số liệu Kim Cương+ bản 19.2 (mã <span className="mono">16250</span>, {formatNumberVi(snapshot.comps.totalGames192)} trận, gộp 15–18/12 có thể lẫn hotfix 19.2b, cập nhật {ttLastUpdated ? formatDateVi(ttLastUpdated) : '—'}).
+            <strong>Tactics.Tools ({sourceCounts.tt} cụm)</strong>: số liệu Kim Cương+ bản 19.2 (mã <span className="mono">16250</span>, {formatNumberVi(snapshot.comps.totalGames192)} trận{ttDateRangeLabel ? `, gộp ${ttDateRangeLabel}` : ''} có thể lẫn hotfix 19.2b, cập nhật {ttLastUpdated ? formatDateVi(ttLastUpdated) : '—'}).
           </li>
           <li>
-            <strong>TFTAcademy ({sourceCounts.ac} đội hình)</strong> &amp; <strong>TFT Flex ({sourceCounts.fx} đối chiếu chọn lọc)</strong>: hạng biên tập 19.2 (không kèm số trận). Hạng <strong>X</strong> giữ nguyên nhãn tình huống, không tính phiếu hạng.
+            <strong>TFTAcademy ({sourceCounts.ac} đội hình, {acPatch})</strong> &amp; <strong>TFT Flex ({sourceCounts.fx} đối chiếu chọn lọc, {MANUAL_SOURCES_META.tftFlex.patch})</strong>: hạng biên tập (không kèm số trận). Hạng <strong>X</strong> giữ nguyên nhãn tình huống, không tính phiếu hạng.
           </li>
           <li>
-            <strong>MetaTFT ({sourceCounts.mt} đối chiếu chọn lọc)</strong>: xếp hạng 19.2b Kim Cương+ (3 ngày gần nhất, 40.392 đội hình). <strong>Không cộng gộp số trận</strong> và không lấy trung bình Hạng TB giữa Tactics.Tools và MetaTFT.
+            <strong>MetaTFT ({sourceCounts.mt} đối chiếu chọn lọc, {MANUAL_SOURCES_META.metaTft.patch})</strong>: xếp hạng Kim Cương+ 3 ngày gần nhất, <em>cập nhật thủ công ngày {formatDateVi(MANUAL_SOURCES_META.metaTft.capturedAt)}</em> (có thể trễ hơn nguồn tự động). <strong>Không cộng gộp số trận</strong> và không lấy trung bình Hạng TB giữa Tactics.Tools và MetaTFT.
           </li>
           <li>
             4 cụm Tactics.Tools khớp chính xác <span className="mono">equivalentCompId</span> đã gộp vào thẻ TFTAcademy tương ứng. <strong>Hitmaker Xayah &amp; Ngộ Không</strong> (TT) được giữ tách riêng khỏi <strong>BEAST Gu Feng (X)</strong>. Các biến thể Ấn (<span className="mono">Slayer Emblem</span>, <span className="mono">K/DA Emblem</span>...) không tính chung phiếu.
@@ -446,7 +458,13 @@ export function CompsView({
               fromPatch={fromPatch}
               toPatch={toPatch}
               mode={mode}
-              isReference={isLegacyPatch || (!isPatch192 && !card.metaTft)}
+              isReference={
+                isLegacyPatch ||
+                (!card.metaTft &&
+                  card.tftAcademy?.patchId !== toPatch.id &&
+                  card.tacticsTools?.patchId !== toPatch.id &&
+                  card.tftFlex?.patchId !== toPatch.id)
+              }
               champCmp={champCmp}
               compChanges={getCompChanges(card)}
               onSelectChampion={onSelectChampion}
@@ -524,7 +542,9 @@ function CompCard({
   const adjustCount = compChanges.filter((c) => c.direction === 'adjust').length;
   const bugfixCount = compChanges.filter((c) => c.direction === 'bugfix').length;
 
-  const hasNotes = Boolean(card.conditionNote || card.proRefNote || card.rejectedVariants.length > 0);
+  const hasNotes = Boolean(
+    card.conditionNote || card.proRefNote || card.rejectedVariants.length > 0 || card.heldReferences.length > 0,
+  );
   const showSourcesStrip = card.sourcesCount >= 2 || hasNotes || ev.status === 'reference_only';
 
   return (
@@ -555,7 +575,16 @@ function CompCard({
                   Khoảng hạng tham khảo ({tierEv.rankedCount} nguồn)
                 </span>
               )}
-              {isReference && <span className="badge badge-warn">Tham khảo 19.2</span>}
+              {card.heldReferences.length > 0 && (
+                <span className="badge badge-warn" title={card.heldReferences[0].reason}>
+                  Cần đối chiếu lại
+                </span>
+              )}
+              {isReference && (
+                <span className="badge badge-warn">
+                  Tham khảo {card.tftAcademy?.patchId ?? card.tacticsTools?.patchId ?? '19.2'}
+                </span>
+              )}
               {tierEv.isSituational && <span className="badge badge-purple">Tình huống / Điều kiện riêng</span>}
               {tierEv.lowTier === 'unranked' && <span className="badge">Chưa xếp hạng</span>}
               <span className="badge">{card.playstyle}</span>
@@ -634,13 +663,13 @@ function CompCard({
                 target="_blank"
                 rel="noreferrer"
                 className="comp-src-chip"
-                title={`Tactics.Tools 19.2 (16250 · Kim Cương+ · ${formatNumberVi(card.tacticsTools.games)} trận)`}
+                title={`Tactics.Tools ${card.tacticsTools.patchId} (16250 · Kim Cương+ · ${formatNumberVi(card.tacticsTools.games)} trận)`}
               >
                 <span className={`tier-pill is-xs ${tierClass(card.tacticsTools.tier)}`}>
                   {card.tacticsTools.tier}
                 </span>
                 <span className="comp-src-name">Tactics.Tools</span>
-                <span className="mono comp-src-meta">{formatPlace(card.tacticsTools.avgPlace)} · 19.2</span>
+                <span className="mono comp-src-meta">{formatPlace(card.tacticsTools.avgPlace)} · {card.tacticsTools.patchId}</span>
                 <ExternalLink size={10} aria-hidden="true" />
               </a>
             )}
@@ -650,7 +679,7 @@ function CompCard({
                 target="_blank"
                 rel="noreferrer"
                 className="comp-src-chip"
-                title={`TFTAcademy 19.2 (Biên tập): ${card.tftAcademy.name}`}
+                title={`TFTAcademy ${card.tftAcademy.patchId} (Biên tập): ${card.tftAcademy.name}`}
               >
                 <span className={`tier-pill is-xs ${tierClass(card.tftAcademy.tier)}`}>
                   {tierDisplayLabel(card.tftAcademy.tier)}
@@ -668,7 +697,7 @@ function CompCard({
                 target="_blank"
                 rel="noreferrer"
                 className="comp-src-chip"
-                title={`TFT Flex 19.2 (Biên tập): ${card.tftFlex.title}`}
+                title={`TFT Flex ${card.tftFlex.patchId} (Biên tập): ${card.tftFlex.title}`}
               >
                 <span className={`tier-pill is-xs ${tierClass(card.tftFlex.tier)}`}>
                   {card.tftFlex.tier}
@@ -684,13 +713,13 @@ function CompCard({
                 target="_blank"
                 rel="noreferrer"
                 className="comp-src-chip"
-                title={`MetaTFT 19.2b (Kim Cương+ · 3 ngày): ${card.metaTft.title} — Pick ${card.metaTft.pickRate.toFixed(2)}, Top 1 ${formatPercent(card.metaTft.winRate)}`}
+                title={`MetaTFT ${card.metaTft.patchId} (Kim Cương+ · 3 ngày): ${card.metaTft.title} — Pick ${card.metaTft.pickRate.toFixed(2)}, Top 1 ${formatPercent(card.metaTft.winRate)}`}
               >
                 <span className={`tier-pill is-xs ${tierClass(card.metaTft.tier)}`}>
                   {card.metaTft.tier}
                 </span>
                 <span className="comp-src-name">MetaTFT</span>
-                <span className="mono comp-src-meta">{formatPlace(card.metaTft.avgPlace)} · 19.2b</span>
+                <span className="mono comp-src-meta">{formatPlace(card.metaTft.avgPlace)} · {card.metaTft.patchId}</span>
                 <ExternalLink size={10} aria-hidden="true" />
               </a>
             )}
@@ -703,6 +732,15 @@ function CompCard({
             <details className="comp-notes-details">
               <summary>Ghi chú khớp &amp; biến thể tách riêng</summary>
               <ul>
+                {card.heldReferences.map((hr, i) => (
+                  <li key={`held-${i}`}>
+                    <strong>
+                      Tạm giữ ({hr.source} — {hr.title}
+                      <span className="consensus-rv-tier">{hr.tier}</span> · {hr.patchId}, {formatDateVi(hr.date)}):
+                    </strong>{' '}
+                    {hr.reason}
+                  </li>
+                ))}
                 {card.conditionNote && <li><strong>Điều kiện:</strong> {card.conditionNote}</li>}
                 {card.proRefNote && <li>{card.proRefNote}</li>}
                 {card.rejectedVariants.map((rv, i) => (

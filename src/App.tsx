@@ -224,13 +224,13 @@ export function App() {
           <>
             <SubpageContextBar
               title="Lõi nâng cấp"
-              desc="Hạng biên tập TFTAcademy 19.2 kết hợp mô tả tiếng Việt từ Data Dragon và thay đổi chính thức của Riot."
+              desc="Hạng biên tập TFTAcademy mới nhất kết hợp mô tả tiếng Việt từ Data Dragon và thay đổi chính thức của Riot."
             />
             <AugmentsView
               snapshot={snapshot}
               toPatch={toPatch}
               balanceChanges={balanceChanges}
-              onJumpToPatch192={() => updatePatches(fromPatchId, '19.2')}
+              onJumpToPatch={(pid) => updatePatches(fromPatchId, pid)}
             />
           </>
         )}
@@ -239,7 +239,7 @@ export function App() {
           <>
             <SubpageContextBar
               title="Trang bị"
-              desc="So sánh Hạng TB, Top 4%, Top 1% và tướng dùng hợp nhất từ Tactics.Tools (Kim Cương+) cùng hạng biên tập 19.2."
+              desc="So sánh Hạng TB, Top 4%, Top 1% và tướng dùng hợp nhất từ Tactics.Tools (Kim Cương+) cùng hạng biên tập TFTAcademy."
             />
             <ItemsView
               snapshot={snapshot}

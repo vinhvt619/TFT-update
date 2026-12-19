@@ -220,6 +220,9 @@ export interface TftSnapshot {
     augments: AugmentTierEntry[];
     itemsUpdatedAt: string;
     augmentsUpdatedAt: string;
+    compsPatch?: string;
+    itemsPatch?: string;
+    augmentsPatch?: string;
   };
   balanceChanges: BalanceChange[];
 }

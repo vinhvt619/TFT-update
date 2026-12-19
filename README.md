@@ -47,13 +47,32 @@ Tất cả dữ liệu được đóng gói tĩnh trong [`src/data/snapshot.json
 - Lõi nâng cấp không có số liệu vị trí công khai do hạn chế từ Riot API.
 - Hai ấn (`DA_Manager19_Emblem`, `DA_GlitterBomb19_Emblem`) có trong số liệu Tactics.Tools nhưng không có trong từ điển Data Dragon `16.24.1`, nên hiển thị fallback tên gốc tiếng Anh không biểu tượng.
 
-## Cập nhật dữ liệu phiên bản mới (Fail-closed)
+## Cập nhật dữ liệu tự động (Fail-closed theo từng nguồn)
 
-Ứng dụng **không tự động cào dữ liệu ngầm**. Script [`scripts/sync-data.mjs`](scripts/sync-data.mjs) **ghim cứng cấu hình `SYNC_CONFIG`** (`pinnedDdragonVersion: "16.24.1"`, `expectedPrevPatchCode: 16243`, `expectedCurrPatchCode: 16250`, `expectedRankGroup: 1`, `expectedQueue: 1100`, `expectedTftAcademySet: 19`, `expectedTftAcademyPatch: "19.2"`):
+Script [`scripts/sync-data.mjs`](scripts/sync-data.mjs) (dùng lõi kiểm chứng [`scripts/lib/refresh-core.mjs`](scripts/lib/refresh-core.mjs)) cập nhật độc lập từng nguồn công khai mà **không ghi đè dữ liệu tốt gần nhất** nếu một nguồn lỗi, đổi schema hoặc nhảy sang bản vá/mùa chưa được rà soát:
+
+| Nguồn | Tự động hóa | Phạm vi & giới hạn |
+| --- | --- | --- |
+| **Riot Data Dragon** | Tự động (`ok`) | Tự phát hiện bản `16.x.y`, kiểm chứng từ điển Mùa 19. |
+| **TFTAcademy** | Tự động (`ok`) | Đội hình công khai (`isPublic=true`), trang bị & lõi Mùa 19; chấp nhận nâng bản vá Mùa 19 (VD: `19.2 → 19.2b`), giữ nguyên nhãn `X`. |
+| **Tactics.Tools** | Tự động (`ok`) | `trends/latest` + `team-compositions` (`Kim Cương+`, `queue 1100`). **Fail-closed (`needs_review`)** nếu gặp mã bản vá chưa ánh xạ trong `KNOWN_TT_PATCH_CODES`. |
+| **Riot Patch Notes** | Tự động (`ok`) | Ghi chú `19.1–19.2b` (VI + EN); chỉ thăm dò `patch-19-3` để báo discovery, không tự gắn nhãn sai. |
+| **TFT Flex** | Tự động chọn lọc (`ok`) | Đọc SSR tier list trên `/en/meta`, **chỉ cập nhật các slug đã duyệt** trong [`src/data/curatedSources.json`](src/data/curatedSources.json) (không nhập biến thể Ấn bị loại). |
+| **MetaTFT** | Thăm dò (`manual_review_required`) | API JSON công khai trả về cụm & số trận `19.2b` KC+ (`override_applied != true`) nhưng **không kèm nhãn hạng `S/A/B/C/D`** (tính phía client). Giữ nguyên đối chiếu đã duyệt cho đến khi cập nhật thủ công. |
+
+### Lệnh kiểm tra cục bộ
 
 ```bash
-npm run sync-data
-npm run build
+npm run refresh:dry   # Thăm dò live không ghi file
+npm run sync-data     # Chạy cập nhật (no-op nếu không có thay đổi ngữ nghĩa)
+npm test              # Chạy check-refresh, check-consensus, check-change-colors
+npm run build         # Kiểm tra TypeScript + build bản production
 ```
 
-Nếu bất kỳ nguồn công khai nào đã chuyển sang bản vá/mùa/hạng khác, script sẽ **dừng lại (fail-closed)** và **giữ nguyên `src/data/snapshot.json` hiện có** (chỉ ghi nguyên tử từ file tạm khi toàn bộ kiểm tra vượt qua). Khi muốn nâng lên bản vá mới, hãy kiểm tra payload gốc trước rồi mới cập nhật `SYNC_CONFIG` và danh sách `patches` trong `scripts/sync-data.mjs`.
+### Quy trình GitHub Actions & Vercel Preview
+
+- Workflow [`.github/workflows/refresh-data.yml`](.github/workflows/refresh-data.yml) chạy **2 giờ/lần** (`17 */2 * * *` UTC) và hỗ trợ chạy tay (`workflow_dispatch` kèm tùy chọn `dry_run`).
+- Luôn checkout và đẩy dữ liệu **chỉ vào nhánh `preview`** (`concurrency: refresh-data-preview`, không bao giờ push `main` hay force-push, dùng `permissions: contents: write` tối thiểu).
+- Khi không có thay đổi ngữ nghĩa (bỏ qua dấu thời gian `capturedAt`), job bỏ qua bước commit và redeploy.
+- **Kích hoạt Vercel Preview sau commit bot:** Theo tài liệu chính thức của Vercel, tích hợp Git gốc yêu cầu *tác giả commit* có quyền truy cập dự án Vercel; do đó commit bởi `github-actions[bot]` có thể bị bỏ qua. Cách an toàn nhất (không cần `VERCEL_TOKEN` cá nhân và không giả mạo tác giả) là tạo **Preview Deploy Hook** trong Vercel (*Settings → Git → Deploy Hooks*, gắn riêng cho nhánh `preview`) rồi lưu vào GitHub Actions secret tên **`VERCEL_PREVIEW_DEPLOY_HOOK`** (tùy chọn). Không bao giờ gắn hook Production.
+- **Xử lý khi nguồn nhảy sang bản vá/mùa mới (`needs_review`):** mở tóm tắt `GITHUB_STEP_SUMMARY` của lần chạy, rà soát payload gốc trước khi thêm mã bản vá mới vào `KNOWN_TT_PATCH_CODES` hoặc cập nhật đối chiếu MetaTFT trong `src/data/curatedSources.json`.

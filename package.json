@@ -9,7 +9,12 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "sync-data": "node scripts/sync-data.mjs"
+    "sync-data": "node scripts/sync-data.mjs",
+    "refresh:dry": "node scripts/sync-data.mjs --dry-run",
+    "test:refresh": "node scripts/check-refresh.mjs",
+    "test:consensus": "node scripts/check-consensus.mjs",
+    "test:colors": "node scripts/check-change-colors.mjs",
+    "test": "node scripts/check-refresh.mjs && node scripts/check-consensus.mjs && node scripts/check-change-colors.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.544.0",

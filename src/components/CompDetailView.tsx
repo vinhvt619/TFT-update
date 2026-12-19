@@ -87,7 +87,7 @@ export function CompDetailView({
   }
 
   const isStats = comp.source === 'tactics_tools' && comp.stats !== null;
-  const isPatch192 = toPatch.id === '19.2';
+  const isMatchingPatch = comp.patchId === toPatch.id;
   const equivalentComp = comp.equivalentCompId
     ? snapshot.comps.tftAcademy.find((c) => c.id === comp.equivalentCompId) ?? null
     : null;
@@ -156,10 +156,10 @@ export function CompDetailView({
                   <span>Tình huống / Theo lõi</span>
                 </>
               )}
-              {!isPatch192 && (
+              {!isMatchingPatch && (
                 <>
                   <span>·</span>
-                  <span style={{ color: 'var(--adjust)' }}>Tham khảo 19.2 (không phải hạng {toPatch.shortLabel})</span>
+                  <span style={{ color: 'var(--adjust)' }}>Tham khảo {comp.patchId} (không phải hạng {toPatch.shortLabel})</span>
                 </>
               )}
               <span>·</span>

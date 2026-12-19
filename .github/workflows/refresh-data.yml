@@ -1,0 +1,122 @@
+name: Refresh TFT Meta Data (Preview)
+
+on:
+  schedule:
+    # Every 2 hours at off-peak minute :17 UTC
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Validate live feeds without committing to preview'
+        required: false
+        type: boolean
+        default: false
+      retrigger_preview:
+        description: 'Explicitly invoke Preview Deploy Hook even if data is unchanged'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-data-preview
+  cancel-in-progress: false
+
+jobs:
+  refresh-preview:
+    name: Refresh curated data on preview branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+      RETRIGGER_PREVIEW: ${{ inputs.retrigger_preview == true && 'true' || 'false' }}
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: preview
+          fetch-depth: 1
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run independent live data refresh
+        id: refresh
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            node scripts/sync-data.mjs --dry-run --status-file "$RUNNER_TEMP/refresh-status-run.json" --summary-file "$GITHUB_STEP_SUMMARY"
+          else
+            node scripts/sync-data.mjs --status-file "$RUNNER_TEMP/refresh-status-run.json" --summary-file "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Surface needs_review or failed source statuses
+        run: |
+          if [ -f "$RUNNER_TEMP/refresh-status-run.json" ]; then
+            REVIEW_NOTE=$(node -e "
+              const fs = require('node:fs');
+              const s = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + '/refresh-status-run.json', 'utf8'));
+              const flagged = (s.sources || []).filter((x) => x.status !== 'ok').map((x) => x.name + ':' + x.status);
+              if (flagged.length) console.log('Flagged sources: ' + flagged.join(', '));
+            ")
+            if [ -n "$REVIEW_NOTE" ]; then
+              echo "::warning::$REVIEW_NOTE"
+              echo "⚠️ $REVIEW_NOTE" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+
+      - name: Check curated data diff
+        id: diff
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --quiet -- src/data/snapshot.json src/data/curatedSources.json src/data/refreshStatus.json && \
+             [ -z "$(git ls-files --others --exclude-standard -- src/data/refreshStatus.json)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No semantic data changes — skipping commit." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify regression checks and production build
+        if: steps.diff.outputs.changed == 'true' || (env.RETRIGGER_PREVIEW == 'true' && env.DRY_RUN != 'true')
+        run: |
+          node scripts/check-refresh.mjs
+          node scripts/check-consensus.mjs
+          node scripts/check-change-colors.mjs
+          npm run build
+
+      - name: Commit curated data to preview branch
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- src/data/snapshot.json src/data/curatedSources.json src/data/refreshStatus.json
+          git commit -m "chore(data): refresh verified TFT Set 19 snapshot"
+          git push origin HEAD:refs/heads/preview
+
+      - name: Trigger Vercel Preview Deploy Hook (optional)
+        # Note: Keep Deploy Hook scoped strictly to branch 'preview' in Vercel Settings -> Git -> Deploy Hooks.
+        # If native Vercel Git integration is also linked later, disable automatic builds on the default
+        # branch ('main') separately inside Vercel project settings so only 'preview' deploys automatically.
+        if: (steps.diff.outputs.changed == 'true' || env.RETRIGGER_PREVIEW == 'true') && env.DRY_RUN != 'true'
+        env:
+          VERCEL_PREVIEW_DEPLOY_HOOK: ${{ secrets.VERCEL_PREVIEW_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$VERCEL_PREVIEW_DEPLOY_HOOK" ]; then
+            echo "VERCEL_PREVIEW_DEPLOY_HOOK not configured — skipping Preview Deploy Hook." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 20 --retry 2 --retry-delay 3 -X POST "$VERCEL_PREVIEW_DEPLOY_HOOK" > /dev/null
+          echo "Triggered Vercel Preview Deploy Hook for preview branch." >> "$GITHUB_STEP_SUMMARY"

@@ -21,7 +21,7 @@ interface AugmentsViewProps {
   snapshot: TftSnapshot;
   toPatch: PatchInfo;
   balanceChanges: BalanceChange[];
-  onJumpToPatch192: () => void;
+  onJumpToPatch: (patchId: string) => void;
 }
 
 const TIER_ORDER: Record<Tier, number> = { S: 0, A: 1, B: 2, C: 3, X: 4, unranked: 5 };
@@ -41,7 +41,7 @@ export function AugmentsView({
   snapshot,
   toPatch,
   balanceChanges,
-  onJumpToPatch192,
+  onJumpToPatch,
 }: AugmentsViewProps) {
   const [query, setQuery] = useState('');
   const [rarityFilter, setRarityFilter] = useState<'all' | AugmentRarity>('all');
@@ -49,7 +49,11 @@ export function AugmentsView({
   const [tierFilter, setTierFilter] = useState<'all' | Tier>('all');
   const [onlyChanged, setOnlyChanged] = useState(false);
 
-  const isPatch192 = toPatch.id === '19.2';
+  const augsPatch =
+    snapshot.editorialTiers192.augmentsPatch ??
+    snapshot.editorialTiers192.augments[0]?.patchId ??
+    '19.2';
+  const hasMatchingPatch = toPatch.id === augsPatch;
 
   const changesByAugId = useMemo(() => {
     const map = new Map<string, BalanceChange[]>();
@@ -68,7 +72,7 @@ export function AugmentsView({
   );
 
   const rows = useMemo(() => {
-    if (!isPatch192) return [];
+    if (!hasMatchingPatch) return [];
     return snapshot.editorialTiers192.augments
       .map((entry) => {
         const meta = snapshot.dictionaries.augments[entry.id];
@@ -95,22 +99,22 @@ export function AugmentsView({
         if (ta !== tb) return ta - tb;
         return a.meta.nameVi.localeCompare(b.meta.nameVi, 'vi');
       });
-  }, [isPatch192, snapshot, rarityFilter, stageFilter, tierFilter, onlyChanged, query, changesByAugId]);
+  }, [hasMatchingPatch, snapshot, rarityFilter, stageFilter, tierFilter, onlyChanged, query, changesByAugId]);
 
-  if (!isPatch192) {
+  if (!hasMatchingPatch) {
     return (
       <div>
         <div className="notice-banner is-warn">
           <div className="notice-banner-main">
             <AlertCircle size={18} color="var(--warn)" aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
             <div>
-              <strong>Chưa có bảng hạng Lõi nâng cấp cho bản {toPatch.label}.</strong>{' '}
-              Riot không công khai số liệu vị trí trung bình của Lõi nâng cấp. Bảng hạng biên tập từ TFTAcademy chỉ áp dụng cho bản <strong>19.2</strong>.
+              <strong>Chưa có bảng hạng Lõi nâng cấp riêng cho bản {toPatch.label}.</strong>{' '}
+              Riot không công khai số liệu vị trí trung bình của Lõi nâng cấp. Bảng hạng biên tập mới nhất từ TFTAcademy hiện thuộc bản <strong>{augsPatch}</strong>.
               Bên dưới là các thay đổi Lõi nâng cấp chính thức từ Riot trong khoảng phiên bản bạn đang chọn.
             </div>
           </div>
-          <button type="button" className="action-btn" onClick={onJumpToPatch192}>
-            Xem bảng hạng 19.2
+          <button type="button" className="action-btn" onClick={() => onJumpToPatch(augsPatch)}>
+            Xem bảng hạng {augsPatch}
           </button>
         </div>
 
@@ -134,7 +138,7 @@ export function AugmentsView({
           <div className="empty-state">
             <Sparkles size={26} aria-hidden="true" />
             <h3>Không có chỉnh sửa Lõi nâng cấp riêng trong bản {toPatch.shortLabel}</h3>
-            <p>Hãy chuyển sang bản 19.2 để duyệt đầy đủ bảng hạng Bạc, Vàng và Kim Cương.</p>
+            <p>Hãy chuyển sang bản {augsPatch} để duyệt đầy đủ bảng hạng Bạc, Vàng và Kim Cương.</p>
           </div>
         )}
       </div>
@@ -148,7 +152,7 @@ export function AugmentsView({
           <Sparkles size={17} color="var(--info)" aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
           <div>
             <strong>Hạng biên tập · Không kèm số liệu vị trí.</strong>{' '}
-            Riot hạn chế dữ liệu công khai cho Lõi nâng cấp. Hạng S/A/B/C dưới đây lấy từ <strong>TFTAcademy (bản 19.2)</strong>,
+            Riot hạn chế dữ liệu công khai cho Lõi nâng cấp. Hạng S/A/B/C dưới đây lấy từ <strong>TFTAcademy (bản {augsPatch})</strong>,
             kết hợp tên/mô tả tiếng Việt từ <strong>Data Dragon ({snapshot.meta.ddragonVersion})</strong> và ghi chú chỉnh sửa chính thức của Riot.
           </div>
         </div>
