@@ -124,7 +124,21 @@ export function AugmentsView({
               <article key={ch.id} className="change-card">
                 <div className="change-card-head">
                   <span className="change-target">{ch.targetName}</span>
-                  <span className="badge badge-gold">{ch.patchId} · {CHANGE_DIRECTION_LABELS[ch.direction]}</span>
+                  <span
+                    className={
+                      ch.direction === 'buff'
+                        ? 'badge badge-good'
+                        : ch.direction === 'nerf'
+                          ? 'badge badge-bad'
+                          : ch.direction === 'new'
+                            ? 'badge badge-purple'
+                            : ch.direction === 'bugfix'
+                              ? 'badge'
+                              : 'badge badge-warn'
+                    }
+                  >
+                    {ch.patchId} · {CHANGE_DIRECTION_LABELS[ch.direction]}
+                  </span>
                 </div>
                 <ul className="chg-list">
                   {ch.lines.map((l, i) => (

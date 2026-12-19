@@ -31212,7 +31212,7 @@
       "category": "system",
       "targetId": null,
       "targetName": "Vòng Kỳ Ngộ Khai Cuộc",
-      "direction": "buff",
+      "direction": "nerf",
       "lines": [
         "Đã sửa lỗi để vàng được trao ở mỗi Giai Đoạn thay vì chỉ ở các Giai Đoạn lẻ.",
         "Số vòng đấu để nhận tướng: 2 → 3",
@@ -31315,7 +31315,7 @@
       "category": "trait",
       "targetId": "DA_TrueDamage19",
       "targetName": "True Damage",
-      "direction": "adjust",
+      "direction": "buff",
       "lines": [
         "Mặt B:: Phạt khi Thua: 20% → 10%",
         "Mặt B:: Hào Nhoáng mỗi trận Thua: 20 → 22",
@@ -31721,8 +31721,8 @@
       "id": "19.2-augment-47",
       "patchId": "19.2",
       "category": "augment",
-      "targetId": "DA_19_KDAPrismaticTour",
-      "targetName": "K/DA Nhạc Hội Muôn Màu",
+      "targetId": "DA_19_KDAPrismaticTourPlus",
+      "targetName": "K/DA Nhạc Hội Muôn Màu+",
       "direction": "buff",
       "lines": [
         "Không còn trao Máy Sao Chép Tướng Tí Hon",
@@ -31846,24 +31846,12 @@
       "targetName": "Nhân Bản",
       "direction": "adjust",
       "lines": [
-        "Nhân Bản"
-      ],
-      "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
-    },
-    {
-      "id": "19.2-augment-58",
-      "patchId": "19.2",
-      "category": "augment",
-      "targetId": "DA_Cloning",
-      "targetName": "Nhân Bản",
-      "direction": "adjust",
-      "lines": [
         "Giờ có tỉ lệ trao các tướng nhiều vàng cao hơn đôi chút"
       ],
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-59",
+      "id": "19.2-augment-58",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_CognitiveOverload",
@@ -31875,7 +31863,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-60",
+      "id": "19.2-augment-59",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_Jazz19_DigOnThis",
@@ -31887,7 +31875,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-61",
+      "id": "19.2-augment-60",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_Dummify",
@@ -31899,11 +31887,23 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-62",
+      "id": "19.2-augment-61",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_Epoch",
       "targetName": "Kỷ Nguyên",
+      "direction": "buff",
+      "lines": [
+        "Lượt Đổi Kiếm Được: 2 → 3"
+      ],
+      "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
+    },
+    {
+      "id": "19.2-augment-62",
+      "patchId": "19.2",
+      "category": "augment",
+      "targetId": "DA_EpochPlus",
+      "targetName": "Kỷ Nguyên+",
       "direction": "buff",
       "lines": [
         "Lượt Đổi Kiếm Được: 2 → 3"
@@ -31912,18 +31912,6 @@
     },
     {
       "id": "19.2-augment-63",
-      "patchId": "19.2",
-      "category": "augment",
-      "targetId": "DA_Epoch",
-      "targetName": "Kỷ Nguyên",
-      "direction": "buff",
-      "lines": [
-        "Lượt Đổi Kiếm Được: 2 → 3"
-      ],
-      "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
-    },
-    {
-      "id": "19.2-augment-64",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_18_FOURcing",
@@ -31935,7 +31923,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-65",
+      "id": "19.2-augment-64",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_LevelUp",
@@ -31947,7 +31935,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-66",
+      "id": "19.2-augment-65",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_MadScience",
@@ -31959,7 +31947,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-67",
+      "id": "19.2-augment-66",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_MadScience",
@@ -31971,7 +31959,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-68",
+      "id": "19.2-augment-67",
       "patchId": "19.2",
       "category": "augment",
       "targetId": null,
@@ -31983,19 +31971,19 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-69",
+      "id": "19.2-augment-68",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_MakeshiftArmorII",
       "targetName": "Giáp Tự Chế II",
-      "direction": "nerf",
+      "direction": "buff",
       "lines": [
         "Giáp và Kháng Phép Nhận Được: 50 → 55"
       ],
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-70",
+      "id": "19.2-augment-69",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_MakeshiftArmorII",
@@ -32007,19 +31995,19 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-71",
+      "id": "19.2-augment-70",
       "patchId": "19.2",
       "category": "augment",
-      "targetId": "DA_Augment19_Manager_ManagementTrack",
-      "targetName": "Tiến Trình Quản Lý",
-      "direction": "nerf",
+      "targetId": "DA_Augment19_Manager_ManagementTrackPlus",
+      "targetName": "Tiến Trình Quản Lý+",
+      "direction": "buff",
       "lines": [
         "Lượng Vàng Cần Để Rút Thưởng: 25 → 20"
       ],
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-72",
+      "id": "19.2-augment-71",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_TrueDamage19_PainIntoPassion",
@@ -32031,19 +32019,19 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-73",
+      "id": "19.2-augment-72",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_PromisedProtection",
       "targetName": "Thệ Ước Bảo Hộ",
-      "direction": "buff",
+      "direction": "nerf",
       "lines": [
         "Thưởng Năng Lượng Nhận Được: 20% → 15%"
       ],
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-74",
+      "id": "19.2-augment-73",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_19_PyramidScheme",
@@ -32055,19 +32043,19 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-75",
+      "id": "19.2-augment-74",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_RanduinsOmenAugment",
       "targetName": "Khiên Băng Randuin",
-      "direction": "nerf",
+      "direction": "buff",
       "lines": [
         "Giáp và Kháng Phép Nhận Được: 33 → 40"
       ],
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-76",
+      "id": "19.2-augment-75",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_Augment19_Heartsteel_SmallSquad",
@@ -32079,7 +32067,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-77",
+      "id": "19.2-augment-76",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_SubmitToThePit",
@@ -32091,7 +32079,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-78",
+      "id": "19.2-augment-77",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_KDA19_StarPower",
@@ -32103,7 +32091,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-augment-79",
+      "id": "19.2-augment-78",
       "patchId": "19.2",
       "category": "augment",
       "targetId": "DA_18_WeightTheWorth",
@@ -32115,7 +32103,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-item-80",
+      "id": "19.2-item-79",
       "patchId": "19.2",
       "category": "item",
       "targetId": "DA_AdaptiveHelm",
@@ -32128,7 +32116,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-item-81",
+      "id": "19.2-item-80",
       "patchId": "19.2",
       "category": "item",
       "targetId": "DA_DragonsClaw",
@@ -32140,7 +32128,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-item-82",
+      "id": "19.2-item-81",
       "patchId": "19.2",
       "category": "item",
       "targetId": "DA_NashorsTooth",
@@ -32152,7 +32140,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-item-83",
+      "id": "19.2-item-82",
       "patchId": "19.2",
       "category": "item",
       "targetId": "DA_SteadfastHeart",
@@ -32164,7 +32152,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-item-84",
+      "id": "19.2-item-83",
       "patchId": "19.2",
       "category": "item",
       "targetId": "DA_Artifact_BlightingJewel",
@@ -32176,7 +32164,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-item-85",
+      "id": "19.2-item-84",
       "patchId": "19.2",
       "category": "item",
       "targetId": "DA_Artifact_TheIndomitable",
@@ -32188,19 +32176,19 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-item-86",
+      "id": "19.2-item-85",
       "patchId": "19.2",
       "category": "item",
       "targetId": "DA_Artifact_ForbiddenIdol",
       "targetName": "Dị Vật Tai Ương",
-      "direction": "nerf",
+      "direction": "buff",
       "lines": [
         "Giá Trị Lá Chắn Được Chuyển Hóa: 40% → 50%"
       ],
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-item-87",
+      "id": "19.2-item-86",
       "patchId": "19.2",
       "category": "item",
       "targetId": null,
@@ -32212,7 +32200,7 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-item-88",
+      "id": "19.2-item-87",
       "patchId": "19.2",
       "category": "item",
       "targetId": "DA_Artifact_RapidFireCannon",
@@ -32224,12 +32212,12 @@
       "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/"
     },
     {
-      "id": "19.2-item-89",
+      "id": "19.2-item-88",
       "patchId": "19.2",
       "category": "item",
       "targetId": "DA_Artifact_SeekersArmguard",
       "targetName": "Giáp Tay Seeker",
-      "direction": "adjust",
+      "direction": "buff",
       "lines": [
         "Giáp & Kháng Phép: 10 → 15",
         "Hút Máu Toàn Phần: 20 → 25"
@@ -32444,7 +32432,7 @@
       "category": "champion",
       "targetId": "DA_TwistedFate19",
       "targetName": "Twisted Fate",
-      "direction": "adjust",
+      "direction": "nerf",
       "lines": [
         "4-of-a-kind Cashouts: 2x 4-costs → 1x 4-cost + 1x 3-cost",
         "4-of-a-kind Cashouts: 8 gold → 6 gold"
