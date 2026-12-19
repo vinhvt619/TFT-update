@@ -2201,6 +2201,19 @@ code {
   padding-inline-end: var(--hex-shift);
 }
 
+.comp-level-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.comp-level-switch .action-btn[aria-pressed='true'] {
+  background: var(--gold-soft);
+  border-color: var(--border-gold);
+  color: var(--gold-bright);
+}
+
 .hex-row-cells.is-staggered {
   padding-inline: var(--hex-shift) 0;
 }

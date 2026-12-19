@@ -37,6 +37,7 @@ export interface MetaTftSourceEntry {
   matchNote: string;
   emblemPolicy?: EmblemPolicy;
   allowedEmblemIds?: string[];
+  levelUpUnitId?: string;
 }
 
 export interface RejectedVariant {

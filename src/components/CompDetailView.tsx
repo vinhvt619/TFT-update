@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import type {
   BalanceChange,
@@ -57,7 +57,15 @@ export function CompDetailView({
     [snapshot, compId, activePatch.id],
   );
 
-  const comp = unifiedInfo?.displayComp ?? null;
+  const [selectedLevel, setSelectedLevel] = useState<{ compId: string; advanced: boolean } | null>(null);
+  const baseComp = unifiedInfo?.displayComp;
+  const levelUpComp = unifiedInfo?.levelUpComp;
+  const levelUpUnitId = unifiedInfo?.card.metaTft?.levelUpUnitId;
+  const levelUpUnitName = levelUpUnitId ? snapshot.dictionaries.champions[levelUpUnitId]?.nameVi : null;
+  const advanced = Boolean(levelUpComp && (selectedLevel?.compId === compId
+    ? selectedLevel.advanced
+    : compId === unifiedInfo?.card.sourceBoards.metatft?.compId));
+  const comp = (advanced ? levelUpComp : baseComp) ?? null;
 
   const boardItemOptionsByUnit = useMemo(() => {
     const map = new Map<string, boolean>();
@@ -365,7 +373,20 @@ export function CompDetailView({
         </div>
       )}
 
-      {/* 4x7 Hex Board (verified TFTAcademy, role-based suggestion for full rosters >= 5, else honest incomplete unit list) */}
+      {levelUpComp && levelUpUnitName && (
+        <div className="comp-level-switch" role="group" aria-label="Đội hình theo cấp">
+          <button type="button" className="action-btn" aria-pressed={!advanced}
+            onClick={() => setSelectedLevel({ compId, advanced: false })}>
+            Cấp 8
+          </button>
+          <button type="button" className="action-btn" aria-pressed={advanced}
+            onClick={() => setSelectedLevel({ compId, advanced: true })}>
+            Cấp 9 · Thêm {levelUpUnitName}
+          </button>
+        </div>
+      )}
+
+      {/* 4x7 Hex Board */}
       {comp.board.length < MIN_FULL_BOARD_UNITS ? (
         <section
           className="hex-board-section"
@@ -422,7 +443,12 @@ export function CompDetailView({
           </div>
         </section>
       ) : (
-        <HexBoard comp={comp} snapshot={snapshot} onSelectChampion={onSelectChampion} />
+        <HexBoard
+          comp={comp}
+          snapshot={snapshot}
+          onSelectChampion={onSelectChampion}
+          levelUp={advanced && baseComp && levelUpUnitName ? { baseBoard: baseComp.board, unitName: levelUpUnitName } : undefined}
+        />
       )}
 
       {/* Traits */}

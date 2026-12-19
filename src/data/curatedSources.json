@@ -1,6 +1,6 @@
 {
   "meta": {
-    "consensusCapturedAt": "2026-12-19T16:39:16.309Z",
+    "consensusCapturedAt": "2026-12-19T16:52:50.195Z",
     "tftAcademy": {
       "name": "TFTAcademy",
       "url": "https://tftacademy.com/tierlist/comps",
@@ -19,7 +19,7 @@
       "url": "https://www.metatft.com/comps",
       "patch": "19.2b",
       "scope": "Kim Cương+ · Xếp hạng · 3 ngày gần nhất (40.392 đội hình)",
-      "capturedAt": "2026-12-19T16:39:16.309Z"
+      "capturedAt": "2026-12-19T16:52:50.195Z"
     }
   },
   "enrichments": [
@@ -44,13 +44,13 @@
         "tier": "A",
         "avgPlace": 4.36,
         "pickRate": 0.51,
-        "winRate": 18,
+        "winRate": 17.9,
         "playstyleLabel": "lvl 6",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T16:39:16.309Z",
+        "capturedAt": "2026-12-19T16:52:50.195Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "Khớp đúng 8/8 tướng (Jax bị giảm ở hotfix 19.2b)"
       },
@@ -174,13 +174,13 @@
         "tier": "A",
         "avgPlace": 4.32,
         "pickRate": 0.4,
-        "winRate": 16.4,
+        "winRate": 16.3,
         "playstyleLabel": "lvl 7",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T15:29:50.885Z",
+        "capturedAt": "2026-12-19T16:52:50.195Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "7 tướng cốt lõi khớp (không có Twisted Fate)"
       },
@@ -206,7 +206,7 @@
     },
     {
       "canonicalId": "tfta-set-19-jazz-pentakill",
-      "nameVi": "Swiftstriker Kayle",
+      "nameVi": "Kayle Jazz",
       "tftFlex": {
         "slug": "kayle-pentakill-20261124",
         "title": "Kayle Pentakill",
@@ -217,18 +217,31 @@
         "methodologyNote": "Biên tập",
         "updatedAt": "2026-12-19T00:29:00.125Z",
         "sourceUrl": "https://tftflex.com/en/meta/set-19/kayle-pentakill-20261124",
-        "matchNote": "Không Ấn (8/9 tướng cốt lõi khớp với bản MetaTFT)",
+        "matchNote": "Khớp đủ 8 tướng ở cấp 8 với TFTAcademy.",
         "expectedCarry": "DA_Kayle19"
       },
-      "metaTft": null,
+      "metaTft": {
+        "title": "Swiftstriker Kayle",
+        "tier": "A",
+        "avgPlace": 4.26,
+        "pickRate": 0.52,
+        "winRate": 9.4,
+        "playstyleLabel": "Fast 8",
+        "patchId": "19.2b",
+        "rankScope": "diamond_plus",
+        "windowKind": "last_3_days",
+        "windowLabel": "3 ngày gần nhất",
+        "capturedAt": "2026-12-19T16:39:16.309Z",
+        "sourceUrl": "https://www.metatft.com/comps#DA_Swiftstriker19-DA_Kayle19",
+        "matchNote": "Giữ nguyên 8 tướng của Kayle Jazz và thêm Smeech ở cấp 9. Bộ đồ mẫu của MetaTFT có Ấn Đồ Tể trên Kayle.",
+        "emblemPolicy": "optional_emblem",
+        "allowedEmblemIds": [
+          "DA_Mosher19_Emblem"
+        ],
+        "levelUpUnitId": "DA_Smeech19"
+      },
       "proRefNote": "Sologesang (/pro-comps, 19.2b): S — tham khảo biên tập, không tính phiếu.",
       "rejectedVariants": [
-        {
-          "source": "MetaTFT",
-          "name": "Swiftstriker Kayle (Slayer Emblem)",
-          "tier": "S",
-          "reason": "Bản MetaTFT Kim Cương+ hiện tại (19.2b) gắn Ấn Đồ Tể (Slayer Emblem) trên Kayle và thêm Smeech — tách riêng khỏi khung không Ấn."
-        },
         {
           "source": "TFTAcademy",
           "name": "PentaKayle",
@@ -267,15 +280,15 @@
       "metaTft": {
         "title": "Renegade Aurora",
         "tier": "A",
-        "avgPlace": 4.37,
+        "avgPlace": 4.38,
         "pickRate": 0.33,
-        "winRate": 10.5,
+        "winRate": 10.4,
         "playstyleLabel": "Fast 8",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T16:39:16.309Z",
+        "capturedAt": "2026-12-19T16:52:50.195Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "Không Ấn (7/8 tướng cốt lõi khớp TFT Flex)"
       },
@@ -367,19 +380,31 @@
         "matchNote": "Bản không Ấn",
         "expectedCarry": "DA_Mordekaiser19"
       },
-      "metaTft": null,
-      "rejectedVariants": [
-        {
-          "source": "MetaTFT",
-          "name": "Pentakill Mordekaiser (Slayer Emblem)",
-          "tier": "A",
-          "reason": "Biến thể cần Ấn Đồ Tể (Slayer Emblem, Hạng TB 4.42, 19.2b KC+) — tách riêng, không tính chung phiếu với bản không Ấn."
-        }
-      ],
+      "metaTft": {
+        "title": "Pentakill Mordekaiser",
+        "tier": "A",
+        "avgPlace": 4.41,
+        "pickRate": 0.27,
+        "winRate": 14.1,
+        "playstyleLabel": "Fast 9",
+        "patchId": "19.2b",
+        "rankScope": "diamond_plus",
+        "windowKind": "last_3_days",
+        "windowLabel": "3 ngày gần nhất",
+        "capturedAt": "2026-12-19T16:39:16.309Z",
+        "sourceUrl": "https://www.metatft.com/comps#DA_Pentakill19-DA_Mordekaiser19",
+        "matchNote": "Giữ nguyên khung 8 tướng và thêm Rell ở cấp 9. MetaTFT ghi nhận bộ đồ có Ấn Đồ Tể trên Mordekaiser.",
+        "emblemPolicy": "optional_emblem",
+        "allowedEmblemIds": [
+          "DA_Mosher19_Emblem"
+        ],
+        "levelUpUnitId": "DA_Rell19"
+      },
+      "rejectedVariants": [],
       "expectedCoreUnits": [
         "DA_Mordekaiser19",
         "DA_Garen19",
-        "DA_Yorick19"
+        "DA_Nidalee19"
       ]
     },
     {
@@ -580,15 +605,15 @@
       "metaTft": {
         "title": "Slayer Viego",
         "tier": "A",
-        "avgPlace": 4.46,
+        "avgPlace": 4.45,
         "pickRate": 0.09,
-        "winRate": 11.1,
+        "winRate": 11.3,
         "playstyleLabel": "lvl 7",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T16:39:16.309Z",
+        "capturedAt": "2026-12-19T16:52:50.195Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Mosher19-DA_Viego19",
         "matchNote": "Khớp đúng 7/7 tướng cốt lõi (TFTAcademy thêm Garen ở cấp 8)"
       },
@@ -617,15 +642,15 @@
       "metaTft": {
         "title": "True Damage Senna",
         "tier": "A",
-        "avgPlace": 4.48,
+        "avgPlace": 4.47,
         "pickRate": 0.14,
-        "winRate": 14.3,
+        "winRate": 14.5,
         "playstyleLabel": "lvl 7",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T16:39:16.309Z",
+        "capturedAt": "2026-12-19T16:52:50.195Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_TrueDamage19-DA_Senna19",
         "matchNote": "Khớp đúng 8/8 tướng (không Ấn)"
       },
@@ -654,15 +679,15 @@
       "metaTft": {
         "title": "Jazz Bard",
         "tier": "B",
-        "avgPlace": 4.51,
+        "avgPlace": 4.52,
         "pickRate": 0.07,
-        "winRate": 12.7,
+        "winRate": 12.8,
         "playstyleLabel": "lvl 7",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T16:39:16.309Z",
+        "capturedAt": "2026-12-19T16:52:50.195Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Jazz19-DA_Bard19",
         "matchNote": "Khớp đúng 7/7 tướng (không Ấn)"
       },
@@ -728,15 +753,15 @@
       "metaTft": {
         "title": "Hyperpop Kobuko",
         "tier": "C",
-        "avgPlace": 4.86,
+        "avgPlace": 4.87,
         "pickRate": 0.13,
-        "winRate": 14.3,
+        "winRate": 14.2,
         "playstyleLabel": "lvl 5",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T16:39:16.309Z",
+        "capturedAt": "2026-12-19T16:52:50.195Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_GlitterBomb19-DA_Kobuko19",
         "matchNote": "Khớp 7/8 tướng cốt lõi (không Ấn)"
       },
@@ -788,7 +813,8 @@
       "expectedCoreUnits": [
         "DA_Jinx19",
         "DA_Yuumi19",
-        "DA_Shyvana19"
+        "DA_Shyvana19",
+        "DA_Mel19"
       ],
       "tftFlex": {
         "slug": "jinx-yuumi-jazz",
@@ -803,7 +829,25 @@
         "matchNote": "Khớp 8 tướng gồm Jinx/Yuumi/Shyvana. Bàn cấp 9 của TFTAcademy thêm Smeech.",
         "expectedCarry": "DA_Jinx19"
       },
-      "metaTft": null
+      "metaTft": {
+        "title": "Jazz Jinx",
+        "tier": "A",
+        "avgPlace": 4.47,
+        "pickRate": 0.39,
+        "winRate": 9.2,
+        "playstyleLabel": "Fast 8",
+        "patchId": "19.2b",
+        "rankScope": "diamond_plus",
+        "windowKind": "last_3_days",
+        "windowLabel": "3 ngày gần nhất",
+        "capturedAt": "2026-12-19T16:39:16.309Z",
+        "sourceUrl": "https://www.metatft.com/comps#DA_Jazz19-DA_Jinx19",
+        "matchNote": "Trùng đủ 9 tướng, bộ đồ mẫu MetaTFT có Ấn Đồ Tể trên Jinx.",
+        "emblemPolicy": "optional_emblem",
+        "allowedEmblemIds": [
+          "DA_Mosher19_Emblem"
+        ]
+      }
     },
     {
       "canonicalId": "tfta-set-19-jugg-karthus",
@@ -838,15 +882,15 @@
       "metaTft": {
         "title": "Renegade Graves",
         "tier": "C",
-        "avgPlace": 4.87,
+        "avgPlace": 4.86,
         "pickRate": 0.01,
-        "winRate": 7.1,
+        "winRate": 7,
         "playstyleLabel": "Fast 8",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T16:39:16.309Z",
+        "capturedAt": "2026-12-19T16:52:50.195Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Renegade19-DA_Graves19",
         "matchNote": "Cùng 8 tướng gồm Graves/Aurora/Zac. TFTAcademy thêm Vi ở cấp 9."
       }
@@ -874,6 +918,92 @@
         "expectedCarry": "DA_Sett19"
       },
       "metaTft": null
+    },
+    {
+      "canonicalId": "tfta-set-19-ad-juggs-vayne",
+      "tftFlex": {
+        "slug": "vayne-rock",
+        "title": "Vayne Dũng sĩ",
+        "tier": "B",
+        "patchId": "19.2",
+        "rankScope": "editorial",
+        "windowKind": "editorial",
+        "methodologyNote": "Biên tập",
+        "updatedAt": "2026-12-19T13:29:21.032Z",
+        "sourceUrl": "https://tftflex.com/en/meta/set-19/vayne-rock",
+        "matchNote": "Khung 8 tướng. Lên 9 thêm Pyke để đủ 3 Rock và triệu hồi Tượng Địa Ngục.",
+        "expectedCarry": "DA_Vayne19"
+      },
+      "metaTft": {
+        "title": "Trickshot Vayne",
+        "tier": "A",
+        "avgPlace": 4.45,
+        "pickRate": 0.13,
+        "winRate": 9.6,
+        "playstyleLabel": "Fast 8",
+        "patchId": "19.2b",
+        "rankScope": "diamond_plus",
+        "windowKind": "last_3_days",
+        "windowLabel": "3 ngày gần nhất",
+        "capturedAt": "2026-12-19T16:52:50.195Z",
+        "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Vayne19",
+        "matchNote": "Trùng đủ 9 tướng của TFTAcademy. So với TFT Flex, bàn này thêm Pyke."
+      },
+      "expectedCoreUnits": [
+        "DA_Vayne19",
+        "DA_Yorick19",
+        "DA_Zac19",
+        "DA_Olaf19"
+      ],
+      "nameVi": "Vayne Dũng Sĩ Xạ Thuật"
+    },
+    {
+      "canonicalId": "tfta-set-19-lifeguard-on-duty-renekton",
+      "tftFlex": {
+        "slug": "renekton-anh-hung-20261201",
+        "title": "Lifeguard on Duty Renekton",
+        "tier": "C",
+        "patchId": "19.2",
+        "rankScope": "editorial",
+        "windowKind": "editorial",
+        "methodologyNote": "Biên tập",
+        "updatedAt": "2026-12-19T13:29:21.032Z",
+        "sourceUrl": "https://tftflex.com/en/meta/set-19/lifeguard-on-duty-renekton-20261201",
+        "matchNote": "Cùng lõi Renekton và đủ 7 tướng cốt lõi. Bàn cấp 8 thêm Vi.",
+        "expectedCarry": "DA_Renekton19"
+      },
+      "metaTft": null,
+      "expectedCoreUnits": [
+        "DA_Renekton19",
+        "DA_Ashe19",
+        "DA_KSante19"
+      ],
+      "isSituational": true,
+      "conditionNote": "Cần lõi anh hùng Cứu Hộ Sẵn Sàng của Renekton. Khung TFTAcademy cấp 8 thêm Vi."
+    },
+    {
+      "canonicalId": "tfta-set-19-dancin-n-prancin-lillia",
+      "tftFlex": {
+        "slug": "lilia-nhay-mua-tung-tang",
+        "title": "Dancin N Prancin Lillia",
+        "tier": "C",
+        "patchId": "19.2",
+        "rankScope": "editorial",
+        "windowKind": "editorial",
+        "methodologyNote": "Biên tập",
+        "updatedAt": "2026-12-19T13:29:21.032Z",
+        "sourceUrl": "https://tftflex.com/en/meta/set-19/dancin-n-prancin-lillia",
+        "matchNote": "Cùng lõi Lillia và đủ 7 tướng cốt lõi. TFTAcademy thêm Ahri ở cấp 8 và dùng Ấn K/DA trên Seraphine trong bộ mẫu.",
+        "expectedCarry": "DA_Lillia19"
+      },
+      "metaTft": null,
+      "expectedCoreUnits": [
+        "DA_Lillia19",
+        "DA_Neeko19",
+        "DA_Gragas19"
+      ],
+      "isSituational": true,
+      "conditionNote": "Cần lõi anh hùng Nhảy Múa Tung Tăng của Lillia."
     }
   ]
 }

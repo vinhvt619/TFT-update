@@ -9,6 +9,7 @@ import {
   getCardTierEvidence,
   hasExactPatchSnapshot,
   MIN_FULL_BOARD_UNITS,
+  TIER_VALUE,
   resolveCompDetailForPatch,
   resolveCurrentCompDetail,
 } from '../src/lib/consensus.ts';
@@ -111,7 +112,7 @@ function assertLiveInvariants(label, snap, cur) {
   // Rejected emblem Flex slugs NEVER merged onto no-emblem canonical Academy cards
   const rejectedActive = cards.some((c) =>
     c.boardSource !== 'tftflex' &&
-    ['qiyana-evelynn-reroll', 'draven-viego-kaisa-reroll', 'vayne-rock'].includes(c.tftFlex?.slug),
+    ['qiyana-evelynn-reroll', 'draven-viego-kaisa-reroll'].includes(c.tftFlex?.slug),
   );
   assert(`${label}: rejected emblem Flex slugs NOT merged onto Academy cards`, rejectedActive, false);
 
@@ -132,7 +133,7 @@ assert(
 
 // Verify rejected emblem variants appear standalone when live Flex snapshot is loaded
 if ((snapshot.comps.tftFlex || []).length > 0) {
-  for (const slug of ['qiyana-evelynn-reroll', 'draven-viego-kaisa-reroll', 'vayne-rock']) {
+  for (const slug of ['qiyana-evelynn-reroll', 'draven-viego-kaisa-reroll']) {
     const standalone = liveCards.find((c) => c.id === `tftflex-${slug}`);
     assert(`live: variant ${slug} visible standalone`, Boolean(standalone), true);
     assert(`live: variant ${slug} hasExactBoard=false`, standalone?.hasExactBoard, false);
@@ -283,9 +284,10 @@ assert('3/3 same-scope C/C/C -> moderate (not strong)', evaluateUnifiedConsensus
 const jaxLive = liveCards.find((c) => c.id === 'tfta-set-19-jaxdd');
 const jaxEv = evaluateUnifiedConsensus(jaxLive, '19.2b');
 const jaxBadge = getCardTierEvidence(jaxLive, 'all', '19.2b', jaxEv);
-assert('live JAXDD 19.2b exact-patch badge is A (2/3, Flex 19.2 excluded)', `${jaxBadge.label}:${jaxBadge.subLabel}`, 'A:2/3');
+const jaxVotes = [jaxLive.tftAcademy.tier, jaxLive.metaTft.tier].sort((a, b) => TIER_VALUE[a] - TIER_VALUE[b]);
+assert('live JAXDD exact-patch badge uses lower of two votes (Flex excluded)', `${jaxBadge.label}:${jaxBadge.subLabel}`, `${jaxVotes[0]}:2/3`);
 assert('live JAXDD 19.2b puts Flex 19.2 into otherPatchRefs', jaxEv.otherPatchRefs.some((r) => r.source === 'tftflex' && r.patchId === '19.2'), true);
-assert('live JAXDD 19.2b rangeLabel is A–S', jaxBadge.rangeLabel, 'A–S');
+assert('live JAXDD exact-patch range reflects the two current votes', jaxBadge.rangeLabel, jaxVotes[0] === jaxVotes[1] ? null : jaxVotes.join('–'));
 const jaxEv192 = evaluateUnifiedConsensus(jaxLive, '19.2');
 assert('live JAXDD 19.2 exact-patch badge is A (1/3, Flex 19.2 only)', `${jaxEv192.aggregateTier}:${jaxEv192.rankedSourceCount}/3`, 'A:1/3');
 assert('live JAXDD legacy 19.1d marks reference_only', /reference|tham khảo/i.test(getCardTierEvidence(jaxLive, 'all', '19.1d').tooltip), true);
@@ -361,7 +363,8 @@ const patchesWith193 = getAllSelectablePatches(multiPatchSnap);
 const obs193 = patchesWith193.find((p) => p.id === '19.3');
 assert('getAllSelectablePatches discovers 19.3 as observed-only with no fake date', Boolean(obs193 && obs193.isObservedFeedOnly && obs193.date === '' && obs193.notesUrl === undefined), true);
 const jaxArchived2b = resolveCompDetailForPatch(multiPatchSnap, curated.enrichments, 'tfta-set-19-jaxdd', '19.2b');
-assert('archive prefers 19.2b snapshot even when live same ID moved to 19.3', jaxArchived2b?.card.tftAcademy?.patchId === '19.2b' && jaxArchived2b?.card.tftAcademy?.tier === 'S', true);
+const archivedJaxTier = snapshot.compsArchive.tftacademy['19.2b'].find((c) => c.id === liveAcadJax.id).tier;
+assert('archive prefers 19.2b snapshot even when live same ID moved to 19.3', jaxArchived2b?.card.tftAcademy?.patchId === '19.2b' && jaxArchived2b?.card.tftAcademy?.tier === archivedJaxTier, true);
 
 // R3 Codex repro: Academy 48 -> 47 authoritative removal + another comp A -> S must reflect immediately in patch UI resolution!
 const r3Snap = structuredClone(snapshot);
@@ -478,6 +481,32 @@ if ((snapshot.comps.metaTft || []).length >= 20) {
 
 const catalogPatch = getLatestVerifiedCompPatchPair(snapshot).toPatchId;
 const catalogCards = buildCurrentComps(snapshot, curated.enrichments, catalogPatch);
+const kayleId = 'tfta-set-19-jazz-pentakill';
+const kayleMetaId = 'metatft-row_431007';
+const kayleProvider = snapshot.comps.metaTft.find((c) => c.id === kayleMetaId);
+const kayleBase = snapshot.comps.tftAcademy.find((c) => c.id === kayleId);
+if (kayleBase && kayleProvider?.board.some((unit) => unit.unitId === 'DA_Smeech19') && catalogPatch === '19.2b') {
+  const detail = resolveCurrentCompDetail(snapshot, curated.enrichments, kayleMetaId, catalogPatch);
+  assert('Kayle level 9 provider resolves to the same family', detail?.card.id, kayleId);
+  assert('Kayle Jazz has all 3 verified votes', detail?.eval.rankedSourceCount, 3);
+  assert('Kayle level 8 board keeps Smeech off', detail?.displayComp.board.some((unit) => unit.unitId === 'DA_Smeech19'), false);
+  assert('Kayle level 9 board uses the MetaTFT build', detail?.levelUpComp?.source, 'metatft');
+  assert('Kayle level 9 board adds one Smeech', detail?.levelUpComp?.board.filter((unit) => unit.unitId === 'DA_Smeech19').length, 1);
+  const baseLayout = buildBoardLayout(detail.displayComp);
+  const upgraded = buildBoardLayout(detail.levelUpComp, detail.displayComp.board);
+  const baseSquares = new Map(baseLayout.placed.map((p) => [p.unit.unitId, p.row * 7 + p.col]));
+  assert('Kayle level 9 preserves all base squares, including Infernal Idol', upgraded.placed.filter((p) =>
+    baseSquares.get(p.unit.unitId) === p.row * 7 + p.col,
+  ).length, baseSquares.size);
+  assert('Kayle level 9 visibly includes the Infernal Idol', upgraded.placed.some((p) => p.unit.unitId === 'TFT19_Demonvision_InfernalIdol'), true);
+  assert('Kayle level 9 adds a free square and does not invent exact coordinates',
+    upgraded.placed.length === baseSquares.size + 1 && !upgraded.exact, true);
+  const drifted = structuredClone(snapshot);
+  const changed = drifted.comps.metaTft.find((c) => c.id === kayleMetaId);
+  changed.board.find((unit) => unit.unitId === 'DA_Swain19').unitId = 'DA_Rell19';
+  const unrelated = resolveCurrentCompDetail(drifted, curated.enrichments, kayleMetaId, catalogPatch);
+  assert('Kayle merge refuses a changed base roster', unrelated?.card.id, kayleMetaId);
+}
 const providerIds = catalogCards.flatMap((card) => card.providerCompIds);
 assert('current catalog represents each provider row in only one family', new Set(providerIds).size, providerIds.length);
 const missingProviders = [...snapshot.comps.tftAcademy, ...snapshot.comps.tftFlex, ...snapshot.comps.metaTft]

@@ -461,6 +461,7 @@ function reconcileMetaTftAgainstLive(
   expectedCoreUnits: string[] | undefined,
   hasAuthoritativeMeta: boolean,
   liveMetaByNormTitle: Map<string, NonNullable<TftSnapshot['comps']['metaTft']>>,
+  baseBoard: CompBoardUnit[],
 ): {
   active: MetaTftSourceEntry | null;
   held: HeldSourceReference | null;
@@ -474,6 +475,12 @@ function reconcileMetaTftAgainstLive(
   const exactMatches = candidates.filter((c) => {
     if (c.patchId !== mt.patchId) return false;
     if (!isMetaCandidateEmblemCompatible(c, mt)) return false;
+    if (mt.levelUpUnitId) {
+      const baseUnits = baseBoard.filter((unit) => !unit.unitId.startsWith('TFT19_')).map((unit) => unit.unitId);
+      const liveUnits = c.board.filter((unit) => !unit.unitId.startsWith('TFT19_')).map((unit) => unit.unitId);
+      if (baseUnits.length !== 8 || baseUnits.includes(mt.levelUpUnitId) || liveUnits.length !== baseUnits.length + 1 ||
+          !liveUnits.includes(mt.levelUpUnitId) || !baseUnits.every((id) => liveUnits.includes(id))) return false;
+    }
     if (!expectedCoreUnits || expectedCoreUnits.length === 0) return true;
     const unitSet = new Set(c.board.map((u) => u.unitId));
     return expectedCoreUnits.every((uid) => unitSet.has(uid));
@@ -645,7 +652,7 @@ export function buildUnifiedComps(snapshot: TftSnapshot, enrichments: CompEnrich
       if (fxRec.held) heldReferences.push(fxRec.held);
       if (fxRec.matchedSlug) activelyMatchedFlexSlugs.add(fxRec.matchedSlug);
 
-      const mtRec = reconcileMetaTftAgainstLive(enrich?.metaTft ?? null, enrich?.expectedCoreUnits, hasAuthoritativeMeta, liveMetaByNormTitle);
+      const mtRec = reconcileMetaTftAgainstLive(enrich?.metaTft ?? null, enrich?.expectedCoreUnits, hasAuthoritativeMeta, liveMetaByNormTitle, ac.board);
       meta = mtRec.active;
       metaLive = mtRec.liveEntry;
       if (mtRec.held) heldReferences.push(mtRec.held);
@@ -737,7 +744,7 @@ export function buildUnifiedComps(snapshot: TftSnapshot, enrichments: CompEnrich
       if (fxRec.held) heldReferences.push(fxRec.held);
       if (fxRec.matchedSlug) activelyMatchedFlexSlugs.add(fxRec.matchedSlug);
 
-      const mtRec = reconcileMetaTftAgainstLive(enrich?.metaTft ?? null, enrich?.expectedCoreUnits, hasAuthoritativeMeta, liveMetaByNormTitle);
+      const mtRec = reconcileMetaTftAgainstLive(enrich?.metaTft ?? null, enrich?.expectedCoreUnits, hasAuthoritativeMeta, liveMetaByNormTitle, tt.board);
       meta = mtRec.active;
       metaLive = mtRec.liveEntry;
       if (mtRec.held) heldReferences.push(mtRec.held);
@@ -1091,6 +1098,7 @@ export interface ResolvedCompDetail {
   eval: ConsensusEvaluation;
   tierEv: CardTierEvidence;
   displayComp: CompEntry;
+  levelUpComp: CompEntry | null;
 }
 
 /**
@@ -1161,7 +1169,29 @@ function resolveCompDetail(cards: UnifiedComp[], compId: string, targetPatchId: 
     sourceUrl: activeBoardMeta?.sourceUrl || card.tftAcademy?.sourceUrl || card.tftFlex?.sourceUrl || card.metaTft?.sourceUrl || card.tacticsTools?.sourceUrl || '',
   };
 
-  return { card, eval: ev, tierEv, displayComp };
+  const advanced = card.metaTft?.levelUpUnitId && card.sourceBoards.metatft;
+  const levelUpComp: CompEntry | null = advanced && card.boardSource === 'tftacademy' && card.hasExactBoard &&
+    matchesCompPatch(advanced.patchId, targetPatchId, includeHotfixes)
+    ? {
+        ...displayComp,
+        source: advanced.source,
+        patchId: advanced.patchId,
+        rankScope: 'Kim Cương+',
+        queue: 1100,
+        hasEmblem: advanced.hasEmblem,
+        itemBasis: advanced.itemBasis,
+        updatedAt: advanced.updatedAt,
+        playstyle: advanced.playstyle,
+        board: advanced.board,
+        traits: advanced.traits,
+        carries: advanced.carries,
+        recommendedAugments: advanced.recommendedAugments,
+        sourceUrl: advanced.sourceUrl,
+        stats: null,
+      }
+    : null;
+
+  return { card, eval: ev, tierEv, displayComp, levelUpComp };
 }
 
 export function cardHasSource(card: UnifiedComp, source: CompSourceKey): boolean {

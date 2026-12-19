@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-19T16:39:16.309Z",
+  "runAt": "2026-12-19T16:52:50.195Z",
   "snapshotChanged": true,
   "curatedChanged": true,
   "anyAutomatedSucceeded": true,
@@ -27,12 +27,12 @@
     {
       "name": "TFT Flex",
       "status": "ok",
-      "detail": "patch=19.2, 37 live rows (37 full public boards, 0 fetched), 19 curated fingerprint-verified; curated tiers unchanged"
+      "detail": "patch=19.2, 37 live rows (37 full public boards, 0 fetched), 22 curated fingerprint-verified; curated tiers unchanged"
     },
     {
       "name": "MetaTFT",
       "status": "ok",
-      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 43 live rows (0 placeholders, analyzed=202,304), 15 curated exact-verified; curated changed: Bodyguard Jax A->A, Renegade Aurora A->A, Gu Feng Xayah A->A, Slayer Viego A->A, True Damage Senna A->A, Jazz Bard B->B, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Renegade Graves C->C"
+      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 43 live rows (0 placeholders, analyzed=204,688), 19 curated exact-verified; curated changed: Bodyguard Jax A->A, Trickshot Draven A->A, Renegade Aurora A->A, Slayer Viego A->A, True Damage Senna A->A, Jazz Bard B->B, Hyperpop Kobuko C->C, Renegade Graves C->C, Trickshot Vayne A->A"
     }
   ],
   "discoveryNotes": []
