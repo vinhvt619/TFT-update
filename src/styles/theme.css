@@ -3237,3 +3237,171 @@ dialog.modal-dialog::backdrop {
   gap: 6px;
   color: var(--text-primary);
 }
+
+/* Exact-patch Trước / Sau switcher */
+.patch-side-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.patch-side-tab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.patch-side-tab:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-alt);
+}
+
+.patch-side-tab.is-active {
+  border-color: var(--border-gold);
+  background: var(--gold-soft);
+  color: var(--text-primary);
+}
+
+.patch-side-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.patch-side-tab.is-active .patch-side-kicker {
+  color: var(--gold-bright);
+}
+
+.patch-side-count {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Board object / summoned instrument visual frame */
+.board-obj-frame {
+  border-style: dashed;
+  border-color: rgba(230, 188, 112, 0.55) !important;
+  background: rgba(212, 155, 62, 0.08);
+}
+
+/* Cross-patch reference source chip (non-voting) */
+.comp-src-chip.is-ref {
+  opacity: 0.86;
+  border-style: dashed;
+  border-color: rgba(250, 204, 21, 0.36);
+  background: rgba(250, 204, 21, 0.05);
+}
+
+.comp-src-ref-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--warn);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.unit-items-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1;
+}
+
+.pos-opt-tag {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.comp-variants-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.comp-variants-list li + li {
+  margin-top: 4px;
+}
+
+.incomplete-roster-box,
+.other-patch-refs-box {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.incomplete-roster-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.incomplete-roster-head h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.incomplete-roster-head span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.incomplete-roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.incomplete-roster-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+}
+
+.other-patch-refs-summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 480px) {
+  .patch-side-tab {
+    padding: 8px 10px;
+  }
+  .patch-side-count {
+    width: 100%;
+    margin-left: 0;
+  }
+}

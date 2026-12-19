@@ -3,11 +3,15 @@ import { SlidersHorizontal } from 'lucide-react';
 import rawSnapshot from './data/snapshot.json';
 import type { TftSnapshot } from './data/types';
 import {
+  getAllSelectablePatches,
   getComparisonMode,
   getCoverageSummary,
+  getLatestVerifiedCompPatchPair,
   getPatchById,
   getRelevantBalanceChanges,
 } from './lib/compare';
+import { COMP_ENRICHMENTS } from './data/consensusSnapshot';
+import { resolveCompDetailForPatch } from './lib/consensus';
 import { buildHref, isPlainLeftClick, parseLocation, type RoutePage } from './lib/router';
 import { SiteNav } from './components/SiteNav';
 import { HomePage } from './components/HomePage';
@@ -25,16 +29,41 @@ const DEFAULT_TO = snapshot.meta.defaultToPatch;
 
 function validatePatchId(id: string | null | undefined, fallback: string): string {
   if (!id) return fallback;
-  return snapshot.patches.some((p) => p.id === id) ? id : fallback;
+  return getAllSelectablePatches(snapshot).some((p) => p.id === id) ? id : fallback;
+}
+
+const COMPS_DEFAULT_PAIR = getLatestVerifiedCompPatchPair(snapshot);
+
+function resolveInitialSide(parsed: ReturnType<typeof parseLocation>, fromId: string, toId: string): 'from' | 'to' {
+  if (parsed.side === 'from' || parsed.side === 'to') return parsed.side;
+  if (parsed.viewPatchId) {
+    if (parsed.viewPatchId === fromId) return 'from';
+    if (parsed.viewPatchId === toId) return 'to';
+  }
+  return 'to';
 }
 
 export function App() {
   const initialRoute = useMemo(() => parseLocation(window.location.pathname, window.location.search), []);
+  const initialHasExplicitPatches = Boolean(initialRoute.fromPatchId || initialRoute.toPatchId);
+  const initialIsComps = initialRoute.page === 'comps' || initialRoute.page === 'compDetail';
+  const initialFrom = validatePatchId(
+    initialRoute.fromPatchId,
+    initialIsComps && !initialHasExplicitPatches ? COMPS_DEFAULT_PAIR.fromPatchId : DEFAULT_FROM,
+  );
+  const initialTo = validatePatchId(
+    initialRoute.toPatchId,
+    initialIsComps && !initialHasExplicitPatches ? COMPS_DEFAULT_PAIR.toPatchId : DEFAULT_TO,
+  );
 
   const [activePage, setActivePage] = useState<RoutePage>(initialRoute.page);
   const [activeCompId, setActiveCompId] = useState<string | null>(initialRoute.compId);
-  const [fromPatchId, setFromPatchId] = useState(() => validatePatchId(initialRoute.fromPatchId, DEFAULT_FROM));
-  const [toPatchId, setToPatchId] = useState(() => validatePatchId(initialRoute.toPatchId, DEFAULT_TO));
+  const [fromPatchId, setFromPatchId] = useState(() => initialFrom);
+  const [toPatchId, setToPatchId] = useState(() => initialTo);
+  const [compSide, setCompSide] = useState<'from' | 'to'>(() =>
+    resolveInitialSide(initialRoute, initialFrom, initialTo),
+  );
+  const [userSelectedPatches, setUserSelectedPatches] = useState<boolean>(initialHasExplicitPatches);
   const [selectedChampId, setSelectedChampId] = useState<string | null>(null);
 
   const pushRoute = (
@@ -42,12 +71,14 @@ export function App() {
     compId: string | null,
     nextFrom: string,
     nextTo: string,
+    nextSide: 'from' | 'to' = 'to',
     replace = false,
   ) => {
     const href = buildHref(page, {
       compId,
       fromPatchId: nextFrom,
       toPatchId: nextTo,
+      side: page === 'comps' || page === 'compDetail' ? nextSide : null,
       defaultFrom: DEFAULT_FROM,
       defaultTo: DEFAULT_TO,
     });
@@ -61,36 +92,73 @@ export function App() {
   useEffect(() => {
     const onPop = () => {
       const parsed = parseLocation(window.location.pathname, window.location.search);
+      const hasExplicit = Boolean(parsed.fromPatchId || parsed.toPatchId);
+      const isCompsRoute = parsed.page === 'comps' || parsed.page === 'compDetail';
+      const nextFrom = validatePatchId(
+        parsed.fromPatchId,
+        isCompsRoute && !hasExplicit ? COMPS_DEFAULT_PAIR.fromPatchId : DEFAULT_FROM,
+      );
+      const nextTo = validatePatchId(
+        parsed.toPatchId,
+        isCompsRoute && !hasExplicit ? COMPS_DEFAULT_PAIR.toPatchId : DEFAULT_TO,
+      );
       setActivePage(parsed.page);
       setActiveCompId(parsed.compId);
-      setFromPatchId(validatePatchId(parsed.fromPatchId, DEFAULT_FROM));
-      setToPatchId(validatePatchId(parsed.toPatchId, DEFAULT_TO));
+      setFromPatchId(nextFrom);
+      setToPatchId(nextTo);
+      setUserSelectedPatches(hasExplicit);
+      setCompSide(resolveInitialSide(parsed, nextFrom, nextTo));
       setSelectedChampId(null);
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  const navigate = (page: RoutePage, compId: string | null = null) => {
+  const navigate = (page: RoutePage, compId: string | null = null, nextSide?: 'from' | 'to') => {
+    const isTargetComps = page === 'comps' || page === 'compDetail';
+    let targetFrom = fromPatchId;
+    let targetTo = toPatchId;
+    if (isTargetComps && !userSelectedPatches && activePage !== 'comps' && activePage !== 'compDetail') {
+      targetFrom = COMPS_DEFAULT_PAIR.fromPatchId;
+      targetTo = COMPS_DEFAULT_PAIR.toPatchId;
+      setFromPatchId(targetFrom);
+      setToPatchId(targetTo);
+    } else if (!isTargetComps && !userSelectedPatches && (activePage === 'comps' || activePage === 'compDetail')) {
+      targetFrom = DEFAULT_FROM;
+      targetTo = DEFAULT_TO;
+      setFromPatchId(targetFrom);
+      setToPatchId(targetTo);
+    }
+    const targetSide: 'from' | 'to' = nextSide ?? (isTargetComps ? compSide : 'to');
     setActivePage(page);
     setActiveCompId(compId);
+    setCompSide(targetSide);
     setSelectedChampId(null);
-    pushRoute(page, compId, fromPatchId, toPatchId, false);
+    pushRoute(page, compId, targetFrom, targetTo, targetSide, false);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const updatePatches = (nextFrom: string, nextTo: string) => {
+    setUserSelectedPatches(true);
     setFromPatchId(nextFrom);
     setToPatchId(nextTo);
-    pushRoute(activePage, activeCompId, nextFrom, nextTo, true);
+    setCompSide('to');
+    pushRoute(activePage, activeCompId, nextFrom, nextTo, 'to', true);
+  };
+
+  const handleChangeSide = (nextSide: 'from' | 'to') => {
+    setCompSide(nextSide);
+    pushRoute(activePage, activeCompId, fromPatchId, toPatchId, nextSide, true);
   };
 
   const presetAndGo = (nextFrom: string, nextTo: string, page: RoutePage) => {
+    setUserSelectedPatches(true);
     setFromPatchId(nextFrom);
     setToPatchId(nextTo);
+    setCompSide('to');
     setActivePage(page);
     setActiveCompId(null);
-    pushRoute(page, null, nextFrom, nextTo, false);
+    pushRoute(page, null, nextFrom, nextTo, 'to', false);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -105,17 +173,22 @@ export function App() {
 
   // Page document title sync for crisp browser tabs & history
   useEffect(() => {
+    const activeDetailPatch = mode !== 'same' && compSide === 'from' ? fromPatch.id : toPatch.id;
+    const compTitle =
+      activePage === 'compDetail' && activeCompId
+        ? (resolveCompDetailForPatch(snapshot, COMP_ENRICHMENTS, activeCompId, activeDetailPatch)?.card.name ?? 'Chi tiết đội hình')
+        : 'Chi tiết đội hình';
     const titles: Record<RoutePage, string> = {
       home: 'ĐTCL Meta · Mùa 19 Nhạc Hội Muôn Màu',
       compare: `So sánh ${fromPatch.shortLabel} → ${toPatch.shortLabel} · ĐTCL Meta 19`,
-      comps: 'Đội hình & Xếp cờ · ĐTCL Meta 19',
-      compDetail: `${activeCompId ? (snapshot.comps.tacticsTools.find((c) => c.id === activeCompId)?.name ?? snapshot.comps.tftAcademy.find((c) => c.id === activeCompId)?.name ?? (snapshot.comps.tftFlex ?? []).find((c) => c.id === activeCompId)?.name ?? (snapshot.comps.metaTft ?? []).find((c) => c.id === activeCompId)?.name ?? 'Chi tiết đội hình') : 'Chi tiết đội hình'} · ĐTCL Meta 19`,
+      comps: `Đội hình & Xếp cờ (${activeDetailPatch}) · ĐTCL Meta 19`,
+      compDetail: `${compTitle} (${activeDetailPatch}) · ĐTCL Meta 19`,
       augments: 'Lõi nâng cấp · ĐTCL Meta 19',
       items: 'Trang bị · ĐTCL Meta 19',
       champions: 'Đồ theo tướng · ĐTCL Meta 19',
     };
     document.title = titles[activePage];
-  }, [activePage, activeCompId, fromPatch.shortLabel, toPatch.shortLabel]);
+  }, [activePage, activeCompId, compSide, mode, fromPatch.id, fromPatch.shortLabel, toPatch.id, toPatch.shortLabel]);
 
   const SubpageContextBar = ({ title, desc }: { title: string; desc: string }) => (
     <div className="subpage-head">
@@ -198,9 +271,11 @@ export function App() {
               fromPatch={fromPatch}
               toPatch={toPatch}
               mode={mode}
+              activeSide={compSide}
+              onChangeSide={handleChangeSide}
               balanceChanges={balanceChanges}
               onSelectChampion={setSelectedChampId}
-              onOpenCompDetail={(id) => navigate('compDetail', id)}
+              onOpenCompDetail={(id, side) => navigate('compDetail', id, side)}
               onJumpToPatch192={() => updatePatches(fromPatchId, '19.2')}
               onOpenChanges={() => navigate('compare')}
             />
@@ -214,6 +289,8 @@ export function App() {
             fromPatch={fromPatch}
             toPatch={toPatch}
             mode={mode}
+            activeSide={compSide}
+            onChangeSide={handleChangeSide}
             balanceChanges={balanceChanges}
             onNavigate={navigate}
             onSelectChampion={setSelectedChampId}

@@ -56,6 +56,7 @@ export interface PatchInfo {
     augments: boolean;
   };
   mayIncludeHotfix?: boolean;
+  isObservedFeedOnly?: boolean;
   providerNotes: string;
 }
 
@@ -110,6 +111,7 @@ export interface BoardObjectDictEntry {
   nameVi: string;
   nameEn: string;
   kind: string;
+  iconUrl?: string | null;
 }
 
 export interface CompBoardUnit {
@@ -117,7 +119,17 @@ export interface CompBoardUnit {
   stars: number;
   isCarry: boolean;
   items: string[];
+  /** True when source lists >3 alternative item options for this unit (do not claim all fit in 3 slots). */
+  itemsAreOptions?: boolean;
   boardIndex?: number | null;
+}
+
+export interface CompSourceVariant {
+  title: string;
+  tier: Tier;
+  anchor?: string;
+  incomplete?: boolean;
+  note?: string;
 }
 
 export interface CompCarryItemStat {
@@ -133,6 +145,8 @@ export interface CompCarry {
   items: CompCarryItemStat[];
 }
 
+export type CompItemBasis = 'editorial' | 'popular_build' | 'stats';
+
 export interface CompEntry {
   id: string;
   source: 'tactics_tools' | 'tftacademy' | 'tftflex' | 'metatft';
@@ -140,6 +154,7 @@ export interface CompEntry {
   rowId?: string;
   hasEmblem?: boolean;
   emblemHints?: string[];
+  itemBasis?: CompItemBasis;
   patchId: string;
   rankScope: string;
   queue: number | null;
@@ -167,6 +182,7 @@ export interface CompEntry {
   board: CompBoardUnit[];
   carries: CompCarry[];
   recommendedAugments: string[];
+  variants?: CompSourceVariant[];
   equivalentCompId?: string | null;
   sourceUrl: string;
 }
@@ -227,6 +243,8 @@ export interface TftSnapshot {
     metaTft?: CompEntry[];
     totalGames192: number;
   };
+  /** Latest verified snapshot archived per source + exact patchId (one latest entry per pair). */
+  compsArchive?: Partial<Record<'tftacademy' | 'tftflex' | 'metatft' | 'tactics_tools', Record<string, CompEntry[]>>>;
   editorialTiers192: {
     items: Record<string, Tier>;
     augments: AugmentTierEntry[];

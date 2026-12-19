@@ -1024,8 +1024,43 @@ export function buildMetaTftEntries(domResult, championsDict = {}, updatedAt = n
   return out;
 }
 
+function getBoardEmblemIds(board = []) {
+  const out = [];
+  for (const u of board || []) {
+    for (const iid of u?.items || []) {
+      if (/emblem/i.test(String(iid || ''))) out.push(iid);
+    }
+  }
+  return out;
+}
+
 /**
- * Update ONLY exact verified curated MetaTFT entries on the same patch, with no emblem mismatch
+ * Evaluate strict emblem compatibility policy against a live MetaTFT candidate row.
+ * Default policy is `'forbid'` (no emblems allowed on no-emblem curated cards).
+ */
+export function isMetaTftEmblemCompatible(candidate, metaSpec) {
+  const policy = metaSpec?.emblemPolicy || 'forbid';
+  const hasEmblem = Boolean(candidate?.hasEmblem);
+  if (policy === 'forbid') return !hasEmblem;
+
+  const allowed = new Set(metaSpec?.allowedEmblemIds || []);
+  const boardEmblems = getBoardEmblemIds(candidate?.board || []);
+  if (policy === 'optional_emblem') {
+    if (!hasEmblem && boardEmblems.length === 0) return true;
+    // If the candidate carries emblem items, EVERY emblem must be in allowedEmblemIds
+    if (allowed.size === 0) return false;
+    if (boardEmblems.length === 0) return false;
+    return boardEmblems.every((id) => allowed.has(id));
+  }
+  if (policy === 'required_emblem') {
+    if (!hasEmblem || boardEmblems.length === 0 || allowed.size === 0) return false;
+    return boardEmblems.every((id) => allowed.has(id));
+  }
+  return !hasEmblem;
+}
+
+/**
+ * Update ONLY exact verified curated MetaTFT entries on the same patch, with strict emblem policy
  * and matching expectedCoreUnits. Flags needsReview on patch rollover or drift.
  */
 export function applyMetaTftUpdate(prevCurated, liveEntries, livePatchId, capturedAt) {
@@ -1060,7 +1095,7 @@ export function applyMetaTftUpdate(prevCurated, liveEntries, livePatchId, captur
     const candidates = liveByNormTitle.get(normalizeFlexChampName(mt.title)) || [];
     const exactMatches = candidates.filter((c) => {
       if (c.patchId !== mt.patchId) return false;
-      if (c.hasEmblem) return false;
+      if (!isMetaTftEmblemCompatible(c, mt)) return false;
       const core = enrich.expectedCoreUnits || [];
       if (core.length === 0) return true;
       const unitSet = new Set(c.board.map((u) => u.unitId));
@@ -1102,6 +1137,586 @@ export function applyMetaTftUpdate(prevCurated, liveEntries, livePatchId, captur
     next.meta.metaTft.capturedAt = capturedAt;
   }
   return { curated: next, semanticChanged, needsReview, reviewReasons, updatedCount, changes };
+}
+
+/**
+ * Verified non-placeholder PNG icon references for Set 19 assets missing from Riot Data Dragon 16.24.1.
+ * All 5 URLs empirically verified HTTP 200 image/png (21 KB – 75 KB) on cdn.metatft.com.
+ */
+export const VERIFIED_SPECIAL_ITEM_ICONS = {
+  DA_Manager19_Emblem: 'https://cdn.metatft.com/file/metatft/items/da_manager19_emblem.png',
+  DA_GlitterBomb19_Emblem: 'https://cdn.metatft.com/file/metatft/items/da_glitterbomb19_emblem.png',
+};
+
+export const VERIFIED_BOARD_OBJECT_ICONS = {
+  TFT19_Demonvision_InfernalIdol: 'https://cdn.metatft.com/file/metatft/champions/tft19_demonvision_infernalidol.png',
+  TFT19_Maracas: 'https://cdn.metatft.com/file/metatft/champions/tft19_maracas.png',
+  TFT19_Ukelele: 'https://cdn.metatft.com/file/metatft/champions/tft19_ukelele.png',
+};
+
+/**
+ * Decode basic HTML entities in TFT Flex public comp-summary fragments.
+ */
+function decodeBasicHtml(s) {
+  return String(s || '')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#x27;|&#39;|&rsquo;|&lsquo;/gi, "'")
+    .replace(/\u2019/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Parse the FREE public <section data-testid="comp-summary"> overview from a TFT Flex detail page.
+ * - Strictly ignores .tft-paywall and locked guides; extracts ONLY factual public board/items/traits/variants.
+ * - Preserves alternative item options (>3 listed items -> itemsAreOptions: true).
+ * - Never invents coordinates or copies prose/strategy guides.
+ */
+export function parseTftFlexDetailHtml(html, finalUrl, championsDict = {}, itemsDict = {}, traitsDict = {}) {
+  if (typeof html !== 'string' || html.length < 2000) return null;
+
+  const byNormChamp = new Map();
+  for (const [id, entry] of Object.entries(championsDict || {})) {
+    if (!id.includes('19')) continue;
+    const kEn = normalizeFlexChampName(entry?.nameEn);
+    const kVi = normalizeFlexChampName(entry?.nameVi);
+    if (kEn && !byNormChamp.has(kEn)) byNormChamp.set(kEn, id);
+    if (kVi && !byNormChamp.has(kVi)) byNormChamp.set(kVi, id);
+  }
+
+  const byNormItem = new Map();
+  for (const [id, entry] of Object.entries(itemsDict || {})) {
+    const kEn = normalizeFlexChampName(entry?.nameEn);
+    const kVi = normalizeFlexChampName(entry?.nameVi);
+    if (kEn && !byNormItem.has(kEn)) byNormItem.set(kEn, id);
+    if (kVi && !byNormItem.has(kVi)) byNormItem.set(kVi, id);
+  }
+  // Known English spelling aliases seen on TFT Flex public overviews
+  const itemAliasMap = {
+    warmogsarmor: 'DA_WarmogsArmor',
+    protectorsvow: 'DA_ProtectorsVow',
+    krakensfury: 'DA_KrakensFury',
+    kdaemblem: 'DA_KDA19_Emblem',
+    pentakillemblem: 'DA_Pentakill19_Emblem',
+    slayeremblem: 'DA_Mosher19_Emblem',
+    manageremblem: 'DA_Manager19_Emblem',
+    glitterbombemblem: 'DA_GlitterBomb19_Emblem',
+    swiftstrikeremblem: 'DA_Swiftstriker19_Emblem',
+    trickshotemblem: 'DA_Trickshot19_Emblem',
+    jazzemblem: 'DA_Jazz19_Emblem',
+    renegadeemblem: 'DA_Renegade19_Emblem',
+    heartsteelemblem: 'DA_Heartsteel19_Emblem',
+    voidstaff: 'DA_VoidStaff',
+    rockemblem: 'DA_DemonVision19_Emblem',
+    beachpopemblem: 'DA_Oceansong19_Emblem',
+    classicalemblem: 'DA_Virtuosos19_Emblem',
+    strikersflail: 'DA_StrikersFlail',
+    lastwhisper: 'DA_LastWhisper',
+  };
+  for (const [alias, id] of Object.entries(itemAliasMap)) {
+    if (!byNormItem.has(alias) && itemsDict?.[id]) {
+      byNormItem.set(alias, id);
+    }
+  }
+
+  const byNormTrait = new Map();
+  for (const [id, entry] of Object.entries(traitsDict || {})) {
+    const kEn = normalizeFlexChampName(entry?.nameEn);
+    const kVi = normalizeFlexChampName(entry?.nameVi);
+    if (kEn && !byNormTrait.has(kEn)) byNormTrait.set(kEn, id);
+    if (kVi && !byNormTrait.has(kVi)) byNormTrait.set(kVi, id);
+  }
+
+  // Canonical title & patch from page <h1> / <title>
+  const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const rawTitle = h1Match
+    ? decodeBasicHtml(h1Match[1].replace(/<[^>]+>/g, ' '))
+    : titleMatch
+      ? decodeBasicHtml(titleMatch[1].split('|')[0].replace(/TFT Comp Guide|Reroll Guide/i, ''))
+      : null;
+  const patchMatch = html.match(/Patch\s+(19\.\d+[a-z]?)/i);
+  const patchId = patchMatch ? patchMatch[1] : null;
+  const dateModMatch = html.match(/"dateModified"\s*:\s*"([^"]+)"/i);
+  const dateModified = dateModMatch ? dateModMatch[1] : null;
+
+  // Alternate variant links in public variant nav (e.g., "Draven Kaisa Reroll A", "Draven Viego Reroll B")
+  const variants = [];
+  const navBlocks = html.match(/<nav[^>]*>[\s\S]*?<\/nav>/gi) || [];
+  for (const nav of navBlocks) {
+    if (nav.length > 3500 || !/href="#group-/i.test(nav)) continue;
+    const links = [...nav.matchAll(/<a[^>]+href="(#group-[a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/gi)];
+    for (const lnk of links) {
+      const anchor = lnk[1];
+      const text = decodeBasicHtml(lnk[2].replace(/<[^>]+>/g, ' '));
+      const m = text.match(/^(.*?)\s+([SABCD])$/);
+      if (m && m[1].trim() && !variants.some((v) => v.anchor === anchor)) {
+        const vTitle = m[1].trim();
+        const isPrimary = rawTitle && normalizeFlexChampName(vTitle) === normalizeFlexChampName(rawTitle);
+        variants.push({
+          title: vTitle,
+          tier: m[2],
+          anchor,
+          incomplete: !isPrimary,
+          note: isPrimary
+            ? 'Bản công khai chính trên trang TFT Flex.'
+            : 'Biến thể phụ được liệt kê trên trang TFT Flex (chưa có bảng tướng công khai đầy đủ).',
+        });
+      }
+    }
+  }
+
+  // Primary free Comp overview section
+  const sumIdx = html.indexOf('data-testid="comp-summary"');
+  if (sumIdx < 0) return { rawTitle, patchId, dateModified, finalUrl, traits: [], board: [], variants };
+  const endIdx = html.indexOf('</section>', sumIdx);
+  const summaryHtml = html.slice(sumIdx, endIdx > sumIdx ? endIdx : sumIdx + 8000);
+
+  // Extract traits (handles "<span>Bodyguard</span><span>2</span>" or "<li>Bodyguard 2</li>")
+  const traits = [];
+  const traitBlock = summaryHtml.match(/<h3[^>]*>Traits<\/h3>([\s\S]*?)(?=<h3|<\/section>|$)/i);
+  if (traitBlock) {
+    const tLiMatches = [...traitBlock[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)];
+    for (const li of tLiMatches) {
+      const txt = decodeBasicHtml(li[1].replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' '));
+      const m = txt.match(/^(.*?)\s+(\d+)$/);
+      if (!m) continue;
+      const traitId = byNormTrait.get(normalizeFlexChampName(m[1]));
+      const count = Number(m[2]);
+      if (traitId && count > 0 && !traits.some((t) => t.traitId === traitId)) {
+        traits.push({ traitId, level: count >= 6 ? 3 : count >= 4 ? 2 : 1, count, place: 0 });
+      }
+    }
+  }
+
+  // Extract board units, real 3-star flags, and ALL listed items
+  const board = [];
+  const boardBlock = summaryHtml.match(/<h3[^>]*>Board<\/h3>([\s\S]*?)(?=<h3|<\/section>|$)/i);
+  if (boardBlock) {
+    const liMatches = [...boardBlock[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)];
+    for (const li of liMatches) {
+      const text = decodeBasicHtml(li[1].replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' '));
+      const isThreeStar = /\(\s*3-star\s*\)/i.test(text);
+      const beforeItems = text.split(/\s*[—–-]\s*Items\s*:/i)[0].replace(/\(\s*3-star\s*\)/gi, '').trim();
+      const uid = byNormChamp.get(normalizeFlexChampName(beforeItems));
+      if (!uid || board.some((u) => u.unitId === uid)) continue;
+
+      const itemsPart = text.split(/\s*[—–-]\s*Items\s*:/i)[1] || '';
+      const rawItemNames = itemsPart
+        ? itemsPart.split(',').map((x) => x.trim()).filter(Boolean)
+        : [];
+      const itemIds = [];
+      for (const nm of rawItemNames) {
+        const iid = byNormItem.get(normalizeFlexChampName(nm));
+        if (iid) itemIds.push(iid);
+      }
+
+      board.push({
+        unitId: uid,
+        stars: isThreeStar ? 3 : 0, // Only mark 3★ when source explicitly states (3-star)
+        isCarry: itemIds.length >= 2,
+        items: itemIds,
+        itemsAreOptions: itemIds.length > 3 ? true : undefined,
+        boardIndex: null, // Free Comp overview omits exact 4x7 coordinates
+      });
+    }
+  }
+
+  return {
+    rawTitle,
+    patchId,
+    dateModified,
+    finalUrl,
+    traits,
+    board,
+    variants,
+  };
+}
+
+function reorderFlexCarries(rawCarries, board, ssrCarryId) {
+  const list = Array.isArray(rawCarries) ? [...rawCarries] : [];
+  if (ssrCarryId) {
+    const existingIdx = list.findIndex((c) => c.unitId === ssrCarryId);
+    if (existingIdx > 0) {
+      const [primary] = list.splice(existingIdx, 1);
+      list.unshift(primary);
+    } else if (existingIdx < 0 && Array.isArray(board) && board.some((u) => u.unitId === ssrCarryId)) {
+      list.unshift({ unitId: ssrCarryId, avgItems: null, items: [] });
+    }
+  }
+  return list.slice(0, 4);
+}
+
+const TFTFLEX_ALLOWED_REDIRECT_ALIASES = new Map([
+  ['ahri-bien-dao', 'ahri-choreo-20261203'],
+  ['yuumi-dung-si', 'juggernaut-ap-20261201'],
+  ['kayn-katarina-20261201', 'slayer-reroll-20261201'],
+  ['heartsteel', 'hearsteel-20261124'],
+]);
+
+function extractTftFlexSlug(url) {
+  const m = String(url || '').match(/^https:\/\/tftflex\.com\/en\/meta\/set-19\/([a-z0-9-]+)(?:\/)?$/i);
+  return m ? m[1].toLowerCase() : null;
+}
+
+/**
+ * Strictly validate and merge a fetched TFT Flex public detail page onto its SSR summary row.
+ * - Rejects non-200 / partial (<5) boards, MISSING or mismatched patchId, off-origin/non-Set-19 redirects,
+ *   unverified cross-slug redirects, and carry/board identity mismatches.
+ * - On any failure, preserves `prev` ONLY when same patch & same carry/board identity (retaining `prev.updatedAt`
+ *   so an old snapshot is never disguised as fresh); otherwise returns the honest incomplete SSR entry.
+ */
+export function validateAndMergeFlexDetail({ entry, parsedDet, prev, ssrCarryId, rawOk = true }) {
+  const ssrUnitIds = [...new Set((entry.board || []).map((u) => u.unitId).filter(Boolean))];
+  const fallbackPreserveOrSsr = (reason) => {
+    const prevUnitIds = new Set((prev?.board || []).map((u) => u.unitId));
+    const prevCarry = prev?.carries?.[0]?.unitId ?? null;
+    const sameCarry = !ssrCarryId || (prevCarry === ssrCarryId && prevUnitIds.has(ssrCarryId));
+    const prevSsrOverlap = ssrUnitIds.length === 0
+      ? true
+      : ssrUnitIds.filter((uid) => prevUnitIds.has(uid)).length >= Math.ceil(ssrUnitIds.length * 0.6);
+    if (prev && prev.patchId === entry.patchId && (prev.board?.length ?? 0) >= 5 && sameCarry && prevSsrOverlap) {
+      const carries = reorderFlexCarries(prev.carries, prev.board, ssrCarryId);
+      return {
+        entry: {
+          ...entry,
+          name: prev.name,
+          sourceUrl: prev.sourceUrl,
+          updatedAt: prev.updatedAt, // Never stamp preserved old detail as fresh!
+          itemBasis: 'editorial',
+          traits: prev.traits,
+          board: prev.board,
+          carries: carries.length > 0 ? carries : entry.carries,
+          variants: prev.variants,
+        },
+        enriched: true,
+        preserved: true,
+        degraded: false,
+        reason,
+      };
+    }
+    return {
+      entry: { ...entry, itemBasis: 'editorial' },
+      enriched: false,
+      preserved: false,
+      degraded: true,
+      reason,
+    };
+  };
+
+  if (!rawOk || !parsedDet) {
+    return fallbackPreserveOrSsr('non-200 or empty TFT Flex detail response');
+  }
+  if (!Array.isArray(parsedDet.board) || parsedDet.board.length < 5) {
+    return fallbackPreserveOrSsr(`partial TFT Flex board (${parsedDet.board?.length ?? 0} < 5 units)`);
+  }
+  if (!parsedDet.patchId || parsedDet.patchId !== entry.patchId) {
+    return fallbackPreserveOrSsr(`TFT Flex detail missing or mismatched patch (detail=${parsedDet.patchId || 'missing'} vs SSR=${entry.patchId})`);
+  }
+  const finalSlug = parsedDet.finalUrl ? extractTftFlexSlug(parsedDet.finalUrl) : String(entry.slug || '').toLowerCase();
+  if (!finalSlug) {
+    return fallbackPreserveOrSsr(`disallowed TFT Flex redirect URL: ${parsedDet.finalUrl}`);
+  }
+
+  const detUnitIds = new Set(parsedDet.board.map((u) => u.unitId));
+  const carryMatches = !ssrCarryId || detUnitIds.has(ssrCarryId);
+  const sharedSsrCount = ssrUnitIds.filter((uid) => detUnitIds.has(uid)).length;
+  const overlapMatches = ssrUnitIds.length === 0 || sharedSsrCount >= Math.ceil(ssrUnitIds.length * 0.6);
+  if (!carryMatches || !overlapMatches) {
+    return fallbackPreserveOrSsr(`TFT Flex detail identity mismatch for ${entry.slug} (carry=${ssrCarryId || 'none'}, overlap=${sharedSsrCount}/${ssrUnitIds.length})`);
+  }
+
+  // If redirected to a different slug, require either an explicit historical alias or verified carry + majority SSR units
+  const origSlug = String(entry.slug || '').toLowerCase();
+  if (finalSlug !== origSlug) {
+    const isKnownAlias = TFTFLEX_ALLOWED_REDIRECT_ALIASES.get(origSlug) === finalSlug;
+    const carryToken = ssrCarryId
+      ? normalizeFlexChampName(String(ssrCarryId).replace(/^DA_|19|_Indie|_TrueDamage/g, ''))
+      : '';
+    const normFinalText = normalizeFlexChampName(`${finalSlug} ${parsedDet.rawTitle || ''}`);
+    const normOrigText = normalizeFlexChampName(`${origSlug} ${entry.name || ''}`);
+    const origTokens = normOrigText.split(/\s+/).filter((t) => t.length >= 4 && !/^\d+$/.test(t));
+    const hasTitleTokenMatch =
+      (carryToken && carryToken.length >= 3 && normFinalText.includes(carryToken)) ||
+      origTokens.some((tok) => normFinalText.includes(tok));
+    const verifiedMajority = Boolean(
+      ssrCarryId &&
+      detUnitIds.has(ssrCarryId) &&
+      (ssrUnitIds.length >= 2 ? sharedSsrCount >= Math.ceil(ssrUnitIds.length * 0.6) : hasTitleTokenMatch),
+    );
+    if (!isKnownAlias && !verifiedMajority) {
+      return fallbackPreserveOrSsr(`unverified TFT Flex redirect (${origSlug} -> ${finalSlug})`);
+    }
+  }
+
+  // Validate primary variant tier if listed on the public variant nav (never borrow incomplete alternate variant)
+  const primaryVariant = (parsedDet.variants || []).find((v) => !v.incomplete && ['S', 'A', 'B', 'C', 'D'].includes(v.tier));
+  const nextTier = primaryVariant ? primaryVariant.tier : entry.tier;
+  const rawCarries = parsedDet.board
+    .filter((u) => u.items.length > 0)
+    .map((u) => ({
+      unitId: u.unitId,
+      avgItems: null,
+      items: u.items.map((itemId) => ({ itemId, count: null, place: null, top4Rate: null })),
+    }));
+  const carries = reorderFlexCarries(rawCarries, parsedDet.board, ssrCarryId);
+
+  return {
+    entry: {
+      ...entry,
+      tier: nextTier,
+      name: parsedDet.rawTitle || entry.name,
+      sourceUrl: parsedDet.finalUrl || entry.sourceUrl,
+      itemBasis: 'editorial',
+      traits: parsedDet.traits.length > 0 ? parsedDet.traits : entry.traits,
+      board: parsedDet.board,
+      carries: carries.length > 0 ? carries : entry.carries,
+      variants: parsedDet.variants && parsedDet.variants.length > 0 ? parsedDet.variants : undefined,
+    },
+    enriched: true,
+    preserved: false,
+    degraded: false,
+    reason: primaryVariant && primaryVariant.tier !== entry.tier
+      ? `primary detail tier ${primaryVariant.tier} preferred over SSR ${entry.tier}`
+      : null,
+  };
+}
+
+/**
+ * Enrich live MetaTFT CompEntry rows with real units, popular builds (carry/tank items), and augments
+ * from MetaTFT's public comps_data JSON — with strict Set19/Ranked/patch scope validation and
+ * DOM-to-cluster unit-set correspondence checks before attaching any items.
+ */
+export function enrichMetaTftFromCompsData(metaEntries, compsDataJson, championsDict = {}, itemsDict = {}, options = {}) {
+  assertValid(compsDataJson && compsDataJson.tft_set === 'TFTSet19', `MetaTFT comps_data unexpected set: ${compsDataJson?.tft_set}`, 'needs_review');
+  assertValid(compsDataJson.queue_id === 1100, `MetaTFT comps_data unexpected queue: ${compsDataJson?.queue_id}`, 'needs_review');
+  const details = compsDataJson?.results?.data?.cluster_details;
+  assertValid(details && typeof details === 'object' && Object.keys(details).length >= 20, 'MetaTFT cluster_details missing or too small', 'needs_review');
+
+  if (options?.requireStatsPatchCheck) {
+    assertValid(Boolean(options.compsStatsJson), 'MetaTFT comps_stats missing — cannot verify comps_data patch', 'needs_review');
+    const rp = options.compsStatsJson?.resolved_patch;
+    const resolvedPatch = rp && rp.patch ? `${rp.patch}${rp.b_patch_version || ''}` : null;
+    assertValid(
+      Boolean(resolvedPatch && resolvedPatch === options.expectedPatchId),
+      `MetaTFT comps_data patch unverified or mismatch (stats=${resolvedPatch || 'missing'} vs DOM=${options.expectedPatchId})`,
+      'needs_review',
+    );
+  } else if (options?.compsStatsJson && options?.expectedPatchId) {
+    const rp = options.compsStatsJson?.resolved_patch;
+    const resolvedPatch = rp && rp.patch ? `${rp.patch}${rp.b_patch_version || ''}` : null;
+    assertValid(
+      !resolvedPatch || resolvedPatch === options.expectedPatchId,
+      `MetaTFT comps_data patch mismatch (stats=${resolvedPatch} vs DOM=${options.expectedPatchId})`,
+      'needs_review',
+    );
+  }
+
+  return (metaEntries || []).map((entry) => {
+    const clusterKey = String(entry.rowId || '').replace(/^row_/, '');
+    const det = details[clusterKey];
+    if (!det) return { ...entry, itemBasis: 'popular_build' };
+
+    // Require non-empty verified DOM-to-cluster unit-set correspondence before attaching builds
+    const unitIdsFromJson = typeof det.units_string === 'string'
+      ? det.units_string.split(',').map((s) => canonUnitId(s.trim())).filter((uid) => Boolean(championsDict?.[uid]))
+      : [];
+    const domIds = (entry.board || []).map((u) => u.unitId).filter((uid) => Boolean(championsDict?.[uid]));
+    const domSet = new Set(domIds);
+    const jsonSet = new Set(unitIdsFromJson);
+
+    if (domSet.size === 0 || jsonSet.size === 0) {
+      return { ...entry, itemBasis: 'popular_build' };
+    }
+    let sharedCount = 0;
+    for (const id of domSet) if (jsonSet.has(id)) sharedCount++;
+    const minSz = Math.min(domSet.size, jsonSet.size);
+    const okCorrespondence = sharedCount >= Math.max(1, minSz - 1) && sharedCount >= Math.ceil(minSz * 0.75);
+    if (!okCorrespondence) {
+      // Cluster does not match DOM row — do NOT attach mismatched items!
+      return { ...entry, itemBasis: 'popular_build' };
+    }
+
+    // Build per-unit top verified popular build (max 3 items, preferring high count builds)
+    const bestBuildByUnit = new Map();
+    for (const b of det.builds || []) {
+      if (!b || !b.unit || !Array.isArray(b.buildName) || b.buildName.length === 0) continue;
+      const uid = canonUnitId(b.unit);
+      if (!championsDict?.[uid]) continue;
+      const prev = bestBuildByUnit.get(uid);
+      if (!prev || (b.count || 0) > (prev.count || 0)) {
+        const validItems = b.buildName.filter((iid) => Boolean(itemsDict?.[iid])).slice(0, 3);
+        if (validItems.length > 0) {
+          bestBuildByUnit.set(uid, { count: b.count || 0, avg: b.avg ?? null, items: validItems });
+        }
+      }
+    }
+
+    // Prefer verified DOM unit list (never force unknown champs from JSON)
+    const baseIds = domIds.length >= unitIdsFromJson.length ? domIds : unitIdsFromJson;
+
+    const board = baseIds.map((unitId) => {
+      const b = bestBuildByUnit.get(unitId);
+      return {
+        unitId,
+        stars: 0,
+        isCarry: Boolean(b && b.items.length >= 2),
+        items: b ? b.items : [],
+        boardIndex: null,
+      };
+    });
+
+    const carries = [...bestBuildByUnit.entries()]
+      .filter(([unitId]) => baseIds.includes(unitId))
+      .sort((a, b) => b[1].count - a[1].count)
+      .slice(0, 3)
+      .map(([unitId, b]) => ({
+        unitId,
+        avgItems: null,
+        items: b.items.map((itemId) => ({ itemId, count: b.count || null, place: typeof b.avg === 'number' ? Number(b.avg.toFixed(2)) : null, top4Rate: null })),
+      }));
+
+    return {
+      ...entry,
+      itemBasis: 'popular_build',
+      board,
+      carries: carries.length > 0 ? carries : entry.carries,
+      recommendedAugments: Array.isArray(det.top_augments)
+        ? det.top_augments.map((a) => (typeof a === 'string' ? a : a?.augment || a?.name)).filter(Boolean).slice(0, 6)
+        : entry.recommendedAugments,
+    };
+  });
+}
+
+/**
+ * When MetaTFT public comps_data enrichment fails, preserve last verified same-ID + same-patch
+ * item kits ONLY when the fresh DOM unit set still matches (>=80% overlap). Fresh tiers/stats
+ * are always kept; drifted rows stay honest with empty items instead of borrowing stale gear.
+ */
+export function preserveMetaTftBuildsOnError(liveMetaRaw, prevMetaList) {
+  const prevById = new Map((prevMetaList || []).map((m) => [m.id, m]));
+  return (liveMetaRaw || []).map((entry) => {
+    const prev = prevById.get(entry.id);
+    if (!prev || prev.patchId !== entry.patchId) return { ...entry, itemBasis: 'popular_build' };
+    const prevHasItems = (prev.board || []).some((u) => (u.items || []).length > 0);
+    if (!prevHasItems) return { ...entry, itemBasis: 'popular_build' };
+
+    const freshSet = new Set((entry.board || []).map((u) => u.unitId));
+    const prevSet = new Set((prev.board || []).map((u) => u.unitId));
+    if (freshSet.size === 0 || prevSet.size === 0) return { ...entry, itemBasis: 'popular_build' };
+    let shared = 0;
+    for (const uid of freshSet) if (prevSet.has(uid)) shared++;
+    const overlap = shared / Math.max(freshSet.size, prevSet.size);
+    if (overlap < 0.8) {
+      return { ...entry, itemBasis: 'popular_build' };
+    }
+    const prevUnitById = new Map((prev.board || []).map((u) => [u.unitId, u]));
+    return {
+      ...entry,
+      itemBasis: 'popular_build',
+      board: entry.board.map((u) => {
+        const pu = prevUnitById.get(u.unitId);
+        return pu && pu.items.length > 0
+          ? { ...u, items: pu.items, isCarry: pu.isCarry }
+          : u;
+      }),
+      carries: prev.carries?.length ? prev.carries : entry.carries,
+    };
+  });
+}
+
+/**
+ * Maintain a compact archive of the latest verified snapshot per (source, exact patchId).
+ * - Authoritative roster membership comes strictly from the incoming validated source list:
+ *   removed/rotated rows stay removed (e.g. 48 -> 47) and new tiers (e.g. A -> S) apply immediately!
+ * - Detail preservation is strictly PER SURVIVING ROW (same logical comp ID + same exact patchId),
+ *   only when the incoming row is incomplete (<5 units or stripped items) AND identity/emblem/core match.
+ * - Unreachable/failed sources excluded from `options.authoritativeSources` leave their archive untouched.
+ */
+export function updateCompsArchive(prevArchive, currentCompsBySource, options = {}) {
+  const next = structuredClone(prevArchive || {});
+  const authSet = options?.authoritativeSources ? new Set(options.authoritativeSources) : null;
+
+  const canPreserveRowDetail = (prevRow, nextRow) => {
+    if (!prevRow || prevRow.id !== nextRow.id || prevRow.patchId !== nextRow.patchId) return false;
+    if (Boolean(prevRow.hasEmblem) !== Boolean(nextRow.hasEmblem)) return false;
+
+    const prevBoard = prevRow.board || [];
+    const nextBoard = nextRow.board || [];
+    const prevHasFull = prevBoard.length >= 5;
+    const prevHasItems = prevBoard.some((u) => (u.items || []).length > 0);
+    const nextHasFull = nextBoard.length >= 5;
+    const nextHasItems = nextBoard.some((u) => (u.items || []).length > 0);
+
+    const needsDetailRestore = (prevHasFull && !nextHasFull) || (prevHasItems && !nextHasItems);
+    if (!needsDetailRestore) return false;
+
+    const prevCarry = prevRow.carries?.[0]?.unitId ?? null;
+    const nextCarry = nextRow.carries?.[0]?.unitId ?? null;
+    if (prevCarry && nextCarry && prevCarry !== nextCarry) return false;
+
+    const prevUnits = new Set(prevBoard.map((u) => u.unitId));
+    const nextUnits = new Set(nextBoard.map((u) => u.unitId));
+    if (nextUnits.size === 0) return false;
+    if (!nextHasFull) {
+      // Incomplete incoming row: every incoming unit must still belong to prevRow's board
+      for (const uid of nextUnits) if (!prevUnits.has(uid)) return false;
+      return true;
+    }
+    // Full incoming row missing items only: require >=80% core unit overlap
+    let shared = 0;
+    for (const uid of nextUnits) if (prevUnits.has(uid)) shared++;
+    return shared / Math.max(prevUnits.size, nextUnits.size) >= 0.8;
+  };
+
+  for (const [source, list] of Object.entries(currentCompsBySource || {})) {
+    if (authSet && !authSet.has(source)) continue;
+    if (!Array.isArray(list) || list.length === 0) continue;
+    const byPatch = new Map();
+    for (const c of list) {
+      if (!c || !c.patchId || c.isPublic === false) continue;
+      if (!byPatch.has(c.patchId)) byPatch.set(c.patchId, []);
+      byPatch.get(c.patchId).push(c);
+    }
+    if (!next[source]) next[source] = {};
+    for (const [patchId, entries] of byPatch.entries()) {
+      if (entries.length === 0) continue;
+      const existing = Array.isArray(next[source][patchId]) ? next[source][patchId] : [];
+      const prevById = new Map(existing.map((r) => [r.id, r]));
+
+      next[source][patchId] = entries.map((incoming) => {
+        const prevRow = prevById.get(incoming.id);
+        if (!canPreserveRowDetail(prevRow, incoming)) return incoming;
+        const incomingHasFull = (incoming.board || []).length >= 5;
+        const prevUnitById = new Map((prevRow.board || []).map((u) => [u.unitId, u]));
+        return {
+          ...incoming,
+          board: incomingHasFull
+            ? incoming.board.map((u) => {
+                const pu = prevUnitById.get(u.unitId);
+                return pu && pu.items?.length > 0 && (!u.items || u.items.length === 0)
+                  ? { ...u, items: pu.items, isCarry: pu.isCarry, itemsAreOptions: pu.itemsAreOptions }
+                  : u;
+              })
+            : prevRow.board,
+          traits: (incoming.traits || []).length > 0 ? incoming.traits : prevRow.traits,
+          carries: (incoming.carries || []).length > 0 && (incoming.carries[0]?.items?.length ?? 0) > 0
+            ? incoming.carries
+            : prevRow.carries,
+          recommendedAugments: (incoming.recommendedAugments || []).length > 0
+            ? incoming.recommendedAugments
+            : prevRow.recommendedAugments,
+          variants: incoming.variants ?? prevRow.variants,
+          itemBasis: incoming.itemBasis ?? prevRow.itemBasis,
+          detailUpdatedAt: prevRow.detailUpdatedAt || prevRow.updatedAt || null,
+        };
+      });
+    }
+  }
+  return next;
 }
 
 /**

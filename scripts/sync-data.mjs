@@ -10,19 +10,26 @@ import {
   buildTftFlexEntries,
   classifyItemCategory,
   discoverDdragonVersion,
+  enrichMetaTftFromCompsData,
   extractSvelteKitPatch,
   formatMarkdownSummary,
   hasSemanticChange,
   isOlderThanExisting,
   KNOWN_TT_PATCH_CODES,
+  parseTftFlexDetailHtml,
   parseTftFlexHtml,
+  preserveMetaTftBuildsOnError,
   preserveVerifiedTtLinks,
   stripVolatileCuratedFields,
   stripVolatileSnapshotFields,
   transformTacticsTools,
   transformTftAcademy,
+  updateCompsArchive,
+  validateAndMergeFlexDetail,
   validateDictionaries,
   validateMetaTftProbe,
+  VERIFIED_BOARD_OBJECT_ICONS,
+  VERIFIED_SPECIAL_ITEM_ICONS,
 } from './lib/refresh-core.mjs';
 import { extractMetaTftDom, findChromeBinary } from './lib/metatft-dom.mjs';
 import { aggregateChangeDirection } from '../src/lib/classifyChangeLine.ts';
@@ -519,6 +526,7 @@ async function main() {
   const runAt = new Date().toISOString();
   const sourceReports = [];
   const discoveryNotes = [];
+  const authoritativeSources = new Set();
   let anyAutomatedSucceeded = false;
 
   // 1. Data Dragon (independent)
@@ -565,11 +573,27 @@ async function main() {
       };
     }
     const FALLBACK_ITEM_LABELS = {
-      DA_Manager19_Emblem: { nameVi: 'Manager Emblem (thiếu dữ liệu DD)', nameEn: 'Manager Emblem', category: 'emblem' },
-      DA_GlitterBomb19_Emblem: { nameVi: 'Glitter Bomb Emblem (thiếu dữ liệu DD)', nameEn: 'Glitter Bomb Emblem', category: 'emblem' },
+      DA_Manager19_Emblem: {
+        nameVi: 'Ấn Manager (Manager Emblem)',
+        nameEn: 'Manager Emblem',
+        category: 'emblem',
+        iconUrl: VERIFIED_SPECIAL_ITEM_ICONS.DA_Manager19_Emblem,
+      },
+      DA_GlitterBomb19_Emblem: {
+        nameVi: 'Ấn Glitter Bomb (Glitter Bomb Emblem)',
+        nameEn: 'Glitter Bomb Emblem',
+        category: 'emblem',
+        iconUrl: VERIFIED_SPECIAL_ITEM_ICONS.DA_GlitterBomb19_Emblem,
+      },
     };
     for (const [id, meta] of Object.entries(FALLBACK_ITEM_LABELS)) {
-      if (!items[id]) items[id] = { id, ...meta, iconUrl: null };
+      if (!items[id]) items[id] = { id, ...meta };
+      else if (!items[id].iconUrl && meta.iconUrl) items[id].iconUrl = meta.iconUrl;
+    }
+    // Attach verified non-placeholder PNG icons to Set 19 board objects (summoned objects / instruments)
+    const boardObjects = structuredClone(prevSnapshot.dictionaries.boardObjects || {});
+    for (const [id, iconUrl] of Object.entries(VERIFIED_BOARD_OBJECT_ICONS)) {
+      if (boardObjects[id]) boardObjects[id].iconUrl = iconUrl;
     }
     const traits = {};
     for (const [id, tr] of Object.entries(traitVi.data || {})) {
@@ -595,6 +619,7 @@ async function main() {
       items,
       traits,
       augments,
+      boardObjects,
     };
     updateSourceEntry(nextSnapshot.meta.sources, 'ddragon', {
       name: `Riot Data Dragon (${ddVersion})`,
@@ -631,6 +656,7 @@ async function main() {
       if (nextSnapshot.dictionaries.items[id]) nextSnapshot.dictionaries.items[id].category = cat;
     }
     nextSnapshot.comps.tftAcademy = tfta.comps;
+    authoritativeSources.add('tftacademy');
     nextSnapshot.editorialTiers192 = {
       items: tfta.items,
       augments: tfta.augments,
@@ -701,6 +727,7 @@ async function main() {
       nextStatsByPatch[tt.currLabel] = tt.currBucket;
       nextSnapshot.statsByPatch = nextStatsByPatch;
       nextSnapshot.comps.tacticsTools = tt.comps;
+      authoritativeSources.add('tactics_tools');
       nextSnapshot.comps.totalGames192 = tt.totalGames;
       updateSourceEntry(nextSnapshot.meta.sources, 'tactics-tools-trends', {
         scope: `Kim Cương+ · Xếp hạng (${trendsPP.prevPatch}: ${tt.prevBucket.totalEntries.toLocaleString('en-US')} mẫu, ${trendsPP.currPatch}: ${tt.currBucket.totalEntries.toLocaleString('en-US')} mẫu)`,
@@ -784,7 +811,82 @@ async function main() {
         detail: `Ignored older upstream TFT Flex payload (${parsedFlex.latestUpdatedAt} < saved ${prevFlexUpdated}); preserved last-known-good.`,
       });
     } else {
-      nextSnapshot.comps.tftFlex = liveFlexEntries;
+      // Enrich TFT Flex rows from FREE public Comp overview pages (bounded concurrency=4, cached on unchanged updatedAt)
+      const prevFlexById = new Map((prevSnapshot.comps.tftFlex || []).map((f) => [f.id, f]));
+      let enrichedCount = 0;
+      let fetchedDetails = 0;
+      const CONCURRENCY = 4;
+      const enrichedFlex = [...liveFlexEntries];
+      for (let i = 0; i < enrichedFlex.length; i += CONCURRENCY) {
+        const batch = enrichedFlex.slice(i, i + CONCURRENCY);
+        await Promise.all(
+          batch.map(async (entry, offset) => {
+            const idx = i + offset;
+            const prev = prevFlexById.get(entry.id);
+            const ssrCarryId = entry.carries?.[0]?.unitId ?? null;
+            const forceFetch = process.env.REFRESH_FLEX_DETAILS === '1';
+            const ssrUnitIds = [...new Set((entry.board || []).map((u) => u.unitId).filter(Boolean))];
+            const prevUnitIds = new Set((prev?.board || []).map((u) => u.unitId));
+            const cacheCarryOk = !ssrCarryId || (prev?.carries?.[0]?.unitId === ssrCarryId && prevUnitIds.has(ssrCarryId));
+            const cacheOverlapOk = ssrUnitIds.length === 0 || ssrUnitIds.filter((uid) => prevUnitIds.has(uid)).length >= Math.ceil(ssrUnitIds.length * 0.6);
+            if (!forceFetch && prev && prev.board.length >= 5 && prev.updatedAt === entry.updatedAt && prev.patchId === entry.patchId && cacheCarryOk && cacheOverlapOk) {
+              const merged = validateAndMergeFlexDetail({
+                entry,
+                parsedDet: {
+                  rawTitle: prev.name,
+                  patchId: prev.patchId,
+                  finalUrl: prev.sourceUrl,
+                  traits: prev.traits,
+                  board: prev.board,
+                  variants: prev.variants ?? [],
+                },
+                prev,
+                ssrCarryId,
+                rawOk: true,
+              });
+              enrichedFlex[idx] = merged.entry;
+              if (merged.enriched) enrichedCount++;
+              return;
+            }
+            try {
+              const res = await fetch(entry.sourceUrl, {
+                headers: { 'User-Agent': UA },
+                redirect: 'follow',
+                signal: AbortSignal.timeout(12000),
+              });
+              if (!res.ok) {
+                const fallback = validateAndMergeFlexDetail({ entry, parsedDet: null, prev, ssrCarryId, rawOk: false });
+                enrichedFlex[idx] = fallback.entry;
+                if (fallback.enriched) enrichedCount++;
+                discoveryNotes.push(`TFT Flex detail HTTP ${res.status} on ${entry.slug}: ${fallback.preserved ? 'preserved last same-patch board' : 'kept SSR summary'}.`);
+                return;
+              }
+              fetchedDetails++;
+              const detailHtml = await res.text();
+              const parsedDet = parseTftFlexDetailHtml(
+                detailHtml,
+                res.url || entry.sourceUrl,
+                nextSnapshot.dictionaries.champions,
+                nextSnapshot.dictionaries.items,
+                nextSnapshot.dictionaries.traits,
+              );
+              const merged = validateAndMergeFlexDetail({ entry, parsedDet, prev, ssrCarryId, rawOk: true });
+              enrichedFlex[idx] = merged.entry;
+              if (merged.enriched) enrichedCount++;
+              if (merged.reason && (merged.preserved || merged.degraded)) {
+                discoveryNotes.push(`TFT Flex detail ${entry.slug}: ${merged.reason}.`);
+              }
+            } catch (detErr) {
+              const fallback = validateAndMergeFlexDetail({ entry, parsedDet: null, prev, ssrCarryId, rawOk: false });
+              enrichedFlex[idx] = fallback.entry;
+              if (fallback.enriched) enrichedCount++;
+              discoveryNotes.push(`TFT Flex detail error on ${entry.slug} (${detErr.message}): ${fallback.preserved ? 'preserved last same-patch board' : 'kept SSR summary'}.`);
+            }
+          }),
+        );
+      }
+      nextSnapshot.comps.tftFlex = enrichedFlex;
+      authoritativeSources.add('tftflex');
       anyAutomatedSucceeded = true;
       const applied = applyTftFlexUpdate(nextCurated, parsedFlex);
       nextCurated = applied.curated;
@@ -798,7 +900,7 @@ async function main() {
       sourceReports.push({
         name: 'TFT Flex',
         status: applied.needsReview ? 'needs_review' : 'ok',
-        detail: `patch=${parsedFlex.patchId}, ${liveFlexEntries.length} live rows stored, ${applied.updatedCount} curated fingerprint-verified${changeSummary}`,
+        detail: `patch=${parsedFlex.patchId}, ${enrichedFlex.length} live rows (${enrichedCount} full public boards, ${fetchedDetails} fetched), ${applied.updatedCount} curated fingerprint-verified${changeSummary}`,
       });
     }
   } catch (err) {
@@ -817,12 +919,37 @@ async function main() {
             { code: 'needs_review' },
           );
         }
-        const liveMetaEntries = buildMetaTftEntries(dom, nextSnapshot.dictionaries.champions, runAt);
+        const liveMetaRaw = buildMetaTftEntries(dom, nextSnapshot.dictionaries.champions, runAt);
         assertValid(
-          liveMetaEntries.length >= 20 && liveMetaEntries.length === dom.rows.length,
-          `MetaTFT partial DOM output rejected (${liveMetaEntries.length} built vs ${dom.rows.length} rendered rows)`,
+          liveMetaRaw.length >= 20 && liveMetaRaw.length === dom.rows.length,
+          `MetaTFT partial DOM output rejected (${liveMetaRaw.length} built vs ${dom.rows.length} rendered rows)`,
           'needs_review',
         );
+        // Enrich with real units, popular builds (items), and augments from MetaTFT public comps_data JSON
+        let liveMetaEntries = liveMetaRaw;
+        try {
+          const compsData = await fetchJson(URLS.metaTftCompsData);
+          let compsStats = null;
+          try {
+            const cid = compsData?.cluster_id;
+            if (cid) {
+              const statsUrl = `${URLS.metaTftCompsStatsBase}?queue=1100&patch=current&days=3&rank=DIAMOND,MASTER,GRANDMASTER,CHALLENGER&permit_filter_adjustment=false&cluster_id=${encodeURIComponent(cid)}`;
+              compsStats = await fetchJson(statsUrl);
+            }
+          } catch {
+            // Optional patch verification; compsData Set19/queue checks still enforced
+          }
+          liveMetaEntries = enrichMetaTftFromCompsData(
+            liveMetaRaw,
+            compsData,
+            nextSnapshot.dictionaries.champions,
+            nextSnapshot.dictionaries.items,
+            { requireStatsPatchCheck: true, compsStatsJson: compsStats, expectedPatchId: dom.patchId },
+          );
+        } catch (metaJsonErr) {
+          liveMetaEntries = preserveMetaTftBuildsOnError(liveMetaRaw, prevSnapshot.comps.metaTft || []);
+          discoveryNotes.push(`MetaTFT comps_data enrichment fallback (preserved matching same-patch kits): ${metaJsonErr.message}`);
+        }
         // Preserve previous updatedAt on identical semantic rows to avoid timestamp churn
         const prevMetaRows = (prevSnapshot.comps.metaTft || []).map(({ updatedAt, ...rest }) => rest);
         const nextMetaRows = liveMetaEntries.map(({ updatedAt, ...rest }) => rest);
@@ -836,6 +963,7 @@ async function main() {
         if (appliedMeta.needsReview) {
           for (const reason of appliedMeta.reviewReasons) discoveryNotes.push(reason);
         }
+        authoritativeSources.add('metatft');
         anyAutomatedSucceeded = true;
         const metaChanges =
           appliedMeta.changes.length > 0
@@ -867,6 +995,18 @@ async function main() {
   } catch (err) {
     sourceReports.push({ name: 'MetaTFT', status: err.code || 'failed', detail: `Preserved last-known-good (${err.message})` });
   }
+
+  // Maintain compact latest-per-(source, exact patch) archive (no bloated time series)
+  nextSnapshot.compsArchive = updateCompsArchive(
+    prevSnapshot.compsArchive,
+    {
+      tftacademy: nextSnapshot.comps.tftAcademy,
+      tftflex: nextSnapshot.comps.tftFlex || [],
+      metatft: nextSnapshot.comps.metaTft || [],
+      tactics_tools: nextSnapshot.comps.tacticsTools,
+    },
+    { authoritativeSources },
+  );
 
   // Audit curated enrichments against live boards for silent drift
   const driftWarnings = auditCuratedEnrichments(nextCurated, nextSnapshot.comps.tftAcademy, nextSnapshot.comps.tacticsTools);

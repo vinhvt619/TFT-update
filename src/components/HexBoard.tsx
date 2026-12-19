@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { Box, Info } from 'lucide-react';
+import { Info } from 'lucide-react';
 import type { CompBoardUnit, CompEntry, TftSnapshot } from '../data/types';
 import { getCostColor } from '../lib/compare';
-import { ChampionAvatar, ItemIcon } from './EntityIcons';
+import { BoardObjectIcon, ChampionAvatar, ItemIcon } from './EntityIcons';
 
 interface HexBoardProps {
   comp: CompEntry;
@@ -161,17 +161,35 @@ export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
     [placed],
   );
 
+  const sourceName =
+    comp.source === 'tftflex'
+      ? 'TFT Flex'
+      : comp.source === 'metatft'
+        ? 'MetaTFT'
+        : comp.source === 'tactics_tools'
+          ? 'Tactics.Tools'
+          : 'TFTAcademy';
+  const itemBasisNote =
+    comp.itemBasis === 'popular_build'
+      ? 'Bộ trang bị phổ biến theo trận đấu (không phải hướng dẫn biên tập).'
+      : comp.itemBasis === 'stats'
+        ? 'Trang bị theo số liệu thống kê.'
+        : null;
+
   return (
     <section className="hex-board-section" aria-label="Bàn cờ cách xếp đội hình">
       <div className="hex-board-head">
         <div>
           <h3 className="hex-board-title">
-            Cách xếp đội hình (4×7)
+            {isSuggested ? `Gợi ý xếp đội hình (4×7) · ${comp.patchId}` : `Cách xếp đội hình (4×7) · ${comp.patchId}`}
           </h3>
-          <p className="hex-board-reason">{reason}</p>
+          <p className="hex-board-reason">
+            {reason}
+            {itemBasisNote ? ` ${itemBasisNote}` : ''}
+          </p>
         </div>
         <span className={isSuggested ? 'source-label is-suggested' : 'source-label is-exact'}>
-          {isSuggested ? 'Gợi ý xếp cờ (Tactics.Tools không kèm tọa độ)' : 'Tọa độ xác thực · TFTAcademy'}
+          {isSuggested ? `Gợi ý xếp cờ · ${sourceName} ${comp.patchId} (không kèm tọa độ)` : `Tọa độ xác thực · TFTAcademy ${comp.patchId}`}
         </span>
       </div>
 
@@ -217,11 +235,13 @@ export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
                         <div
                           key={col}
                           className="hex-slot is-object"
-                          title={`${obj.nameVi} — ${obj.kind} (${title}, cột ${col + 1})`}
+                          title={`${obj.nameVi} — ${obj.kind} (không phải tướng · ${title}, cột ${col + 1})`}
                           aria-label={`${title}, cột ${col + 1}: ${obj.nameVi} (${obj.kind})`}
                         >
                           <div className="hex-face">
-                            <Box size={16} aria-hidden="true" className="hex-obj-icon" />
+                            <span className="hex-unit-img-wrap">
+                              <BoardObjectIcon obj={obj} id={unit.unitId} size="sm" />
+                            </span>
                             <span className="hex-cell-name">{obj.nameVi}</span>
                           </div>
                         </div>
@@ -230,6 +250,8 @@ export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
 
                     const label = champ?.nameVi || unit.unitId.replace(/^DA_|19$/g, '');
                     const costColor = getCostColor(champ?.cost ?? 1);
+                    const itemsLabelPrefix = unit.itemsAreOptions ? 'Tùy chọn trang bị' : 'Trang bị';
+                    const extraItemsCount = unit.items.length > 3 ? unit.items.length - 3 : 0;
 
                     return (
                       <button
@@ -239,8 +261,8 @@ export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
                         style={{ '--hex-accent': costColor } as React.CSSProperties}
                         onClick={() => champ && onSelectChampion(unit.unitId)}
                         disabled={!champ}
-                        title={`${label} (${unit.stars}★)${itemNames ? ` · ${itemNames}` : ''} — ${title}, cột ${col + 1}`}
-                        aria-label={`${title}, cột ${col + 1}: ${label}${unit.stars >= 3 ? ' 3 sao' : ''}${itemNames ? `, trang bị: ${itemNames}` : ''}`}
+                        title={`${label}${unit.stars >= 3 ? ' (3★)' : ''}${itemNames ? ` · ${itemsLabelPrefix}: ${itemNames}` : ''} — ${title}, cột ${col + 1}`}
+                        aria-label={`${title}, cột ${col + 1}: ${label}${unit.stars >= 3 ? ' 3 sao' : ''}${itemNames ? `, ${itemsLabelPrefix.toLowerCase()}: ${itemNames}` : ''}`}
                       >
                         <span className="hex-face">
                           <span className="hex-unit-img-wrap">
@@ -257,6 +279,11 @@ export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
                                   size="xs"
                                 />
                               ))}
+                              {extraItemsCount > 0 && (
+                                <span className="unit-items-more" title={`Còn ${extraItemsCount} tùy chọn khác`}>
+                                  +{extraItemsCount}
+                                </span>
+                              )}
                             </span>
                           )}
                         </span>
@@ -293,6 +320,7 @@ export function HexBoard({ comp, snapshot, onSelectChampion }: HexBoardProps) {
                 </span>
                 {unit.items.length > 0 && (
                   <span className="pos-items">
+                    {unit.itemsAreOptions && <span className="pos-opt-tag">Tùy chọn: </span>}
                     {unit.items.map((itId) => snapshot.dictionaries.items[itId]?.nameVi || itId).join(', ')}
                   </span>
                 )}

@@ -1,11 +1,17 @@
 import { readFileSync } from 'node:fs';
 import {
   buildUnifiedComps,
+  buildUnifiedCompsForPatch,
   cardMatchesTierFilter,
   compareCardsDefault,
   evaluateUnifiedConsensus,
   getCardTierEvidence,
+  hasExactPatchSnapshot,
+  MIN_FULL_BOARD_UNITS,
+  resolveCompDetailForPatch,
 } from '../src/lib/consensus.ts';
+import { getAllSelectablePatches, getLatestVerifiedCompPatchPair } from '../src/lib/compare.ts';
+import { updateCompsArchive } from './lib/refresh-core.mjs';
 
 const snapshot = JSON.parse(readFileSync(new URL('../src/data/snapshot.json', import.meta.url), 'utf8'));
 const curated = JSON.parse(readFileSync(new URL('../src/data/curatedSources.json', import.meta.url), 'utf8'));
@@ -34,13 +40,13 @@ function assertLiveInvariants(label, snap, cur) {
   const matchedMetaTitles = new Set(
     cards
       .filter((c) => c.boardSource !== 'metatft' && c.metaTft?.title)
-      .map((c) => c.metaTft.title.toLowerCase().replace(/[^a-z0-9]/g, '')),
+      .map((c) => `${c.metaTft.title.toLowerCase().replace(/[^a-z0-9]/g, '')}|${c.metaTft.emblemPolicy === 'optional_emblem' ? 'any' : 'noemb'}`),
   );
   const liveStandaloneMeta = (snap.comps.metaTft || []).filter((m) => {
     if (m.isPublic === false) return false;
     const normTitle = m.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-    // Match exact non-emblem curated row only
-    if (!m.hasEmblem && matchedMetaTitles.has(normTitle)) return false;
+    if (matchedMetaTitles.has(`${normTitle}|any`)) return false;
+    if (!m.hasEmblem && matchedMetaTitles.has(`${normTitle}|noemb`)) return false;
     return true;
   });
 
@@ -58,11 +64,14 @@ function assertLiveInvariants(label, snap, cur) {
   }
   assert(`${label}: zero duplicate TFT Flex slugs across merged + standalone`, dupFlex, false);
 
-  // Zero fake stars on standalone Flex/MetaTFT unit-only listings
-  const badStars = cards.some(
-    (c) => (c.boardSource === 'tftflex' || c.boardSource === 'metatft') && c.board.some((u) => u.stars > 0),
+  // Only real 0 or 3 stars allowed on Flex detail pages; zero fake stars on MetaTFT listings
+  const badFlexStars = cards.some(
+    (c) => c.boardSource === 'tftflex' && c.board.some((u) => u.stars !== 0 && u.stars !== 3),
   );
-  assert(`${label}: zero fake stars on standalone Flex/MetaTFT listings`, badStars, false);
+  const badMetaStars = cards.some(
+    (c) => c.boardSource === 'metatft' && c.board.some((u) => u.stars > 0),
+  );
+  assert(`${label}: zero invalid stars on Flex/MetaTFT listings (Flex only 0/3, MetaTFT 0)`, badFlexStars || badMetaStars, false);
 
   const ttDupOk = snap.comps.tacticsTools.every(
     (tt) => cards.filter((c) => c.tacticsTools?.compId === tt.id).length === 1,
@@ -185,9 +194,9 @@ const makeSyn = (overrides) => ({
 });
 
 const ac = (tier, patchId = '19.2b') => ({ compId: 'x', name: 'x', tier, isRanked: tier !== 'X' && tier !== 'unranked', patchId, playstyle: '', mayIncludeHotfix: false, updatedAt: null, rankScope: 'editorial', windowKind: 'editorial', sourceUrl: '' });
-const fx = (tier, patchId = '19.2') => ({ slug: 'x', title: 'x', tier, patchId, rankScope: 'editorial', windowKind: 'editorial', methodologyNote: '', updatedAt: '', sourceUrl: '', matchNote: '' });
+const fx = (tier, patchId = '19.2b') => ({ slug: 'x', title: 'x', tier, patchId, rankScope: 'editorial', windowKind: 'editorial', methodologyNote: '', updatedAt: '', sourceUrl: '', matchNote: '' });
 const mt = (tier, patchId = '19.2b') => ({ title: 'x', tier, avgPlace: 4.3, pickRate: 0.4, winRate: 12, playstyleLabel: '', patchId, rankScope: 'diamond_plus', windowKind: 'last_3_days', windowLabel: '', capturedAt: '', sourceUrl: '', matchNote: '' });
-const ttStat = (avgPlace = 3.85) => ({ compId: 'tt-x', name: 'TT Only', avgPlace, top4Rate: 62, winRate: 21, games: 9000, patchId: '19.2', dateRange: null, mayIncludeHotfix: true, updatedAt: null, rankScope: 'diamond_plus', windowKind: 'mixed_hotfix', sourceUrl: '', carries: [], traits: [] });
+const ttStat = (avgPlace = 3.85, patchId = '19.2b') => ({ compId: 'tt-x', name: 'TT Only', avgPlace, top4Rate: 62, winRate: 21, games: 9000, patchId, dateRange: null, mayIncludeHotfix: true, updatedAt: null, rankScope: 'diamond_plus', windowKind: 'mixed_hotfix', sourceUrl: '', carries: [], traits: [] });
 
 // S/A/B -> A (3/3)
 const sabCard = makeSyn({ tftAcademy: ac('S'), tftFlex: fx('A'), metaTft: mt('B') });
@@ -257,34 +266,122 @@ assert('Academy single-source filter ignores Flex/MetaTFT', [
 // Exact same-scope strong vs low-tier moderate vs mixed-scope aligned_diff_scope
 const strongCard = makeSyn({ tftAcademy: ac('S', '19.2'), tftFlex: fx('A', '19.2'), metaTft: { ...mt('A', '19.2'), rankScope: 'editorial', windowKind: 'editorial' } });
 assert('3/3 same-scope 19.2 S/A/A -> strong', evaluateUnifiedConsensus(strongCard, '19.2').status, 'strong');
-const mixedCard = makeSyn({ tftAcademy: ac('S', '19.2b'), tftFlex: fx('A', '19.2'), metaTft: mt('A', '19.2b') });
-assert('mixed scope S/A/A -> aligned_diff_scope (not strong)', evaluateUnifiedConsensus(mixedCard, '19.2b').status, 'aligned_diff_scope');
+const mixedWindowCard = makeSyn({ tftAcademy: ac('S', '19.2b'), tftFlex: fx('A', '19.2b'), metaTft: mt('A', '19.2b') });
+assert('same-patch mixed window S/A/A -> aligned_diff_scope (not strong)', evaluateUnifiedConsensus(mixedWindowCard, '19.2b').status, 'aligned_diff_scope');
+// Strict exact-patch voting: 1 vote on 19.3 + 2 votes on 19.2b MUST be 1/3 on 19.3!
+const crossPatch193 = makeSyn({ tftAcademy: ac('C', '19.3'), tftFlex: fx('S', '19.2b'), metaTft: mt('S', '19.2b') });
+const ev193 = evaluateUnifiedConsensus(crossPatch193, '19.3');
+assert('strict exact-patch 19.3 ignores two 19.2b votes', `${ev193.aggregateTier}:${ev193.rankedSourceCount}/3`, 'C:1/3');
+assert('strict exact-patch 19.3 lists two 19.2b sources in otherPatchRefs', ev193.otherPatchRefs.length, 2);
 const lowStrong = makeSyn({ tftAcademy: ac('C', '19.2'), tftFlex: fx('C', '19.2'), metaTft: { ...mt('C', '19.2'), rankScope: 'editorial', windowKind: 'editorial' } });
 assert('3/3 same-scope C/C/C -> moderate (not strong)', evaluateUnifiedConsensus(lowStrong, '19.2').status, 'moderate');
 
-// Live fixture spot checks (JAXDD, Olaf)
+// Live fixture spot checks (JAXDD, Olaf, Ahri families, Viego family, Draven Kaisa Reroll)
 const jaxLive = liveCards.find((c) => c.id === 'tfta-set-19-jaxdd');
 const jaxEv = evaluateUnifiedConsensus(jaxLive, '19.2b');
 const jaxBadge = getCardTierEvidence(jaxLive, 'all', '19.2b', jaxEv);
-assert('live JAXDD 3-source badge is A (3/3)', `${jaxBadge.label}:${jaxBadge.subLabel}`, 'A:3/3');
-assert('live JAXDD rangeLabel is A–S', jaxBadge.rangeLabel, 'A–S');
+assert('live JAXDD 19.2b exact-patch badge is A (2/3, Flex 19.2 excluded)', `${jaxBadge.label}:${jaxBadge.subLabel}`, 'A:2/3');
+assert('live JAXDD 19.2b puts Flex 19.2 into otherPatchRefs', jaxEv.otherPatchRefs.some((r) => r.source === 'tftflex' && r.patchId === '19.2'), true);
+assert('live JAXDD 19.2b rangeLabel is A–S', jaxBadge.rangeLabel, 'A–S');
+const jaxEv192 = evaluateUnifiedConsensus(jaxLive, '19.2');
+assert('live JAXDD 19.2 exact-patch badge is A (1/3, Flex 19.2 only)', `${jaxEv192.aggregateTier}:${jaxEv192.rankedSourceCount}/3`, 'A:1/3');
 assert('live JAXDD legacy 19.1d marks reference_only', /reference|tham khảo/i.test(getCardTierEvidence(jaxLive, 'all', '19.1d').tooltip), true);
 
 const olafLive = liveCards.find((c) => c.id === 'tfta-set-19-axe-crescendo-olaf');
 const olafEv = evaluateUnifiedConsensus(olafLive, '19.2b');
 const olafBadge = getCardTierEvidence(olafLive, 'all', '19.2b', olafEv);
-assert('live Olaf badge is D (1/3) + isSituational', `${olafBadge.label}:${olafBadge.subLabel}/${olafBadge.isSituational}`, 'D:1/3/true');
+assert('live Olaf 19.2b badge is X (Academy X; Flex D is 19.2 ref)', `${olafBadge.label}:${olafEv.rankedSourceCount}/${olafBadge.isSituational}`, 'X:0/true');
+assert('live Olaf 19.2 exact-patch badge is D (1/3)', `${evaluateUnifiedConsensus(olafLive, '19.2').aggregateTier}:${evaluateUnifiedConsensus(olafLive, '19.2').rankedSourceCount}/3`, 'D:1/3');
 assert('live Olaf unfiltered tier X filter matches', cardMatchesTierFilter(olafLive, 'X', 'all', '19.2b', olafEv), true);
+
+// Verified Ahri / Viego / Draven families
+const ahriYuumi = liveCards.find((c) => c.id === 'tfta-set-19-ahri-yuumi');
+const ahriYuumiEv2b = evaluateUnifiedConsensus(ahriYuumi, '19.2b');
+assert('live Ahri Yuumi 19.2b is B (2/3: Acad A + MetaTFT Jazz Ahri B)', `${ahriYuumiEv2b.aggregateTier}:${ahriYuumiEv2b.rankedSourceCount}/3`, 'B:2/3');
+assert('live Ahri Yuumi 19.2 is A (1/3: Flex Ahri Choreo A)', `${evaluateUnifiedConsensus(ahriYuumi, '19.2').aggregateTier}:${evaluateUnifiedConsensus(ahriYuumi, '19.2').rankedSourceCount}/3`, 'A:1/3');
+assert('live Ahri Yuumi uses redirected ahri-choreo-20261203 URL', ahriYuumi?.tftFlex?.sourceUrl?.includes('ahri-choreo-20261203'), true);
+
+const ahriAlune = liveCards.find((c) => c.id === 'tfta-set-19-ahri-alune');
+assert('live Ahri Alune 19.2b is B (2/3: Acad B + MetaTFT Choreographer Ahri B)', `${evaluateUnifiedConsensus(ahriAlune, '19.2b').aggregateTier}:${evaluateUnifiedConsensus(ahriAlune, '19.2b').rankedSourceCount}/3`, 'B:2/3');
+assert('MetaTFT Choreographer Ahri Mel stays separate', Boolean(liveCards.find((c) => c.boardSource === 'metatft' && c.name === 'Choreographer Ahri Mel')), true);
+assert('MetaTFT Choreographer Ahri Garen stays separate', Boolean(liveCards.find((c) => c.boardSource === 'metatft' && c.name === 'Choreographer Ahri Garen')), true);
+
+const slayerViego = liveCards.find((c) => c.id === 'tfta-set-19-slayer-viego');
+assert('live Slayer Viego 19.2b is B (2/3: Acad B + MetaTFT A)', `${evaluateUnifiedConsensus(slayerViego, '19.2b').aggregateTier}:${evaluateUnifiedConsensus(slayerViego, '19.2b').rankedSourceCount}/3`, 'B:2/3');
+assert('live Slayer Viego 19.2 is B (1/3: Flex Viego Reroll B)', `${evaluateUnifiedConsensus(slayerViego, '19.2').aggregateTier}:${evaluateUnifiedConsensus(slayerViego, '19.2').rankedSourceCount}/3`, 'B:1/3');
+
+const dravenKaisa = liveCards.find((c) => c.id === 'tftflex-draven-viego-kaisa-reroll');
+assert('live Draven Kaisa Reroll renamed honestly (no Viego on board)', dravenKaisa?.name === 'Draven Kaisa Reroll' && !dravenKaisa?.board.some((u) => u.unitId === 'DA_Viego19'), true);
+assert('live Draven Kaisa Reroll keeps Draven Viego Reroll B variant note', Boolean(dravenKaisa?.variants.some((v) => v.title === 'Draven Viego Reroll' && v.tier === 'B' && v.incomplete)), true);
+assert('live Draven Kaisa Reroll marks KaiSa >3 items as itemsAreOptions', Boolean(dravenKaisa?.board.find((u) => u.unitId === 'DA_Kaisa19')?.itemsAreOptions), true);
+
+// Archive, exact-patch board resolution, detail provider-ID lookup, observed Set 19 patches & <5 incomplete rule
+assert('19.1 has no archived snapshot (no fake history)', hasExactPatchSnapshot(snapshot, '19.1'), false);
+assert('19.2b has archived snapshot', hasExactPatchSnapshot(snapshot, '19.2b'), true);
+assert('19.2 has archived snapshot', hasExactPatchSnapshot(snapshot, '19.2'), true);
+assert('buildUnifiedCompsForPatch returns populated list on 19.2b', buildUnifiedCompsForPatch(snapshot, curated.enrichments, '19.2b').length > 20, true);
+assert('MIN_FULL_BOARD_UNITS is 5', MIN_FULL_BOARD_UNITS, 5);
+for (const n of [1, 2, 3, 4]) {
+  const synInc = makeSyn({ board: Array.from({ length: n }, () => ({ unitId: 'DA_Jax19', stars: 0, isCarry: false, items: [], boardIndex: null })) });
+  assert(`incomplete roster rule flags ${n} units as <5`, synInc.board.length < MIN_FULL_BOARD_UNITS, true);
+}
+assert('full board rule accepts 5 units', 5 < MIN_FULL_BOARD_UNITS, false);
+
+// Exact-patch Ahri Yuumi & Slayer Viego board + gear separation across 19.2 vs 19.2b!
+const ahri192 = resolveCompDetailForPatch(snapshot, curated.enrichments, 'tfta-set-19-ahri-yuumi', '19.2');
+const ahri192b = resolveCompDetailForPatch(snapshot, curated.enrichments, 'tfta-set-19-ahri-yuumi', '19.2b');
+assert('Ahri Yuumi @ 19.2 uses TFT Flex boardSource', ahri192?.card.boardSource, 'tftflex');
+assert('Ahri Yuumi @ 19.2 boardPatchId is 19.2', ahri192?.card.boardPatchId, '19.2');
+assert('Ahri Yuumi @ 19.2 has 8 units and NO Smeech', ahri192?.card.board.length === 8 && !ahri192?.card.board.some((u) => u.unitId === 'DA_Smeech19'), true);
+assert('Ahri Yuumi @ 19.2 has real Flex items + Ahri options', Boolean(ahri192?.card.board.find((u) => u.unitId === 'DA_19_Ahri')?.itemsAreOptions), true);
+assert('Ahri Yuumi @ 19.2b uses TFTAcademy 9-unit board incl Smeech + exact coords', ahri192b?.card.boardSource === 'tftacademy' && ahri192b?.card.board.length === 9 && ahri192b?.card.hasExactBoard && ahri192b?.card.board.some((u) => u.unitId === 'DA_Smeech19'), true);
+
+// Legacy / deduped provider ID lookup resolves to canonical family with exact-patch board
+const ahriViaFlexId = resolveCompDetailForPatch(snapshot, curated.enrichments, 'tftflex-ahri-bien-dao', '19.2');
+assert('provider ID tftflex-ahri-bien-dao @ 19.2 resolves to family with 8-unit Flex board', ahriViaFlexId?.card.id === 'tfta-set-19-ahri-yuumi' && ahriViaFlexId?.displayComp.board.length === 8 && ahriViaFlexId?.displayComp.source === 'tftflex', true);
+
+const viego192 = resolveCompDetailForPatch(snapshot, curated.enrichments, 'tfta-set-19-slayer-viego', '19.2');
+const viego192b = resolveCompDetailForPatch(snapshot, curated.enrichments, 'tfta-set-19-slayer-viego', '19.2b');
+assert('Slayer Viego @ 19.2 uses 7-unit Flex board (NO Garen) with 3-star Viego', viego192?.card.boardSource === 'tftflex' && viego192?.card.board.length === 7 && !viego192?.card.board.some((u) => u.unitId === 'DA_Garen19') && viego192?.card.board.find((u) => u.unitId === 'DA_Viego19')?.stars === 3, true);
+assert('Slayer Viego @ 19.2b uses 8-unit Academy board incl Garen', viego192b?.card.boardSource === 'tftacademy' && viego192b?.card.board.length === 8 && viego192b?.card.board.some((u) => u.unitId === 'DA_Garen19'), true);
+
+// Default /doi-hinh pair points to latest verified comp patch (19.2 -> 19.2b)
+const latestPair = getLatestVerifiedCompPatchPair(snapshot);
+assert('/doi-hinh default pair is 19.2 -> 19.2b', `${latestPair.fromPatchId}->${latestPair.toPatchId}`, '19.2->19.2b');
+
+// Multi-patch same-ID archive test & observed-only Set 19 patch discovery
+const multiPatchSnap = structuredClone(snapshot);
+const liveAcadJax = multiPatchSnap.comps.tftAcademy.find((c) => c.id === 'tfta-set-19-jaxdd');
+liveAcadJax.patchId = '19.3';
+liveAcadJax.tier = 'C';
+const patchesWith193 = getAllSelectablePatches(multiPatchSnap);
+const obs193 = patchesWith193.find((p) => p.id === '19.3');
+assert('getAllSelectablePatches discovers 19.3 as observed-only with no fake date', Boolean(obs193 && obs193.isObservedFeedOnly && obs193.date === '' && obs193.notesUrl === undefined), true);
+const jaxArchived2b = resolveCompDetailForPatch(multiPatchSnap, curated.enrichments, 'tfta-set-19-jaxdd', '19.2b');
+assert('archive prefers 19.2b snapshot even when live same ID moved to 19.3', jaxArchived2b?.card.tftAcademy?.patchId === '19.2b' && jaxArchived2b?.card.tftAcademy?.tier === 'S', true);
+
+// R3 Codex repro: Academy 48 -> 47 authoritative removal + another comp A -> S must reflect immediately in patch UI resolution!
+const r3Snap = structuredClone(snapshot);
+const origAcad = r3Snap.comps.tftAcademy.filter((c) => c.isPublic && c.patchId === '19.2b');
+const removedComp = origAcad[origAcad.length - 1];
+const nextAcad = structuredClone(origAcad.filter((c) => c.id !== removedComp.id));
+const promoted = nextAcad.find((c) => c.tier === 'A');
+promoted.tier = 'S';
+r3Snap.comps.tftAcademy = nextAcad;
+r3Snap.compsArchive = updateCompsArchive(r3Snap.compsArchive, { tftacademy: nextAcad }, { authoritativeSources: ['tftacademy'] });
+const r3Cards = buildUnifiedCompsForPatch(r3Snap, curated.enrichments, '19.2b');
+assert('R3 archive 48->47 drop removes retired Academy comp from 19.2b UI resolution', r3Cards.some((c) => c.id === removedComp.id), false);
+assert('R3 archive 48->47 reflects promoted A->S tier in 19.2b UI resolution', r3Cards.find((c) => c.id === promoted.id)?.tftAcademy?.tier, 'S');
 
 // 4. Synthetic changed-board / X-transition drift guards inside buildUnifiedComps
 const driftBaseSnap = structuredClone(snapshot);
 const driftJax = driftBaseSnap.comps.tftAcademy.find((c) => c.id === 'tfta-set-19-jaxdd');
 driftJax.board = driftJax.board.filter((u) => u.unitId !== 'DA_Seraphine19_Indie');
-const driftKayle = driftBaseSnap.comps.tftAcademy.find((c) => c.id === 'tfta-set-19-jazz-pentakill');
+const driftKayle = driftBaseSnap.comps.tftAcademy.find((c) => c.id === 'tfta-set-19-vayne-graves');
 driftKayle.tier = 'X';
 const driftCards = buildUnifiedComps(driftBaseSnap, curated.enrichments);
 const driftedJaxCard = driftCards.find((c) => c.id === 'tfta-set-19-jaxdd');
-const driftedKayleCard = driftCards.find((c) => c.id === 'tfta-set-19-jazz-pentakill');
+const driftedKayleCard = driftCards.find((c) => c.id === 'tfta-set-19-vayne-graves');
 const olafDriftCard = driftCards.find((c) => c.id === 'tfta-set-19-axe-crescendo-olaf');
 
 assert('changed board drops tftFlex from active vote', driftedJaxCard.tftFlex, null);

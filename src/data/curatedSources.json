@@ -1,6 +1,6 @@
 {
   "meta": {
-    "consensusCapturedAt": "2026-12-19T12:41:09.207Z",
+    "consensusCapturedAt": "2026-12-19T15:29:50.885Z",
     "tftAcademy": {
       "name": "TFTAcademy",
       "url": "https://tftacademy.com/tierlist/comps",
@@ -19,7 +19,7 @@
       "url": "https://www.metatft.com/comps",
       "patch": "19.2b",
       "scope": "Kim Cương+ · Xếp hạng · 3 ngày gần nhất (40.392 đội hình)",
-      "capturedAt": "2026-12-19T12:41:09.207Z"
+      "capturedAt": "2026-12-19T15:29:50.885Z"
     }
   },
   "enrichments": [
@@ -44,13 +44,13 @@
         "tier": "A",
         "avgPlace": 4.37,
         "pickRate": 0.5,
-        "winRate": 18.1,
+        "winRate": 18,
         "playstyleLabel": "lvl 6",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T12:41:09.207Z",
+        "capturedAt": "2026-12-19T15:29:50.885Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "Khớp đúng 8/8 tướng (Jax bị giảm ở hotfix 19.2b)"
       },
@@ -80,15 +80,15 @@
       "metaTft": {
         "title": "Juggernaut Vayne",
         "tier": "A",
-        "avgPlace": 4.33,
-        "pickRate": 0.62,
+        "avgPlace": 4.32,
+        "pickRate": 0.61,
         "winRate": 9.7,
         "playstyleLabel": "Fast 8",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T12:41:09.207Z",
+        "capturedAt": "2026-12-19T15:29:50.885Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "8/8 tướng cốt lõi + Twisted Fate ở cấp 9"
       },
@@ -128,13 +128,13 @@
         "tier": "S",
         "avgPlace": 4.07,
         "pickRate": 0.44,
-        "winRate": 14.5,
+        "winRate": 14.6,
         "playstyleLabel": "lvl 6",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T12:31:16.469Z",
+        "capturedAt": "2026-12-19T15:29:50.885Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "Không Ấn (7 tướng cốt lõi, không có Aurora)"
       },
@@ -172,24 +172,24 @@
       "metaTft": {
         "title": "Trickshot Draven",
         "tier": "A",
-        "avgPlace": 4.34,
+        "avgPlace": 4.32,
         "pickRate": 0.4,
-        "winRate": 16,
+        "winRate": 16.4,
         "playstyleLabel": "lvl 7",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T12:41:09.207Z",
+        "capturedAt": "2026-12-19T15:29:50.885Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "7 tướng cốt lõi khớp (không có Twisted Fate)"
       },
       "rejectedVariants": [
         {
           "source": "TFT Flex",
-          "name": "draven-viego-kaisa-reroll",
+          "name": "draven-viego-kaisa-reroll (Draven Kaisa Reroll A)",
           "tier": "A",
-          "reason": "Chơi K/DA 4 với Lillia/Gragas/Leona thay dàn Illaoi/Swain/Olaf — khác khung đội hình."
+          "reason": "Bảng công khai chính trên TFT Flex là Draven Kaisa Reroll (8 tướng K/DA 4, KHÔNG có Viego — khác khung Illaoi/Swain/Olaf). Biến thể phụ Draven Viego Reroll (B) trên trang nguồn chưa có bảng tướng công khai đầy đủ."
         },
         {
           "source": "TFTAcademy",
@@ -220,23 +220,15 @@
         "matchNote": "Không Ấn (8/9 tướng cốt lõi khớp với bản MetaTFT)",
         "expectedCarry": "DA_Kayle19"
       },
-      "metaTft": {
-        "title": "Swiftstriker Kayle",
-        "tier": "S",
-        "avgPlace": 4.23,
-        "pickRate": 0.52,
-        "winRate": 9.6,
-        "playstyleLabel": "Fast 8",
-        "patchId": "19.2b",
-        "rankScope": "diamond_plus",
-        "windowKind": "last_3_days",
-        "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T12:31:16.469Z",
-        "sourceUrl": "https://www.metatft.com/comps",
-        "matchNote": "Không Ấn (8/8 tướng cốt lõi khớp TFTAcademy)"
-      },
+      "metaTft": null,
       "proRefNote": "Sologesang (/pro-comps, 19.2b): S — tham khảo biên tập, không tính phiếu.",
       "rejectedVariants": [
+        {
+          "source": "MetaTFT",
+          "name": "Swiftstriker Kayle (Slayer Emblem)",
+          "tier": "S",
+          "reason": "Bản MetaTFT Kim Cương+ hiện tại (19.2b) gắn Ấn Đồ Tể (Slayer Emblem) trên Kayle và thêm Smeech — tách riêng khỏi khung không Ấn."
+        },
         {
           "source": "TFTAcademy",
           "name": "PentaKayle",
@@ -277,13 +269,13 @@
         "tier": "A",
         "avgPlace": 4.37,
         "pickRate": 0.33,
-        "winRate": 10.2,
+        "winRate": 10.5,
         "playstyleLabel": "Fast 8",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T12:41:09.207Z",
+        "capturedAt": "2026-12-19T15:14:28.242Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "Không Ấn (7/8 tướng cốt lõi khớp TFT Flex)"
       },
@@ -315,13 +307,13 @@
         "tier": "A",
         "avgPlace": 4.38,
         "pickRate": 0.17,
-        "winRate": 17.1,
+        "winRate": 17,
         "playstyleLabel": "Fast 9",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-19T12:41:09.207Z",
+        "capturedAt": "2026-12-19T15:29:50.885Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "8/8 tướng cốt lõi + Dr. Mundo ở cấp 9"
       },
@@ -478,6 +470,280 @@
         "DA_Olaf19",
         "DA_Taric19",
         "DA_Karthus19"
+      ]
+    },
+    {
+      "canonicalId": "tfta-set-19-ahri-yuumi",
+      "nameVi": "Ahri Yuumi / Ahri Biên Đạo",
+      "tftFlex": {
+        "slug": "ahri-bien-dao",
+        "title": "Ahri Choreo",
+        "tier": "A",
+        "patchId": "19.2",
+        "rankScope": "editorial",
+        "windowKind": "editorial",
+        "methodologyNote": "Biên tập",
+        "updatedAt": "2026-12-19T13:29:21.032Z",
+        "sourceUrl": "https://tftflex.com/en/meta/set-19/ahri-choreo-20261203",
+        "matchNote": "Khớp 8/9 tướng cốt lõi (chỉ thiếu Smeech cấp 9); trang bị Ahri có tùy chọn Ấn K/DA",
+        "expectedCarry": "DA_19_Ahri"
+      },
+      "metaTft": {
+        "title": "Jazz Ahri",
+        "tier": "B",
+        "avgPlace": 4.53,
+        "pickRate": 0.73,
+        "winRate": 13.8,
+        "playstyleLabel": "Fast 8",
+        "patchId": "19.2b",
+        "rankScope": "diamond_plus",
+        "windowKind": "last_3_days",
+        "windowLabel": "3 ngày gần nhất",
+        "capturedAt": "2026-12-19T15:14:28.242Z",
+        "sourceUrl": "https://www.metatft.com/comps#DA_Jazz19-DA_19_Ahri",
+        "matchNote": "Khớp đúng 9/9 tướng gồm Smeech (lưu ý build MetaTFT có tùy chọn Slayer Emblem / K/DA Emblem)",
+        "emblemPolicy": "optional_emblem",
+        "allowedEmblemIds": [
+          "DA_Mosher19_Emblem",
+          "DA_KDA19_Emblem"
+        ]
+      },
+      "rejectedVariants": [
+        {
+          "source": "TFTAcademy / MetaTFT",
+          "name": "Ahri Alune / Choreographer Ahri",
+          "tier": "B",
+          "reason": "Khung 8 tướng có Alune/Yone/Viego/Malzahar thay Yuumi/Illaoi/Lucian — giữ thành gia đình riêng."
+        },
+        {
+          "source": "MetaTFT",
+          "name": "Choreographer Ahri Mel",
+          "tier": "B",
+          "reason": "Khung Mel/Dr. Mundo/Swain khác đội hình Ahri Yuumi — giữ tách riêng."
+        },
+        {
+          "source": "MetaTFT",
+          "name": "Choreographer Ahri Garen",
+          "tier": "B",
+          "reason": "Biến thể Baron Nashor / Garen khác hẳn khung Ahri Yuumi — giữ tách riêng."
+        }
+      ],
+      "expectedCoreUnits": [
+        "DA_19_Ahri",
+        "DA_Yuumi19",
+        "DA_Garen19",
+        "DA_Smeech19",
+        "DA_Lucian19"
+      ]
+    },
+    {
+      "canonicalId": "tfta-set-19-ahri-alune",
+      "nameVi": "Ahri Alune (Biên Đạo)",
+      "tftFlex": null,
+      "metaTft": {
+        "title": "Choreographer Ahri",
+        "tier": "B",
+        "avgPlace": 4.67,
+        "pickRate": 0.29,
+        "winRate": 10.8,
+        "playstyleLabel": "Fast 8",
+        "patchId": "19.2b",
+        "rankScope": "diamond_plus",
+        "windowKind": "last_3_days",
+        "windowLabel": "3 ngày gần nhất",
+        "capturedAt": "2026-12-19T15:29:50.885Z",
+        "sourceUrl": "https://www.metatft.com/comps#DA_Choreographer19-DA_19_Ahri",
+        "matchNote": "Khớp đúng 8/8 tướng (không Ấn, giữ tách riêng khỏi Ahri Yuumi)"
+      },
+      "expectedCoreUnits": [
+        "DA_19_Ahri",
+        "DA_Alune19",
+        "DA_Garen19"
+      ]
+    },
+    {
+      "canonicalId": "tfta-set-19-slayer-viego",
+      "nameVi": "Đồ Tể Viego (Viego Reroll)",
+      "tftFlex": {
+        "slug": "viego-reroll-20261124",
+        "title": "Viego Reroll",
+        "tier": "B",
+        "patchId": "19.2",
+        "rankScope": "editorial",
+        "windowKind": "editorial",
+        "methodologyNote": "Biên tập",
+        "updatedAt": "2026-12-19T13:29:21.032Z",
+        "sourceUrl": "https://tftflex.com/en/meta/set-19/viego-reroll-20261124",
+        "matchNote": "Khớp đúng 7/7 tướng cốt lõi (Amumu 3★ / Viego 3★ / Briar 3★ + trang bị đầy đủ)",
+        "expectedCarry": "DA_Viego19"
+      },
+      "metaTft": {
+        "title": "Slayer Viego",
+        "tier": "A",
+        "avgPlace": 4.47,
+        "pickRate": 0.09,
+        "winRate": 10.9,
+        "playstyleLabel": "lvl 7",
+        "patchId": "19.2b",
+        "rankScope": "diamond_plus",
+        "windowKind": "last_3_days",
+        "windowLabel": "3 ngày gần nhất",
+        "capturedAt": "2026-12-19T15:29:50.885Z",
+        "sourceUrl": "https://www.metatft.com/comps#DA_Mosher19-DA_Viego19",
+        "matchNote": "Khớp đúng 7/7 tướng cốt lõi (TFTAcademy thêm Garen ở cấp 8)"
+      },
+      "expectedCoreUnits": [
+        "DA_Viego19",
+        "DA_Amumu19",
+        "DA_Briar19"
+      ]
+    },
+    {
+      "canonicalId": "tfta-set-19-sad-senna",
+      "nameVi": "Senna True Damage",
+      "tftFlex": {
+        "slug": "senna-reroll-20261201",
+        "title": "Senna True Damage",
+        "tier": "A",
+        "patchId": "19.2",
+        "rankScope": "editorial",
+        "windowKind": "editorial",
+        "methodologyNote": "Biên tập",
+        "updatedAt": "2026-12-19T13:29:21.032Z",
+        "sourceUrl": "https://tftflex.com/en/meta/set-19/senna-true-damage-20261201",
+        "matchNote": "Khớp đúng 8/8 tướng",
+        "expectedCarry": "DA_Senna19"
+      },
+      "metaTft": {
+        "title": "True Damage Senna",
+        "tier": "A",
+        "avgPlace": 4.48,
+        "pickRate": 0.14,
+        "winRate": 14.4,
+        "playstyleLabel": "lvl 7",
+        "patchId": "19.2b",
+        "rankScope": "diamond_plus",
+        "windowKind": "last_3_days",
+        "windowLabel": "3 ngày gần nhất",
+        "capturedAt": "2026-12-19T15:29:50.885Z",
+        "sourceUrl": "https://www.metatft.com/comps#DA_TrueDamage19-DA_Senna19",
+        "matchNote": "Khớp đúng 8/8 tướng (không Ấn)"
+      },
+      "expectedCoreUnits": [
+        "DA_Senna19",
+        "DA_Amumu19",
+        "DA_Akali_TrueDamage19"
+      ]
+    },
+    {
+      "canonicalId": "tfta-set-19-sad-sax",
+      "nameVi": "Jazz Bard Reroll",
+      "tftFlex": {
+        "slug": "bard-reroll-20261130",
+        "title": "Bard Reroll",
+        "tier": "C",
+        "patchId": "19.2",
+        "rankScope": "editorial",
+        "windowKind": "editorial",
+        "methodologyNote": "Biên tập",
+        "updatedAt": "2026-12-19T13:29:21.032Z",
+        "sourceUrl": "https://tftflex.com/en/meta/set-19/bard-reroll-20261130",
+        "matchNote": "Khớp đúng 7/7 tướng",
+        "expectedCarry": "DA_Bard19"
+      },
+      "metaTft": {
+        "title": "Jazz Bard",
+        "tier": "A",
+        "avgPlace": 4.49,
+        "pickRate": 0.07,
+        "winRate": 12.9,
+        "playstyleLabel": "lvl 7",
+        "patchId": "19.2b",
+        "rankScope": "diamond_plus",
+        "windowKind": "last_3_days",
+        "windowLabel": "3 ngày gần nhất",
+        "capturedAt": "2026-12-19T15:00:35.619Z",
+        "sourceUrl": "https://www.metatft.com/comps#DA_Jazz19-DA_Bard19",
+        "matchNote": "Khớp đúng 7/7 tướng (không Ấn)"
+      },
+      "expectedCoreUnits": [
+        "DA_Bard19",
+        "DA_Amumu19",
+        "DA_Mel19"
+      ]
+    },
+    {
+      "canonicalId": "tfta-set-19-lucian-ez",
+      "nameVi": "Ezreal Encore (Heartsteel)",
+      "tftFlex": {
+        "slug": "ezreal-reroll-20261124",
+        "title": "Ezreal Encore",
+        "tier": "C",
+        "patchId": "19.2",
+        "rankScope": "editorial",
+        "windowKind": "editorial",
+        "methodologyNote": "Biên tập",
+        "updatedAt": "2026-12-19T13:29:21.032Z",
+        "sourceUrl": "https://tftflex.com/en/meta/set-19/ezreal-encore-20261201",
+        "matchNote": "Khớp đúng 8/8 tướng",
+        "expectedCarry": "DA_Ezreal19"
+      },
+      "metaTft": {
+        "title": "Heartsteel Ezreal",
+        "tier": "D",
+        "avgPlace": 5.4,
+        "pickRate": 0.01,
+        "winRate": 5.4,
+        "playstyleLabel": "lvl 6",
+        "patchId": "19.2b",
+        "rankScope": "diamond_plus",
+        "windowKind": "last_3_days",
+        "windowLabel": "3 ngày gần nhất",
+        "capturedAt": "2026-12-19T15:29:50.885Z",
+        "sourceUrl": "https://www.metatft.com/comps#DA_Heartsteel19-DA_Ezreal19",
+        "matchNote": "Khớp đúng 8/8 tướng (không Ấn)"
+      },
+      "expectedCoreUnits": [
+        "DA_Ezreal19",
+        "DA_Lucian19",
+        "DA_KSante19"
+      ]
+    },
+    {
+      "canonicalId": "tfta-set-19-hyperpop-reroll",
+      "nameVi": "Hyperpop Reroll (Kobuko / Ziggs)",
+      "tftFlex": {
+        "slug": "hyperpop-reroll-20261124",
+        "title": "Hyperpop Reroll",
+        "tier": "C",
+        "patchId": "19.2",
+        "rankScope": "editorial",
+        "windowKind": "editorial",
+        "methodologyNote": "Biên tập",
+        "updatedAt": "2026-12-19T13:29:21.032Z",
+        "sourceUrl": "https://tftflex.com/en/meta/set-19/hyperpop-reroll-20261124",
+        "matchNote": "Khớp đúng 7/7 tướng",
+        "expectedCarry": "DA_Ziggs19"
+      },
+      "metaTft": {
+        "title": "Hyperpop Kobuko",
+        "tier": "C",
+        "avgPlace": 4.85,
+        "pickRate": 0.13,
+        "winRate": 14.4,
+        "playstyleLabel": "lvl 5",
+        "patchId": "19.2b",
+        "rankScope": "diamond_plus",
+        "windowKind": "last_3_days",
+        "windowLabel": "3 ngày gần nhất",
+        "capturedAt": "2026-12-19T15:29:50.885Z",
+        "sourceUrl": "https://www.metatft.com/comps#DA_GlitterBomb19-DA_Kobuko19",
+        "matchNote": "Khớp 7/8 tướng cốt lõi (không Ấn)"
+      },
+      "expectedCoreUnits": [
+        "DA_Kobuko19",
+        "DA_Ziggs19",
+        "DA_Seraphine19_Indie"
       ]
     }
   ]

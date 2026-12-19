@@ -83,7 +83,9 @@ export function PatchControlBar({
         <div className="patch-picker-card">
           <div className="patch-picker-label">
             <span>Bản đối chiếu (Từ)</span>
-            <span className="patch-picker-date">{formatDateVi(fromPatch.date)}</span>
+            <span className="patch-picker-date">
+              {fromPatch.isObservedFeedOnly ? 'Nguồn meta · chưa có ghi chú Riot' : formatDateVi(fromPatch.date)}
+            </span>
           </div>
           <div className="patch-selects">
             <label className="field-wrap">
@@ -134,7 +136,9 @@ export function PatchControlBar({
         <div className="patch-picker-card is-target">
           <div className="patch-picker-label">
             <span>Bản đang xem (Đến)</span>
-            <span className="patch-picker-date">{formatDateVi(toPatch.date)}</span>
+            <span className="patch-picker-date">
+              {toPatch.isObservedFeedOnly ? 'Nguồn meta · chưa có ghi chú Riot' : formatDateVi(toPatch.date)}
+            </span>
           </div>
           <div className="patch-selects">
             <label className="field-wrap">

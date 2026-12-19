@@ -11,14 +11,119 @@ import type {
   AugmentRarity,
 } from '../data/types';
 
+const SET19_PATCH_RE = /^19\.(\d+)([a-z])?$/i;
+
+export function parseSet19PatchOrder(patchId: string): number {
+  const m = String(patchId || '').trim().match(SET19_PATCH_RE);
+  if (!m) return 0;
+  const minor = Number(m[1]);
+  const suffix = m[2] ? m[2].toLowerCase().charCodeAt(0) - 96 : 0; // a=1, b=2, c=3, d=4...
+  return minor * 100 + suffix;
+}
+
+/**
+ * Returns all selectable Set 19 patches, combining curated `snapshot.patches` with any valid
+ * Set 19 patch ID discovered in live comp feeds or `compsArchive` (honest observed-only metadata:
+ * NO fake dates, NO fake Riot notes, NO fabricated statsCoverage).
+ */
+export function getAllSelectablePatches(snapshot: TftSnapshot): PatchInfo[] {
+  const byId = new Map<string, PatchInfo>();
+  for (const p of snapshot.patches) {
+    byId.set(p.id, p);
+  }
+
+  const discovered = new Set<string>();
+  const recordPatch = (pid: string | undefined | null) => {
+    const clean = String(pid || '').trim();
+    if (clean && SET19_PATCH_RE.test(clean) && !byId.has(clean)) {
+      discovered.add(clean);
+    }
+  };
+
+  for (const c of snapshot.comps.tftAcademy || []) if (c.isPublic !== false) recordPatch(c.patchId);
+  for (const c of snapshot.comps.tftFlex || []) if (c.isPublic !== false) recordPatch(c.patchId);
+  for (const c of snapshot.comps.metaTft || []) if (c.isPublic !== false) recordPatch(c.patchId);
+  for (const c of snapshot.comps.tacticsTools || []) recordPatch(c.patchId);
+
+  const arch = snapshot.compsArchive;
+  if (arch) {
+    for (const map of Object.values(arch)) {
+      if (!map) continue;
+      for (const [pid, arr] of Object.entries(map)) {
+        if (Array.isArray(arr) && arr.length > 0) recordPatch(pid);
+      }
+    }
+  }
+
+  for (const pid of discovered) {
+    const m = pid.match(SET19_PATCH_RE);
+    const major = m ? `19.${m[1]}` : pid;
+    const minor = m && m[2] ? m[2].toLowerCase() : 'base';
+    const order = parseSet19PatchOrder(pid);
+    byId.set(pid, {
+      id: pid,
+      major,
+      minor,
+      order,
+      label: `${pid} (Nguồn meta công khai)`,
+      shortLabel: pid,
+      date: '',
+      note: 'Phát hiện từ nguồn meta công khai — chưa có ghi chú Riot chính thức.',
+      sourceUrl: '',
+      statsCoverage: {
+        comps: false,
+        items: false,
+        champions: false,
+        augments: false,
+      },
+      isObservedFeedOnly: true,
+      providerNotes: 'Phát hiện từ nguồn meta công khai — chưa có ghi chú Riot chính thức hoặc số liệu Tactics.Tools tách riêng.',
+    });
+  }
+
+  return [...byId.values()].sort((a, b) => a.order - b.order);
+}
+
+/**
+ * Picks the latest patch with verified ranked comp evidence (today: 19.2b) and its preceding patch (today: 19.2)
+ * for `/doi-hinh` default display without changing global stats defaults elsewhere.
+ */
+export function getLatestVerifiedCompPatchPair(snapshot: TftSnapshot): { fromPatchId: string; toPatchId: string } {
+  const patches = getAllSelectablePatches(snapshot);
+  const compPatches = new Set<string>();
+  const addIfValid = (pid: string | undefined | null) => {
+    const clean = String(pid || '').trim();
+    if (clean && SET19_PATCH_RE.test(clean)) compPatches.add(clean);
+  };
+  for (const c of snapshot.comps.tftAcademy || []) if (c.isPublic !== false) addIfValid(c.patchId);
+  for (const c of snapshot.comps.tftFlex || []) if (c.isPublic !== false) addIfValid(c.patchId);
+  for (const c of snapshot.comps.metaTft || []) if (c.isPublic !== false) addIfValid(c.patchId);
+  const arch = snapshot.compsArchive;
+  if (arch) {
+    for (const src of ['tftacademy', 'tftflex', 'metatft'] as const) {
+      for (const [pid, arr] of Object.entries(arch[src] || {})) {
+        if (Array.isArray(arr) && arr.length > 0) addIfValid(pid);
+      }
+    }
+  }
+  const rankedPatches = patches.filter((p) => compPatches.has(p.id)).sort((a, b) => a.order - b.order);
+  if (rankedPatches.length === 0) {
+    return { fromPatchId: snapshot.meta.defaultFromPatch, toPatchId: snapshot.meta.defaultToPatch };
+  }
+  const latest = rankedPatches[rankedPatches.length - 1];
+  const prev = rankedPatches.length >= 2 ? rankedPatches[rankedPatches.length - 2] : latest;
+  return { fromPatchId: prev.id, toPatchId: latest.id };
+}
+
 export function getPatchById(snapshot: TftSnapshot, patchId: string): PatchInfo {
-  return snapshot.patches.find((p) => p.id === patchId) ?? snapshot.patches[snapshot.patches.length - 1];
+  const all = getAllSelectablePatches(snapshot);
+  return all.find((p) => p.id === patchId) ?? all[all.length - 1];
 }
 
 export function getMajors(snapshot: TftSnapshot): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
-  for (const p of snapshot.patches) {
+  for (const p of getAllSelectablePatches(snapshot)) {
     if (!seen.has(p.major)) {
       seen.add(p.major);
       out.push(p.major);
@@ -28,7 +133,9 @@ export function getMajors(snapshot: TftSnapshot): string[] {
 }
 
 export function getMinorsForMajor(snapshot: TftSnapshot, major: string): PatchInfo[] {
-  return snapshot.patches.filter((p) => p.major === major).sort((a, b) => b.order - a.order);
+  return getAllSelectablePatches(snapshot)
+    .filter((p) => p.major === major)
+    .sort((a, b) => b.order - a.order);
 }
 
 export function getComparisonMode(fromPatch: PatchInfo, toPatch: PatchInfo): ComparisonMode {
@@ -143,7 +250,7 @@ export function getRelevantBalanceChanges(
   const lowOrder = Math.min(fromPatch.order, toPatch.order);
   const highOrder = Math.max(fromPatch.order, toPatch.order);
 
-  const patchOrders = new Map(snapshot.patches.map((p) => [p.id, p.order]));
+  const patchOrders = new Map(getAllSelectablePatches(snapshot).map((p) => [p.id, p.order]));
 
   return snapshot.balanceChanges
     .filter((ch) => {
