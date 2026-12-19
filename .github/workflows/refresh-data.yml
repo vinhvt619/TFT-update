@@ -106,11 +106,11 @@ jobs:
           git commit -m "chore(data): refresh verified TFT Set 19 snapshot"
           git push origin HEAD:refs/heads/preview
 
-      - name: Trigger Vercel Preview Deploy Hook (optional)
+      - name: Retrigger Vercel Preview Deploy Hook
         # Note: Keep Deploy Hook scoped strictly to branch 'preview' in Vercel Settings -> Git -> Deploy Hooks.
         # If native Vercel Git integration is also linked later, disable automatic builds on the default
         # branch ('main') separately inside Vercel project settings so only 'preview' deploys automatically.
-        if: (steps.diff.outputs.changed == 'true' || env.RETRIGGER_PREVIEW == 'true') && env.DRY_RUN != 'true'
+        if: env.RETRIGGER_PREVIEW == 'true' && env.DRY_RUN != 'true'
         env:
           VERCEL_PREVIEW_DEPLOY_HOOK: ${{ secrets.VERCEL_PREVIEW_DEPLOY_HOOK }}
         run: |
