@@ -1,0 +1,59 @@
+# ĐTCL Meta · Mùa 19 Nhạc Hội Muôn Màu
+
+Trang web tiếng Việt theo dõi và so sánh sức mạnh meta Đấu Trường Chân Lý (Mùa 19 — *Prismatic Tour*) qua các bản cập nhật chính (`19.1`, `19.2`) và bản vá/hotfix (`19.1b`, `19.1c`, `19.1d`, `19.2b`).
+
+## Khởi chạy cục bộ
+
+Yêu cầu **Node.js `^20.19.0` hoặc `>= 22.12.0`** (theo trường `engines` của Vite 7; đã kiểm thử với Node 24).
+
+```bash
+npm install
+npm run dev        # Máy chủ phát triển Vite
+npm run typecheck  # Kiểm tra TypeScript (tsc --noEmit)
+npm run build      # Kiểm tra kiểu + build bản production vào dist/
+npm run preview    # Xem trước bản production cục bộ
+```
+
+## Tính năng chính
+
+- **Chọn riêng bản lớn và bản nhỏ/hotfix** ở cả hai chiều (`Từ` ↔ `Đến`), nút **Đảo chiều**, các nút chọn nhanh và xử lý trung thực chiều ngược, cùng phiên bản, hoặc thiếu số liệu.
+- **Thay đổi chính thức từ Riot** (tự mở khi chọn hotfix chưa có số liệu riêng như `19.2b`), giữ nguyên thông số `trước → sau`.
+- **4 danh mục đầy đủ**:
+  - **Đội hình**: Kết hợp cụm đội hình có số liệu thật từ Tactics.Tools (`19.2`, Kim Cương+) và bảng hạng biên tập TFTAcademy (`19.2`, không gán số liệu giả).
+  - **Lõi nâng cấp**: Hạng biên tập TFTAcademy (`19.2`) theo bậc hiếm (`Bạc`, `Vàng`, `Kim Cương`) và vòng chọn (`2-1`, `3-2`, `4-2`), kèm mô tả tiếng Việt Data Dragon và nhãn chỉnh sửa Riot.
+  - **Trang bị**: So sánh cặp `19.1d` vs `19.2` (Kim Cương+) với `Δ` Hạng TB (âm là tốt), phân loại (`Trang bị ghép`, `Tạo Tác`, `Ánh Sáng`, `Ấn Tộc/Hệ`), hạng biên tập và tướng dùng tốt nhất.
+  - **Đồ theo tướng**: Toàn bộ 94 tướng Mùa 19 có tìm kiếm không dấu, bộ lọc giá vàng/hạng/xu hướng, và cửa sổ chi tiết hiển thị so sánh Top 5 trang bị, bộ đồ theo bối cảnh đội hình 19.2 và ghi chú Riot.
+
+## Nguồn dữ liệu & quy tắc minh bạch
+
+Tất cả dữ liệu được đóng gói tĩnh trong [`src/data/snapshot.json`](src/data/snapshot.json) với dấu thời gian và liên kết gốc:
+
+1. **Riot Official Patch Notes**: Bản `19.2` & hotfix `19.2b` (18/12) từ trang `vi-vn`; bản `19.1` từ `vi-vn` và các cập nhật giữa bản `19.1b/c/d` (02, 07, 08/12) từ `en-gb`.
+2. **Riot Data Dragon** (`16.24.1`): Tên tiếng Việt/Anh, mô tả lõi nâng cấp và biểu tượng chính thức.
+3. **Tactics.Tools** (công khai, `Kim Cương+`, Xếp hạng `queue 1100`):
+   - `19.1d` (mã bản `16243`, cập nhật cuối `2026-12-15T23:11:11Z`) ↔ `19.2` (mã bản `16250`, cập nhật cuối `2026-12-19T00:10:21Z`).
+   - Cụm đội hình `19.2` (Kim Cương+).
+4. **TFTAcademy** (`19.2`, công khai): Chỉ trích xuất trường cấu trúc (`tier`, `style`, đội hình, ID lõi và trang bị). Không sao chép văn bản hướng dẫn.
+
+**Giới hạn dữ liệu đã công bố rõ:**
+- Mã dữ liệu `16250` của Tactics.Tools (`19.2`) bao phủ ngày `15–18/12/2026` (cập nhật `2026-12-19T00:10:21Z`), giao cắt thời điểm ra mắt hotfix `19.2b` (`18/12`) nên **có thể bao gồm trận sau hotfix**, không phải mốc trước hotfix sạch.
+- Tất cả các tuyến công khai `/team-compositions/*` của Tactics.Tools hiện chỉ trả về mã `16250`, không có cụm đội hình `19.1d` (`16243`) để tính `Δ` cả cụm. Tab **Đội hình** thực hiện đối chiếu thực tế bằng **thay đổi Riot chính thức** (khớp theo mã tướng/tộc ổn định) và **`Δ` Hạng TB cá nhân của tướng nòng cốt** từ `trends/latest` khi đủ cặp dữ liệu.
+- `19.2b`, `19.1`, `19.1b`, và `19.1c` chưa có dữ liệu tách riêng trên Tactics.Tools. Khi xem các bản này, danh sách `19.2` được gắn nhãn **Tham khảo 19.2**, không mạo danh số liệu của bản đang chọn.
+- Không tính `Δ` khi thiếu một bên số liệu, khác phạm vi xếp hạng, hoặc xem cùng phiên bản.
+- Hạng số liệu đội hình/tướng dùng ngưỡng cố định: `S < 4.10`, `A 4.10–4.25`, `B 4.26–4.40`, `C > 4.40`. Hạng biên tập TFTAcademy chỉ nhập các đội hình công khai đang hoạt động (`isPublic === true`, loại bỏ các mục hết meta/không công khai) và giữ nguyên nhãn `X` (**Tình huống / Theo lõi**), không tự chuyển thành `B`.
+- `starCount` / `starPlace` trên Tactics.Tools là thống kê khi tướng đạt **3 sao** (đã kiểm chứng trên tướng reroll 1–2 vàng và 4–7 vàng), tách biệt với tổng lượt chọn tướng (`count`).
+- Tọa độ bàn cờ 4×7 của 47 đội hình TFTAcademy được ánh xạ từ `finalComp[].boardIndex` (`0–27`, không trùng ô; `row = Math.floor(boardIndex / 7)` với `0` là hàng tiền tuyến / `3` là hàng hậu tuyến, `col = boardIndex % 7`). Các vật thể không phải tướng (`TFT19_Demonvision_InfernalIdol`, `TFT19_Maracas`, `TFT19_Ukelele`) hiển thị nhãn riêng. Đội hình Tactics.Tools không kèm tọa độ nên dùng **Gợi ý xếp cờ** và liên kết tới bản TFTAcademy tương đương khi khớp đúng 8/8 tướng.
+- Kiểm tra hồi quy màu ngữ nghĩa ghi chú Riot (xanh lá = tăng, đỏ = giảm, vàng = chỉnh sửa): `node scripts/check-change-colors.mjs`.
+- Lõi nâng cấp không có số liệu vị trí công khai do hạn chế từ Riot API.
+- Hai ấn (`DA_Manager19_Emblem`, `DA_GlitterBomb19_Emblem`) có trong số liệu Tactics.Tools nhưng không có trong từ điển Data Dragon `16.24.1`, nên hiển thị fallback tên gốc tiếng Anh không biểu tượng.
+
+## Cập nhật dữ liệu phiên bản mới (Fail-closed)
+
+Ứng dụng **không tự động cào dữ liệu ngầm**. Script [`scripts/sync-data.mjs`](scripts/sync-data.mjs) **ghim cứng cấu hình `SYNC_CONFIG`** (`pinnedDdragonVersion: "16.24.1"`, `expectedPrevPatchCode: 16243`, `expectedCurrPatchCode: 16250`, `expectedRankGroup: 1`, `expectedQueue: 1100`, `expectedTftAcademySet: 19`, `expectedTftAcademyPatch: "19.2"`):
+
+```bash
+npm run sync-data
+npm run build
+```
+
+Nếu bất kỳ nguồn công khai nào đã chuyển sang bản vá/mùa/hạng khác, script sẽ **dừng lại (fail-closed)** và **giữ nguyên `src/data/snapshot.json` hiện có** (chỉ ghi nguyên tử từ file tạm khi toàn bộ kiểm tra vượt qua). Khi muốn nâng lên bản vá mới, hãy kiểm tra payload gốc trước rồi mới cập nhật `SYNC_CONFIG` và danh sách `patches` trong `scripts/sync-data.mjs`.

@@ -1,0 +1,29 @@
+{
+  "name": "tft-update-vi",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Bảng theo dõi và so sánh meta ĐTCL Mùa 19 Nhạc Hội Muôn Màu theo từng phiên bản chính và hotfix.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "sync-data": "node scripts/sync-data.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.544.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.5"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@4.71.1"
+  }
+}
