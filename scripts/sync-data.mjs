@@ -590,10 +590,13 @@ async function main() {
       if (!items[id]) items[id] = { id, ...meta };
       else if (!items[id].iconUrl && meta.iconUrl) items[id].iconUrl = meta.iconUrl;
     }
-    // Attach verified non-placeholder PNG icons to Set 19 board objects (summoned objects / instruments)
+    // Attach verified source assets to Set 19 board objects (summoned objects / instruments)
     const boardObjects = structuredClone(prevSnapshot.dictionaries.boardObjects || {});
     for (const [id, iconUrl] of Object.entries(VERIFIED_BOARD_OBJECT_ICONS)) {
       if (boardObjects[id]) boardObjects[id].iconUrl = iconUrl;
+      if (id === 'TFT19_Demonvision_InfernalIdol' && boardObjects[id]) {
+        boardObjects[id].kind = 'Vật thể triệu hồi (Rock)';
+      }
     }
     const traits = {};
     for (const [id, tr] of Object.entries(traitVi.data || {})) {

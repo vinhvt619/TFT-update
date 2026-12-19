@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AlertCircle, ArrowRight, ExternalLink, Layers, LayoutGrid, Search } from 'lucide-react';
+import { ArrowRight, ExternalLink, Layers, LayoutGrid, Search } from 'lucide-react';
 import type {
   BalanceChange,
   ComparisonMode,
@@ -8,13 +8,13 @@ import type {
 } from '../data/types';
 import { COMP_ENRICHMENTS, MANUAL_SOURCES_META, type AcademyTier } from '../data/consensusSnapshot';
 import {
-  buildUnifiedCompsForPatch,
+  buildCurrentComps,
   cardHasSource,
   cardMatchesTierFilter,
   compareCardsDefault,
   evaluateUnifiedConsensus,
   getCardTierEvidence,
-  hasExactPatchSnapshot,
+  matchesCompPatch,
   STATUS_LABELS,
   TIER_VALUE,
   type CompSourceKey,
@@ -39,14 +39,11 @@ interface CompsViewProps {
   snapshot: TftSnapshot;
   fromPatch: PatchInfo;
   toPatch: PatchInfo;
+  activePatch: PatchInfo;
   mode: ComparisonMode;
-  activeSide: 'from' | 'to';
-  onChangeSide: (side: 'from' | 'to') => void;
   balanceChanges: BalanceChange[];
   onSelectChampion: (unitId: string) => void;
-  onOpenCompDetail: (compId: string, side: 'from' | 'to') => void;
-  onJumpToPatch192: () => void;
-  onOpenChanges: () => void;
+  onOpenCompDetail: (compId: string) => void;
 }
 
 type SourceFilter = 'all' | 'multi' | CompSourceKey;
@@ -96,14 +93,11 @@ export function CompsView({
   snapshot,
   fromPatch,
   toPatch,
+  activePatch,
   mode,
-  activeSide,
-  onChangeSide,
   balanceChanges,
   onSelectChampion,
   onOpenCompDetail,
-  onJumpToPatch192,
-  onOpenChanges,
 }: CompsViewProps) {
   const [query, setQuery] = useState('');
   const [sourceFilter, setSourceFilter] = useState<SourceFilter>('all');
@@ -112,52 +106,18 @@ export function CompsView({
   const [sortKey, setSortKey] = useState<SortKey>('default');
   const [onlyAffected, setOnlyAffected] = useState(false);
 
-  const panelTab = activeSide;
-  const setPanelTab = onChangeSide;
-  const activePatch = mode !== 'same' && panelTab === 'from' ? fromPatch : toPatch;
-  const activeHasSnapshot = useMemo(
-    () => hasExactPatchSnapshot(snapshot, activePatch.id),
-    [snapshot, activePatch.id],
-  );
-  const fromHasSnapshot = useMemo(
-    () => hasExactPatchSnapshot(snapshot, fromPatch.id),
-    [snapshot, fromPatch.id],
-  );
-  const toHasSnapshot = useMemo(
-    () => hasExactPatchSnapshot(snapshot, toPatch.id),
-    [snapshot, toPatch.id],
-  );
-
-  const isPatch192 = activePatch.id === '19.2';
-  const isPatch192b = activePatch.id === '19.2b';
-
   const champCmp = useMemo(
     () => canCompareStats(snapshot, fromPatch, toPatch, 'champions'),
     [snapshot, fromPatch, toPatch],
   );
 
-  const fromExactCount = useMemo(() => {
-    if (!fromHasSnapshot) return 0;
-    const list = buildUnifiedCompsForPatch(snapshot, COMP_ENRICHMENTS, fromPatch.id);
-    return list.filter((c) => evaluateUnifiedConsensus(c, fromPatch.id).hasExactPatchEvidence).length;
-  }, [snapshot, fromPatch.id, fromHasSnapshot]);
-
-  const toExactCount = useMemo(() => {
-    if (!toHasSnapshot) return 0;
-    const list = buildUnifiedCompsForPatch(snapshot, COMP_ENRICHMENTS, toPatch.id);
-    return list.filter((c) => evaluateUnifiedConsensus(c, toPatch.id).hasExactPatchEvidence).length;
-  }, [snapshot, toPatch.id, toHasSnapshot]);
-
-  const unifiedComps = useMemo(
-    () => (activeHasSnapshot ? buildUnifiedCompsForPatch(snapshot, COMP_ENRICHMENTS, activePatch.id) : []),
-    [snapshot, activePatch.id, activeHasSnapshot],
-  );
+  const unifiedComps = useMemo(() => buildCurrentComps(snapshot, COMP_ENRICHMENTS, activePatch.id), [snapshot, activePatch.id]);
 
   const evaluatedCards = useMemo(
     () =>
       unifiedComps.map((card) => ({
         card,
-        eval: evaluateUnifiedConsensus(card, activePatch.id),
+        eval: evaluateUnifiedConsensus(card, activePatch.id, true),
       })),
     [unifiedComps, activePatch.id],
   );
@@ -208,23 +168,19 @@ export function CompsView({
   };
 
   const sourceCounts = useMemo(() => {
-    let exactTotal = 0;
-    let refTotal = 0;
     let multi = 0;
     let tt = 0;
     let ac = 0;
     let fx = 0;
     let mt = 0;
     for (const { card: c, eval: ev } of evaluatedCards) {
-      if (ev.hasExactPatchEvidence) exactTotal++;
-      else if (ev.otherPatchRefs.length > 0) refTotal++;
       if (ev.rankedSourceCount >= 2) multi++;
       if (c.tacticsTools) tt++;
       if (c.tftAcademy) ac++;
       if (c.tftFlex) fx++;
       if (c.metaTft) mt++;
     }
-    return { exactTotal, refTotal, multi, tt, ac, fx, mt };
+    return { multi, tt, ac, fx, mt };
   }, [evaluatedCards]);
 
   const allStyles = useMemo(() => {
@@ -246,7 +202,7 @@ export function CompsView({
         ) {
           return false;
         }
-        if (tierFilter !== 'all' && !cardMatchesTierFilter(card, tierFilter, sourceFilter, activePatch.id, ev)) {
+        if (tierFilter !== 'all' && !cardMatchesTierFilter(card, tierFilter, sourceFilter, activePatch.id, ev, true)) {
           return false;
         }
         if (styleFilter !== 'all' && card.playstyle !== styleFilter) return false;
@@ -298,15 +254,11 @@ export function CompsView({
   }, [evaluatedCards, sourceFilter, tierFilter, styleFilter, onlyAffected, query, sortKey, activePatch.id, changesByUnitId, changesByTraitId, snapshot.dictionaries]);
 
   const mainFiltered = useMemo(
-    () => filtered.filter((item) => item.eval.hasExactPatchEvidence && !item.card.isIncompleteRoster),
+    () => filtered.filter((item) => !item.card.isIncompleteRoster),
     [filtered],
   );
   const incompleteFiltered = useMemo(
-    () => filtered.filter((item) => item.eval.hasExactPatchEvidence && item.card.isIncompleteRoster),
-    [filtered],
-  );
-  const referenceOnlyFiltered = useMemo(
-    () => filtered.filter((item) => !item.eval.hasExactPatchEvidence && item.eval.otherPatchRefs.length > 0),
+    () => filtered.filter((item) => item.card.isIncompleteRoster),
     [filtered],
   );
 
@@ -324,119 +276,12 @@ export function CompsView({
             ? 'Hạng (MetaTFT)'
             : 'Tất cả hạng (3 nguồn)';
 
-  const rangeLabel =
-    mode === 'same'
-      ? `bản ${toPatch.shortLabel}`
-      : mode === 'reverse'
-        ? `${fromPatch.shortLabel} → ${toPatch.shortLabel} (chiều ngược)`
-        : `${fromPatch.shortLabel} → ${toPatch.shortLabel}`;
-
-  const ttLastUpdated = snapshot.statsByPatch['19.2']?.lastUpdated;
-  const ttDateRangeLabel = useMemo(() => {
-    const sample = snapshot.comps.tacticsTools.find((c) => c.dateRange && c.dateRange.length === 2)?.dateRange;
-    if (!sample) return null;
-    const [, sm, sd] = sample[0].split('-');
-    const [, em, ed] = sample[1].split('-');
-    if (!sd || !ed) return null;
-    return sm === em ? `${Number(sd)}–${Number(ed)}/${Number(em)}` : `${Number(sd)}/${Number(sm)}–${Number(ed)}/${Number(em)}`;
-  }, [snapshot.comps.tacticsTools]);
   const acPatch = snapshot.editorialTiers192.compsPatch ?? MANUAL_SOURCES_META.tftAcademy.patch;
   const flexPatch = snapshot.comps.tftFlex?.[0]?.patchId ?? MANUAL_SOURCES_META.tftFlex.patch;
   const metaPatch = snapshot.comps.metaTft?.[0]?.patchId ?? MANUAL_SOURCES_META.metaTft.patch;
-  const metaUpdatedAt = snapshot.comps.metaTft?.[0]?.updatedAt ?? MANUAL_SOURCES_META.metaTft.capturedAt;
-  const hasLiveMetaDom = (snapshot.comps.metaTft?.length ?? 0) >= 20;
 
   return (
     <div>
-      {mode !== 'same' && (
-        <div className="patch-side-tabs" role="tablist" aria-label="Chọn bảng đội hình Trước hoặc Sau">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={panelTab === 'from'}
-            className={`patch-side-tab ${panelTab === 'from' ? 'is-active' : ''}`}
-            onClick={() => setPanelTab('from')}
-          >
-            <span className="patch-side-kicker">Trước</span>
-            <strong className="mono">{fromPatch.shortLabel}</strong>
-            <span className="patch-side-count">
-              {fromHasSnapshot ? `${fromExactCount} đội hình` : 'Chưa lưu ảnh chụp'}
-            </span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={panelTab === 'to'}
-            className={`patch-side-tab ${panelTab === 'to' ? 'is-active' : ''}`}
-            onClick={() => setPanelTab('to')}
-          >
-            <span className="patch-side-kicker">Sau</span>
-            <strong className="mono">{toPatch.shortLabel}</strong>
-            <span className="patch-side-count">
-              {toHasSnapshot ? `${toExactCount} đội hình` : 'Chưa lưu ảnh chụp'}
-            </span>
-          </button>
-        </div>
-      )}
-
-      {!activeHasSnapshot ? (
-        <div className="empty-state" style={{ marginTop: 16 }}>
-          <AlertCircle size={26} color="var(--warn)" aria-hidden="true" />
-          <h3>Chưa có ảnh chụp đội hình/bậc hạng cho bản {activePatch.label}</h3>
-          <p>
-            Hệ thống không tự dựng hoặc mượn bảng tướng của bản khác để gán cho <strong>{activePatch.shortLabel}</strong>.
-            {fromPatch.id === '19.1' || fromPatch.id === '19.1d'
-              ? ' Dữ liệu lịch sử trước bản 19.2 chỉ có ghi chú chính thức từ Riot (và thống kê tướng/đồ Tactics.Tools ở 19.1d nếu có).'
-              : ''}
-          </p>
-          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginTop: 14 }}>
-            <button type="button" className="action-btn" onClick={onOpenChanges}>
-              Mở ghi chú Riot ({rangeLabel})
-            </button>
-            {mode !== 'same' && panelTab === 'from' && toHasSnapshot && (
-              <button type="button" className="btn-secondary" onClick={() => setPanelTab('to')}>
-                Xem bảng Sau ({toPatch.shortLabel})
-              </button>
-            )}
-            <button type="button" className="action-btn" onClick={onJumpToPatch192}>
-              Chuyển sang 19.2
-            </button>
-          </div>
-        </div>
-      ) : (
-        <>
-          {!isPatch192 && (
-            <div className="notice-banner is-warn">
-              <div className="notice-banner-main">
-                <AlertCircle size={18} color="var(--warn)" aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
-                <div>
-                  {isPatch192b ? (
-                    <>
-                      <strong>Đang xem đúng bản 19.2b (Hotfix 18/12):</strong>{' '}
-                      Hạng tổng hợp và bộ lọc <strong>chỉ tính phiếu của bản 19.2b</strong> (
-                      {acPatch === '19.2b' ? 'TFTAcademy + MetaTFT' : 'MetaTFT'}
-                      {hasLiveMetaDom ? `, DOM KC+ ${formatDateVi(metaUpdatedAt)}` : ''}).{' '}
-                      Nguồn <strong>TFT Flex ({flexPatch})</strong> và <strong>Tactics.Tools ({snapshot.comps.tacticsTools?.[0]?.patchId ?? '19.2'}{ttDateRangeLabel ? `, ${ttDateRangeLabel}` : ''})</strong> được tách riêng thành <em>Tham khảo 19.2</em> (không tính phiếu cho 19.2b).
-                    </>
-                  ) : (
-                    <>
-                      <strong>Chỉ tham khảo — dữ liệu của bản {activePatch.label}.</strong>{' '}
-                      Hạng chỉ tính các nguồn khớp đúng mã bản vá <strong>{activePatch.shortLabel}</strong>.
-                    </>
-                  )}
-                </div>
-              </div>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <button type="button" className="action-btn" onClick={onOpenChanges}>
-                  Mở ghi chú Riot {activePatch.shortLabel}
-                </button>
-                <button type="button" className="action-btn" onClick={onJumpToPatch192}>
-                  Chuyển sang 19.2
-                </button>
-              </div>
-            </div>
-          )}
-
       {/* Single compact toolbar */}
       <div className="section-toolbar">
         <div className="search-box">
@@ -523,8 +368,7 @@ export function CompsView({
           Có thay đổi Riot
         </button>
         <span className="toolbar-meta">
-          <strong className="mono">{mainFiltered.length}</strong> đội hình {activePatch.shortLabel}
-          {referenceOnlyFiltered.length > 0 && ` · ${referenceOnlyFiltered.length} tham khảo`}
+          <strong className="mono">{mainFiltered.length}</strong> đội hình
         </span>
       </div>
 
@@ -532,40 +376,23 @@ export function CompsView({
       <div className="section-subhead unified-subhead">
         <h2>
           <Layers size={18} color="var(--gold-bright)" aria-hidden="true" />
-          Danh sách đội hình bản {activePatch.shortLabel}
+          Danh sách đội hình tổng hợp
         </h2>
         <span className="badge badge-gold">
-          {sourceCounts.multi} đa nguồn ({activePatch.shortLabel}) · {sourceCounts.exactTotal} đúng bản · {sourceCounts.refTotal} tham khảo bản khác
+          {sourceCounts.multi} đội hình có ít nhất 2 phiếu
         </span>
       </div>
 
       <details className="unified-help-details">
-        <summary>
-          Quy tắc xếp hạng 3 nguồn &amp; khám phá tự động (ảnh chụp {formatDateVi(MANUAL_SOURCES_META.consensusCapturedAt)})
-        </summary>
+        <summary>Cách tính hạng và phạm vi dữ liệu</summary>
         <ul>
-          <li>
-            <strong>3 nguồn tính phiếu hạng:</strong>{' '}
-            <strong>TFTAcademy ({sourceCounts.ac}, {acPatch})</strong> · <strong>TFT Flex ({sourceCounts.fx}, {flexPatch})</strong> · <strong>MetaTFT ({sourceCounts.mt}, {metaPatch}{hasLiveMetaDom ? ` · tự động DOM KC+ 3 ngày` : ` · tham khảo thủ công`})</strong>.
-          </li>
-          <li>
-            <strong>Quy tắc 1 chữ hạng minh bạch:</strong> đủ 3 phiếu lấy <strong>trung vị</strong> (VD: <span className="mono">S/A/B → A</span>); có 2 phiếu lấy <strong>mức thấp hơn</strong> (VD: <span className="mono">A/B → B</span>); có 1 phiếu giữ <strong>đúng hạng công bố</strong> kèm nhãn <span className="mono">1/3</span>. Hạng <strong>X</strong> là tình huống/điều kiện riêng (không tính phiếu).
-          </li>
-          <li>
-            <strong>Tactics.Tools ({sourceCounts.tt} cụm số liệu, bản 19.2 · mã <span className="mono">16250</span>, {formatNumberVi(snapshot.comps.totalGames192)} trận{ttDateRangeLabel ? `, ${ttDateRangeLabel}` : ''}, cập nhật {ttLastUpdated ? formatDateVi(ttLastUpdated) : '—'})</strong>: chỉ hiển thị <em>số liệu bổ sung</em> (Hạng TB, Top 4%, Top 1%, số trận và sắp xếp tùy chọn) — <strong>không tính phiếu hạng S–D</strong>. Cụm chưa khớp nguồn xếp hạng nằm phía dưới với nhãn <em>Chưa xếp hạng · Số liệu Tactics.Tools</em>.
-          </li>
-          <li>
-            <strong>Khám phá đội hình mới:</strong> mọi đội hình công khai mới trên TFTAcademy, TFT Flex SSR và MetaTFT DOM Kim Cương+ đều tự hiển thị thành thẻ độc lập (không giới hạn số lượng, không tự gộp mờ, giữ nguyên biến thể Ấn). Thẻ Flex/MetaTFT độc lập chỉ hiển thị tướng đã xác thực từ nguồn, không bịa sao hay tọa độ bàn cờ 4×7. Khi nguồn đổi bản vá hoặc đổi chủ lực/Ấn, phiếu cũ sẽ tự tạm giữ (<em>Cần đối chiếu lại</em>) để tránh trộn dữ liệu lệch bản.
-          </li>
-          <li>
-            <strong>Phạm vi MetaTFT:</strong> {hasLiveMetaDom
-              ? <>đã tự động đọc bảng công khai Kim Cương+ 3 ngày gần nhất (cập nhật {formatDateVi(metaUpdatedAt)}, không sao chép công thức tính điểm hay đăng nhập). Nếu trình duyệt headless không khả dụng hoặc không xác minh đủ bộ lọc <span className="mono">Diamond+</span>, hệ thống tự quay về dữ liệu tốt gần nhất.</>
-              : <>API JSON công khai không trả chữ hạng S/A/B/C/D; các đối chiếu đã xác minh được giữ nguyên ngày chụp ({formatDateVi(metaUpdatedAt)}) làm tham khảo.</>}
-          </li>
+          <li>TFTAcademy {acPatch} ({sourceCounts.ac}) · TFT Flex {flexPatch} ({sourceCounts.fx}) · MetaTFT {metaPatch} ({sourceCounts.mt}). Mỗi nguồn giữ nhãn phiên bản riêng.</li>
+          <li>Ba nguồn lấy hạng ở giữa. Hai nguồn lấy hạng thấp hơn. Một nguồn giữ nguyên hạng công bố. Bản chính cũ chỉ dùng để tham khảo.</li>
+          <li>Tactics.Tools cung cấp số liệu bổ sung cho {sourceCounts.tt} đội hình.</li>
         </ul>
       </details>
 
-      {mainFiltered.length === 0 && incompleteFiltered.length === 0 && referenceOnlyFiltered.length === 0 ? (
+      {mainFiltered.length === 0 && incompleteFiltered.length === 0 ? (
         <div className="empty-state">
           <Search size={26} aria-hidden="true" />
           <h3>Không tìm thấy đội hình phù hợp</h3>
@@ -585,9 +412,8 @@ export function CompsView({
                   fromPatch={fromPatch}
                   toPatch={toPatch}
                   activePatch={activePatch}
-                  activeSide={panelTab}
                   mode={mode}
-                  isReference={false}
+                  isReference={!ev.hasExactPatchEvidence}
                   champCmp={champCmp}
                   compChanges={getCompChanges(card)}
                   onSelectChampion={onSelectChampion}
@@ -605,7 +431,7 @@ export function CompsView({
               </div>
               <div className="incomplete-roster-list">
                 {incompleteFiltered.map(({ card, eval: ev }) => {
-                  const tierEv = getCardTierEvidence(card, sourceFilter, activePatch.id, ev);
+                  const tierEv = getCardTierEvidence(card, sourceFilter, activePatch.id, ev, true);
                   const srcUrl = card.tftFlex?.sourceUrl || card.metaTft?.sourceUrl || card.tftAcademy?.sourceUrl || '';
                   return (
                     <div key={card.id} className="incomplete-roster-row">
@@ -627,39 +453,7 @@ export function CompsView({
             </section>
           )}
 
-          {referenceOnlyFiltered.length > 0 && (
-            <details
-              className="other-patch-refs-box"
-              open={mainFiltered.length === 0 || sourceFilter !== 'all' || query.trim().length > 0}
-            >
-              <summary className="other-patch-refs-summary">
-                Tham khảo từ bản khác ({referenceOnlyFiltered.length} đội hình) — không tính phiếu ở bản {activePatch.shortLabel}
-              </summary>
-              <div className="comp-list" style={{ marginTop: 12 }}>
-                {referenceOnlyFiltered.map(({ card, eval: ev }) => (
-                  <CompCard
-                    key={card.id}
-                    card={card}
-                    ev={ev}
-                    sourceFilter={sourceFilter}
-                    snapshot={snapshot}
-                    fromPatch={fromPatch}
-                    toPatch={toPatch}
-                    activePatch={activePatch}
-                    activeSide={panelTab}
-                    mode={mode}
-                    isReference={true}
-                    champCmp={champCmp}
-                    compChanges={getCompChanges(card)}
-                    onSelectChampion={onSelectChampion}
-                    onOpenCompDetail={onOpenCompDetail}
-                  />
-                ))}
-              </div>
-            </details>
-          )}
-        </>
-      )}
+
         </>
       )}
     </div>
@@ -674,7 +468,6 @@ function CompCard({
   fromPatch,
   toPatch,
   activePatch,
-  activeSide,
   mode,
   isReference,
   champCmp,
@@ -689,22 +482,21 @@ function CompCard({
   fromPatch: PatchInfo;
   toPatch: PatchInfo;
   activePatch: PatchInfo;
-  activeSide: 'from' | 'to';
   mode: ComparisonMode;
   isReference: boolean;
   champCmp: ReturnType<typeof canCompareStats>;
   compChanges: BalanceChange[];
   onSelectChampion: (unitId: string) => void;
-  onOpenCompDetail: (compId: string, side: 'from' | 'to') => void;
+  onOpenCompDetail: (compId: string) => void;
 }) {
   const hasQuantitative = card.tacticsTools !== null || card.metaTft !== null;
-  const tierEv = getCardTierEvidence(card, sourceFilter, activePatch.id, ev);
+  const tierEv = getCardTierEvidence(card, sourceFilter, activePatch.id, ev, true);
+  const voteSource = isCombinedMode(sourceFilter) ? tierEv : getCardTierEvidence(card, 'all', activePatch.id, ev, true);
 
   const detailHref = buildHref('compDetail', {
     compId: card.detailCompId,
     fromPatchId: fromPatch.id,
     toPatchId: toPatch.id,
-    side: mode !== 'same' ? activeSide : null,
     defaultFrom: snapshot.meta.defaultFromPatch,
     defaultTo: snapshot.meta.defaultToPatch,
   });
@@ -763,12 +555,12 @@ function CompCard({
             <div className="comp-tags">
               {ev.rankedSourceCount >= 2 && (
                 <span className={statusBadgeClass(ev.status)}>
-                  {STATUS_LABELS[ev.status]} · {ev.rankedSourceCount}/3 phiếu ({activePatch.shortLabel})
+                  {STATUS_LABELS[ev.status]} · {ev.rankedSourceCount}/3 phiếu
                 </span>
               )}
               {ev.rankedSourceCount === 1 && !isReference && (
                 <span className="badge badge-info" title={tierEv.tooltip}>
-                  1/3 · {tierEv.sourceLabel}
+                  1/3 · {voteSource.sourceLabel}
                 </span>
               )}
               {isCombinedMode(sourceFilter) && tierEv.rangeLabel && (
@@ -799,7 +591,7 @@ function CompCard({
               {tierEv.isSituational && <span className="badge badge-purple">Tình huống / Điều kiện riêng</span>}
               {!isReference && ev.rankedSourceCount === 0 && !ev.hasSituationalAcademy && (
                 <span className="badge">
-                  {card.tacticsTools?.patchId === activePatch.id ? 'Chưa xếp hạng · Số liệu Tactics.Tools' : 'Chưa xếp hạng'}
+                  {matchesCompPatch(card.tacticsTools?.patchId, activePatch.id, true) ? 'Chưa xếp hạng · Số liệu Tactics.Tools' : 'Chưa xếp hạng'}
                 </span>
               )}
               <span className="badge">{card.playstyle}</span>
@@ -818,7 +610,7 @@ function CompCard({
                 onClick={(e) => {
                   if (!isPlainLeftClick(e)) return;
                   e.preventDefault();
-                  onOpenCompDetail(card.detailCompId, activeSide);
+                  onOpenCompDetail(card.detailCompId);
                 }}
               >
                 <LayoutGrid size={12} aria-hidden="true" />
@@ -882,7 +674,7 @@ function CompCard({
       {showSourcesStrip && (
         <div className="comp-sources-strip" aria-label="Đối chiếu 3 nguồn xếp hạng và số liệu">
           <div className="comp-sources-chips">
-            {card.tftAcademy && card.tftAcademy.patchId === activePatch.id && (
+            {card.tftAcademy && matchesCompPatch(card.tftAcademy.patchId, activePatch.id, true) && (
               <a
                 href={card.tftAcademy.sourceUrl}
                 target="_blank"
@@ -900,7 +692,7 @@ function CompCard({
                 <ExternalLink size={10} aria-hidden="true" />
               </a>
             )}
-            {card.tftFlex && card.tftFlex.patchId === activePatch.id && (
+            {card.tftFlex && matchesCompPatch(card.tftFlex.patchId, activePatch.id, true) && (
               <a
                 href={card.tftFlex.sourceUrl}
                 target="_blank"
@@ -916,7 +708,7 @@ function CompCard({
                 <ExternalLink size={10} aria-hidden="true" />
               </a>
             )}
-            {card.metaTft && card.metaTft.patchId === activePatch.id && (
+            {card.metaTft && matchesCompPatch(card.metaTft.patchId, activePatch.id, true) && (
               <a
                 href={card.metaTft.sourceUrl}
                 target="_blank"
@@ -932,7 +724,7 @@ function CompCard({
                 <ExternalLink size={10} aria-hidden="true" />
               </a>
             )}
-            {card.tacticsTools && card.tacticsTools.patchId === activePatch.id && (
+            {card.tacticsTools && matchesCompPatch(card.tacticsTools.patchId, activePatch.id, true) && (
               <a
                 href={card.tacticsTools.sourceUrl}
                 target="_blank"

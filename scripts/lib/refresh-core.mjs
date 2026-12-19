@@ -1141,7 +1141,6 @@ export function applyMetaTftUpdate(prevCurated, liveEntries, livePatchId, captur
 
 /**
  * Verified non-placeholder PNG icon references for Set 19 assets missing from Riot Data Dragon 16.24.1.
- * All 5 URLs empirically verified HTTP 200 image/png (21 KB – 75 KB) on cdn.metatft.com.
  */
 export const VERIFIED_SPECIAL_ITEM_ICONS = {
   DA_Manager19_Emblem: 'https://cdn.metatft.com/file/metatft/items/da_manager19_emblem.png',
@@ -1149,9 +1148,9 @@ export const VERIFIED_SPECIAL_ITEM_ICONS = {
 };
 
 export const VERIFIED_BOARD_OBJECT_ICONS = {
-  TFT19_Demonvision_InfernalIdol: 'https://cdn.metatft.com/file/metatft/champions/tft19_demonvision_infernalidol.png',
-  TFT19_Maracas: 'https://cdn.metatft.com/file/metatft/champions/tft19_maracas.png',
-  TFT19_Ukelele: 'https://cdn.metatft.com/file/metatft/champions/tft19_ukelele.png',
+  TFT19_Demonvision_InfernalIdol: 'https://assets.tftacademy.com/champions/champion_icons/TFT19_Demonvision_InfernalIdol.webp',
+  TFT19_Maracas: 'https://assets.tftacademy.com/champions/champion_icons/TFT19_Maracas.webp',
+  TFT19_Ukelele: 'https://assets.tftacademy.com/champions/champion_icons/TFT19_Ukelele.webp',
 };
 
 /**

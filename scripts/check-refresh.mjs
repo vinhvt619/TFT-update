@@ -340,7 +340,7 @@ async function runAsyncLifecycleTests() {
   }
   for (const id of ['TFT19_Demonvision_InfernalIdol', 'TFT19_Maracas', 'TFT19_Ukelele']) {
     const obj = snapshot.dictionaries.boardObjects?.[id];
-    assert(`special boardObject icon present for ${id}`, Boolean(obj?.iconUrl && /^https:\/\/cdn\.metatft\.com\/.*\.png$/.test(obj.iconUrl)), true);
+    assert(`special boardObject icon present for ${id}`, obj?.iconUrl, `https://assets.tftacademy.com/champions/champion_icons/${id}.webp`);
   }
 
   // Verify TFT Flex detail parser on a realistic mock with 3-star, >3 option items, traits, and variants

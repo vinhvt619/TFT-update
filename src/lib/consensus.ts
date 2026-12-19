@@ -95,6 +95,7 @@ export interface HeldSourceReference {
   date: string;
   sourceUrl: string;
   reason: string;
+  patchChanged?: boolean;
 }
 
 export interface OtherPatchSourceRef {
@@ -109,6 +110,7 @@ export interface OtherPatchSourceRef {
 }
 
 export interface SourceBoardSnapshot {
+  metaStats?: CompEntry['metaStats'];
   source: CompSourceKey;
   compId: string;
   patchId: string;
@@ -415,6 +417,7 @@ function reconcileFlexAgainstLive(
         date: fx.updatedAt,
         sourceUrl: fx.sourceUrl,
         reason: `Cần đối chiếu lại — TFT Flex đã chuyển từ bản ${fx.patchId} sang ${live.patchId}.`,
+        patchChanged: true,
       },
     };
   }
@@ -513,6 +516,7 @@ function reconcileMetaTftAgainstLive(
         date: mt.capturedAt,
         sourceUrl: mt.sourceUrl,
         reason,
+        patchChanged: Boolean(anySameTitle && anySameTitle.patchId !== mt.patchId),
       },
     };
   }
@@ -558,6 +562,7 @@ function makeSourceBoardSnapshot(
     itemBasis: entry.itemBasis ?? fallbackBasis,
     sourceUrl: entry.sourceUrl,
     updatedAt: entry.updatedAt ?? null,
+    metaStats: entry.metaStats,
   };
 }
 
@@ -911,20 +916,96 @@ function chooseBestBoardSnapshot(
   return [...pool].sort((a, b) => score(b) - score(a) || b.board.length - a.board.length)[0] ?? null;
 }
 
+// Catalogue-wide matching supplements the verified links. An exact, unconditional
+// roster and a shared itemized core are required, and every source must be unique.
+function currentMatchKey(card: UnifiedComp, targetPatchId: string): string | null {
+  if (card.isSituational || card.tftAcademy?.tier === 'X' || card.hasEmblem || card.heldReferences.some((ref) => !ref.patchChanged)) return null;
+  const boards = Object.values(card.sourceBoards).filter((b) => b.source !== 'tactics_tools');
+  const signatures = boards.map((entry) => {
+    if (!matchesCompPatch(entry.patchId, targetPatchId, true) || entry.hasEmblem ||
+        entry.board.some((u) => u.items.some((id) => /emblem/i.test(id))) ||
+        /\b(hero|anh hung|emblem|circlet|scroll)\b/i.test(entry.name.normalize('NFD').replace(/\p{M}/gu, ''))) return null;
+    const units = [...new Set(entry.board.map((u) => u.unitId).filter((id) => !id.startsWith('TFT19_')))];
+    return units.length >= 6 ? units.sort().join('|') : null;
+  });
+  return signatures[0] && signatures.every((signature) => signature === signatures[0]) ? signatures[0] : null;
+}
+
+function sharesItemizedCore(a: UnifiedComp, b: UnifiedComp): boolean {
+  const core = (card: UnifiedComp) => card.board.filter((u) => u.isCarry || u.items.length >= 2).map((u) => u.unitId);
+  const other = new Set(core(b));
+  return core(a).some((id) => other.has(id));
+}
+
+function rejectsMatch(card: UnifiedComp, other: UnifiedComp): boolean {
+  const names = Object.values(other.sourceBoards).map((board) => normKey(board.name));
+  return card.rejectedVariants.some((variant) => names.includes(normKey(variant.name)));
+}
+
+function joinCurrentCards(cards: UnifiedComp[], targetPatchId: string): UnifiedComp[] {
+  const groups = new Map<string, UnifiedComp[]>();
+  for (const card of cards) {
+    const key = currentMatchKey(card, targetPatchId);
+    if (key) groups.set(key, [...(groups.get(key) ?? []), card]);
+  }
+  const merged = new Map<string, UnifiedComp>();
+  const consumed = new Set<string>();
+  for (const group of groups.values()) {
+    if (group.length < 2 || !group.every((card, i) => group.slice(i + 1).every((other) =>
+      sharesItemizedCore(card, other) && !rejectsMatch(card, other) && !rejectsMatch(other, card),
+    ))) continue;
+    const providers = group.flatMap((card) => Object.keys(card.sourceBoards));
+    if (new Set(providers).size !== providers.length) continue;
+    const [base, ...rest] = group;
+    const count = group.reduce((sum, card) => sum + card.votingSourceCount, 0);
+    merged.set(base.id, {
+      ...base,
+      tftAcademy: group.find((card) => card.tftAcademy)?.tftAcademy ?? null,
+      tftFlex: group.find((card) => card.tftFlex)?.tftFlex ?? null,
+      metaTft: group.find((card) => card.metaTft)?.metaTft ?? null,
+      tacticsTools: group.find((card) => card.tacticsTools)?.tacticsTools ?? null,
+      sourceBoards: Object.assign({}, ...group.map((card) => card.sourceBoards)),
+      providerCompIds: group.flatMap((card) => card.providerCompIds),
+      searchAliases: [...base.searchAliases, ...rest.flatMap((card) => [card.name, ...card.searchAliases])],
+      rejectedVariants: group.flatMap((card) => card.rejectedVariants),
+      heldReferences: group.flatMap((card) => card.heldReferences).filter((ref) =>
+        !ref.patchChanged || !providers.includes(ref.source === 'TFT Flex' ? 'tftflex' : 'metatft'),
+      ),
+      votingSourceCount: count,
+      sourcesCount: count,
+      totalSourceCount: providers.length,
+    });
+    for (const card of rest) consumed.add(card.id);
+  }
+  return cards.filter((card) => !consumed.has(card.id)).map((card) => merged.get(card.id) ?? card);
+}
+
+export function buildCurrentComps(snapshot: TftSnapshot, enrichments: CompEnrichment[], targetPatchId: string): UnifiedComp[] {
+  return joinCurrentCards(buildUnifiedComps(snapshot, enrichments), targetPatchId)
+    .map((card) => resolveCardForPatch(card, targetPatchId, true));
+}
+
 /**
  * Shared patch-scoped board/gear resolver used identically by BOTH CompsView list and CompDetailView detail.
  * Guarantees that when viewing e.g. 19.2, Ahri Yuumi displays the REAL 8-unit TFT Flex 19.2 board (no Smeech)
  * and real Flex items, whereas 19.2b displays the 9-unit TFTAcademy 19.2b board with Smeech & exact coords.
  */
-export function resolveCardForPatch(card: UnifiedComp, targetPatchId: string): UnifiedComp {
+export function matchesCompPatch(sourcePatch: string | undefined, targetPatch: string, includeHotfixes = false): boolean {
+  if (!sourcePatch) return false;
+  return includeHotfixes
+    ? sourcePatch.replace(/[a-z]$/i, '') === targetPatch.replace(/[a-z]$/i, '')
+    : sourcePatch === targetPatch;
+}
+
+export function resolveCardForPatch(card: UnifiedComp, targetPatchId: string, includeHotfixes = false): UnifiedComp {
   const allBoards = Object.values(card.sourceBoards ?? {}).filter((x): x is SourceBoardSnapshot => Boolean(x));
   if (allBoards.length === 0) return card;
 
-  const exactBoards = allBoards.filter((sb) => sb.patchId === targetPatchId);
+  const exactBoards = allBoards.filter((sb) => matchesCompPatch(sb.patchId, targetPatchId, includeHotfixes));
   const chosen = chooseBestBoardSnapshot(exactBoards) ?? chooseBestBoardSnapshot(allBoards);
   if (!chosen) return card;
 
-  const ttExact = card.tacticsTools && card.tacticsTools.patchId === targetPatchId ? card.tacticsTools.carries : [];
+  const ttExact = card.tacticsTools && matchesCompPatch(card.tacticsTools.patchId, targetPatchId, includeHotfixes) ? card.tacticsTools.carries : [];
   const nextVariants = exactBoards.some((sb) => sb.source === 'tftflex')
     ? (exactBoards.find((sb) => sb.source === 'tftflex')?.variants ?? [])
     : chosen.variants;
@@ -1024,14 +1105,27 @@ export function resolveCompDetailForPatch(
   targetPatchId: string,
 ): ResolvedCompDetail | null {
   const cards = buildUnifiedCompsForPatch(snapshot, enrichments, targetPatchId);
+  return resolveCompDetail(cards, compId, targetPatchId, false);
+}
+
+export function resolveCurrentCompDetail(
+  snapshot: TftSnapshot,
+  enrichments: CompEnrichment[],
+  compId: string,
+  targetPatchId: string,
+): ResolvedCompDetail | null {
+  return resolveCompDetail(buildCurrentComps(snapshot, enrichments, targetPatchId), compId, targetPatchId, true);
+}
+
+function resolveCompDetail(cards: UnifiedComp[], compId: string, targetPatchId: string, includeHotfixes: boolean): ResolvedCompDetail | null {
   const card =
     cards.find((c) => c.id === compId || c.detailCompId === compId) ??
     cards.find((c) => c.providerCompIds.includes(compId)) ??
     null;
   if (!card) return null;
 
-  const ev = evaluateUnifiedConsensus(card, targetPatchId);
-  const tierEv = getCardTierEvidence(card, 'all', targetPatchId, ev);
+  const ev = evaluateUnifiedConsensus(card, targetPatchId, includeHotfixes);
+  const tierEv = getCardTierEvidence(card, 'all', targetPatchId, ev, includeHotfixes);
   const activeBoardMeta = card.sourceBoards[card.boardSource];
 
   const displayComp: CompEntry = {
@@ -1043,9 +1137,7 @@ export function resolveCompDetailForPatch(
     rankScope:
       card.boardSource === 'metatft' || card.boardSource === 'tactics_tools' ? 'Kim Cương+' : 'Biên tập',
     queue: card.boardSource === 'metatft' || card.boardSource === 'tactics_tools' ? 1100 : null,
-    name: activeBoardMeta?.name && card.boardSource !== 'tftacademy' && card.boardPatchId === targetPatchId
-      ? card.name
-      : card.name,
+    name: card.name,
     tier: (tierEv.aggregateTier ?? tierEv.lowTier ?? 'unranked') as CompEntry['tier'],
     tierSource: card.boardSource === 'tactics_tools' ? 'derived_stats' : 'editorial',
     playstyle: card.playstyle,
@@ -1059,14 +1151,7 @@ export function resolveCompDetailForPatch(
           winRate: card.tacticsTools.winRate,
         }
       : null,
-    metaStats: card.metaTft && card.metaTft.patchId === card.boardPatchId
-      ? {
-          avgPlace: card.metaTft.avgPlace,
-          pickRate: card.metaTft.pickRate,
-          winRate: card.metaTft.winRate,
-          top4Rate: 0,
-        }
-      : null,
+    metaStats: card.sourceBoards.metatft?.metaStats ?? null,
     traits: card.traits,
     board: card.board,
     carries: card.carries,
@@ -1107,28 +1192,28 @@ export interface CardTierEvidence {
   tooltip: string;
 }
 
-function getVoteBreakdownText(card: UnifiedComp, targetPatchId?: string): string {
+function getVoteBreakdownText(card: UnifiedComp, targetPatchId?: string, includeHotfixes = false): string {
   const parts: string[] = [];
-  if (card.tftAcademy && (!targetPatchId || card.tftAcademy.patchId === targetPatchId)) {
+  if (card.tftAcademy && (!targetPatchId || matchesCompPatch(card.tftAcademy.patchId, targetPatchId, includeHotfixes))) {
     parts.push(`TFTAcademy ${card.tftAcademy.tier === 'unranked' ? '—' : card.tftAcademy.tier} (${card.tftAcademy.patchId})`);
   }
-  if (card.tftFlex && (!targetPatchId || card.tftFlex.patchId === targetPatchId)) {
+  if (card.tftFlex && (!targetPatchId || matchesCompPatch(card.tftFlex.patchId, targetPatchId, includeHotfixes))) {
     parts.push(`TFT Flex ${card.tftFlex.tier} (${card.tftFlex.patchId})`);
   }
-  if (card.metaTft && (!targetPatchId || card.metaTft.patchId === targetPatchId)) {
+  if (card.metaTft && (!targetPatchId || matchesCompPatch(card.metaTft.patchId, targetPatchId, includeHotfixes))) {
     parts.push(`MetaTFT ${card.metaTft.tier} (${card.metaTft.patchId})`);
   }
   return parts.join(' · ');
 }
 
-function getExactSingleVoteSourceLabel(card: UnifiedComp, targetPatchId: string): string | null {
-  if (card.tftAcademy && card.tftAcademy.patchId === targetPatchId && card.tftAcademy.isRanked) {
+function getExactSingleVoteSourceLabel(card: UnifiedComp, targetPatchId: string, includeHotfixes = false): string | null {
+  if (card.tftAcademy && matchesCompPatch(card.tftAcademy.patchId, targetPatchId, includeHotfixes) && card.tftAcademy.isRanked) {
     return `TFTAcademy (${card.tftAcademy.patchId})`;
   }
-  if (card.tftFlex && card.tftFlex.patchId === targetPatchId) {
+  if (card.tftFlex && matchesCompPatch(card.tftFlex.patchId, targetPatchId, includeHotfixes)) {
     return `TFT Flex (${card.tftFlex.patchId})`;
   }
-  if (card.metaTft && card.metaTft.patchId === targetPatchId) {
+  if (card.metaTft && matchesCompPatch(card.metaTft.patchId, targetPatchId, includeHotfixes)) {
     return `MetaTFT (${card.metaTft.patchId})`;
   }
   return null;
@@ -1150,9 +1235,10 @@ export function getCardTierEvidence(
   sourceFilter: 'all' | 'multi' | CompSourceKey = 'all',
   targetPatchId = '19.2b',
   precomputedEval?: ConsensusEvaluation,
+  includeHotfixes = false,
 ): CardTierEvidence {
   if (sourceFilter === 'tactics_tools') {
-    const isRef = Boolean(card.tacticsTools && card.tacticsTools.patchId !== targetPatchId);
+    const isRef = Boolean(card.tacticsTools && !matchesCompPatch(card.tacticsTools.patchId, targetPatchId, includeHotfixes));
     return {
       label: '—',
       subLabel: isRef ? `TK ${card.tacticsTools?.patchId}` : 'Số liệu',
@@ -1174,7 +1260,7 @@ export function getCardTierEvidence(
     const t = card.tftAcademy.tier;
     const isSit = t === 'X';
     const ordered = toOrderedTier(t);
-    const isRef = card.tftAcademy.patchId !== targetPatchId;
+    const isRef = !matchesCompPatch(card.tftAcademy.patchId, targetPatchId, includeHotfixes);
     return {
       label: t === 'unranked' ? '—' : t,
       subLabel: isRef ? `TK ${card.tftAcademy.patchId}` : null,
@@ -1194,7 +1280,7 @@ export function getCardTierEvidence(
   }
   if (sourceFilter === 'tftflex' && card.tftFlex) {
     const t = card.tftFlex.tier;
-    const isRef = card.tftFlex.patchId !== targetPatchId;
+    const isRef = !matchesCompPatch(card.tftFlex.patchId, targetPatchId, includeHotfixes);
     return {
       label: t,
       subLabel: isRef ? `TK ${card.tftFlex.patchId}` : null,
@@ -1212,7 +1298,7 @@ export function getCardTierEvidence(
   }
   if (sourceFilter === 'metatft' && card.metaTft) {
     const t = card.metaTft.tier;
-    const isRef = card.metaTft.patchId !== targetPatchId;
+    const isRef = !matchesCompPatch(card.metaTft.patchId, targetPatchId, includeHotfixes);
     return {
       label: t,
       subLabel: isRef ? `TK ${card.metaTft.patchId}` : null,
@@ -1230,7 +1316,7 @@ export function getCardTierEvidence(
   }
 
   // Combined view ('all' / 'multi'): strictly derived from EXACT-PATCH voting sources only
-  const ev = precomputedEval ?? evaluateUnifiedConsensus(card, targetPatchId);
+  const ev = precomputedEval ?? evaluateUnifiedConsensus(card, targetPatchId, includeHotfixes);
   const isRefOnly = ev.status === 'reference_only';
   const refPatchList = [...new Set(ev.otherPatchRefs.map((r) => r.patchId))].join('/');
   const refSuffix = isRefOnly
@@ -1240,11 +1326,11 @@ export function getCardTierEvidence(
       : '';
   const sitFlag = Boolean(ev.hasSituationalAcademy || (card.isSituational && ev.hasExactPatchEvidence));
   const xSuffix = ev.hasSituationalAcademy ? ` · TFTAcademy (${targetPatchId}) xếp X (tình huống, không tính phiếu)` : '';
-  const breakdown = getVoteBreakdownText(card, targetPatchId);
+  const breakdown = getVoteBreakdownText(card, targetPatchId, includeHotfixes);
 
   if (ev.rankedSourceCount === 0 || !ev.aggregateTier || !ev.lowestTier || !ev.highestTier) {
     const hasExactX = ev.hasSituationalAcademy;
-    const hasExactTt = card.tacticsTools?.patchId === targetPatchId;
+    const hasExactTt = matchesCompPatch(card.tacticsTools?.patchId, targetPatchId, includeHotfixes);
     return {
       label: hasExactX ? 'X' : '—',
       subLabel: isRefOnly && refPatchList ? `TK ${refPatchList}` : null,
@@ -1275,14 +1361,14 @@ export function getCardTierEvidence(
 
   const ruleText =
     ev.aggregateRule === 'median_3'
-      ? `trung vị 3/3 nguồn bản ${targetPatchId}`
+      ? `trung vị 3/3 nguồn${includeHotfixes ? "" : " bản " + targetPatchId}`
       : ev.aggregateRule === 'lower_2'
-        ? `mức thấp hơn trong 2/3 nguồn bản ${targetPatchId}`
-        : getExactSingleVoteSourceLabel(card, targetPatchId) ?? `1/3 nguồn bản ${targetPatchId}`;
-  const singleSourceName = ev.rankedSourceCount === 1 ? getExactSingleVoteSourceLabel(card, targetPatchId) : null;
+        ? `mức thấp hơn trong 2/3 nguồn${includeHotfixes ? "" : " bản " + targetPatchId}`
+        : getExactSingleVoteSourceLabel(card, targetPatchId, includeHotfixes) ?? `1/3 nguồn${includeHotfixes ? "" : " bản " + targetPatchId}`;
+  const singleSourceName = ev.rankedSourceCount === 1 ? getExactSingleVoteSourceLabel(card, targetPatchId, includeHotfixes) : null;
   const isRange = ev.lowestTier !== ev.highestTier;
   const rangeLabel = isRange ? `${ev.lowestTier}–${ev.highestTier}` : null;
-  const tooltip = `Hạng bản ${targetPatchId}: ${ev.aggregateTier} (${ruleText}${rangeLabel ? ` · khoảng ${rangeLabel}` : ''}) — ${breakdown}${xSuffix}${refSuffix}`;
+  const tooltip = `${includeHotfixes ? 'Hạng tổng hợp' : 'Hạng bản ' + targetPatchId}: ${ev.aggregateTier} (${ruleText}${rangeLabel ? ` · khoảng ${rangeLabel}` : ''}) — ${breakdown}${xSuffix}${refSuffix}`;
 
   return {
     label: ev.aggregateTier,
@@ -1313,6 +1399,7 @@ export function cardMatchesTierFilter(
   sourceFilter: 'all' | 'multi' | CompSourceKey,
   targetPatchId = '19.2b',
   precomputedEval?: ConsensusEvaluation,
+  includeHotfixes = false,
 ): boolean {
   if (tierFilter === 'all') return true;
   if (sourceFilter === 'tactics_tools') return tierFilter === 'unranked';
@@ -1320,12 +1407,12 @@ export function cardMatchesTierFilter(
   if (sourceFilter === 'tftflex') return card.tftFlex?.tier === tierFilter;
   if (sourceFilter === 'metatft') return card.metaTft?.tier === tierFilter;
 
-  const ev = precomputedEval ?? evaluateUnifiedConsensus(card, targetPatchId);
+  const ev = precomputedEval ?? evaluateUnifiedConsensus(card, targetPatchId, includeHotfixes);
   if (tierFilter === 'X') {
-    return card.tftAcademy?.patchId === targetPatchId && card.tftAcademy?.tier === 'X';
+    return matchesCompPatch(card.tftAcademy?.patchId, targetPatchId, includeHotfixes) && card.tftAcademy?.tier === 'X';
   }
   if (tierFilter === 'unranked') {
-    return ev.rankedSourceCount === 0 && !(card.tftAcademy?.patchId === targetPatchId && card.tftAcademy?.tier === 'X');
+    return ev.rankedSourceCount === 0 && !(matchesCompPatch(card.tftAcademy?.patchId, targetPatchId, includeHotfixes) && card.tftAcademy?.tier === 'X');
   }
   return ev.aggregateTier === tierFilter;
 }
@@ -1440,7 +1527,7 @@ function tierRangeText(low: SourceTier | null, high: SourceTier | null): string 
  * - 'strong' requires 3/3 matching targetPatchId, identical rankScope, clean window, spread <= 1, lowest >= B.
  * - Legacy target patches (outside 19.2 / 19.2b) return 'reference_only' with 0 comparable.
  */
-export function evaluateUnifiedConsensus(card: UnifiedComp, targetPatchId: string): ConsensusEvaluation {
+export function evaluateUnifiedConsensus(card: UnifiedComp, targetPatchId: string, includeHotfixes = false): ConsensusEvaluation {
   let observedSourceCount = 0;
   const votes: SourceVote[] = [];
   const otherPatchRefs: OtherPatchSourceRef[] = [];
@@ -1448,7 +1535,7 @@ export function evaluateUnifiedConsensus(card: UnifiedComp, targetPatchId: strin
   let hasSituationalAcademy = false;
 
   if (card.tftAcademy) {
-    if (card.tftAcademy.patchId === targetPatchId) {
+    if (matchesCompPatch(card.tftAcademy.patchId, targetPatchId, includeHotfixes)) {
       observedSourceCount++;
       if (!card.tftAcademy.isRanked) {
         hasSituationalAcademy = true;
@@ -1477,7 +1564,7 @@ export function evaluateUnifiedConsensus(card: UnifiedComp, targetPatchId: strin
     }
   }
   if (card.tftFlex) {
-    if (card.tftFlex.patchId === targetPatchId) {
+    if (matchesCompPatch(card.tftFlex.patchId, targetPatchId, includeHotfixes)) {
       observedSourceCount++;
       votes.push({
         source: 'tftflex',
@@ -1499,7 +1586,7 @@ export function evaluateUnifiedConsensus(card: UnifiedComp, targetPatchId: strin
     }
   }
   if (card.metaTft) {
-    if (card.metaTft.patchId === targetPatchId) {
+    if (matchesCompPatch(card.metaTft.patchId, targetPatchId, includeHotfixes)) {
       observedSourceCount++;
       votes.push({
         source: 'metatft',
@@ -1521,7 +1608,7 @@ export function evaluateUnifiedConsensus(card: UnifiedComp, targetPatchId: strin
       });
     }
   }
-  if (card.tacticsTools && card.tacticsTools.patchId !== targetPatchId) {
+  if (card.tacticsTools && !matchesCompPatch(card.tacticsTools.patchId, targetPatchId, includeHotfixes)) {
     otherPatchRefs.push({
       source: 'tactics_tools',
       label: 'Tactics.Tools (số liệu)',
@@ -1534,7 +1621,7 @@ export function evaluateUnifiedConsensus(card: UnifiedComp, targetPatchId: strin
     });
   }
 
-  const hasExactPatchEvidence = observedSourceCount > 0 || card.tacticsTools?.patchId === targetPatchId;
+  const hasExactPatchEvidence = observedSourceCount > 0 || matchesCompPatch(card.tacticsTools?.patchId, targetPatchId, includeHotfixes);
   const rankedSourceCount = votes.length;
   const bestGroup = largestSameScopeGroup(votes, targetPatchId);
   const comparableSourceCount = bestGroup.length;
@@ -1575,6 +1662,7 @@ export function evaluateUnifiedConsensus(card: UnifiedComp, targetPatchId: strin
     otherPatchRefs.length > 0
       ? ` Tham khảo bản khác (không tính phiếu): ${otherPatchRefs.map((r) => `${r.label} ${r.patchId}`).join(', ')}.`
       : '';
+  const voteContext = includeHotfixes ? '' : ` bản ${targetPatchId}`;
 
   if (isLegacyPatchId(targetPatchId) || (!hasExactPatchEvidence && otherPatchRefs.length > 0)) {
     const patches = [...new Set(otherPatchRefs.map((r) => r.patchId))].join('/');
@@ -1611,7 +1699,7 @@ export function evaluateUnifiedConsensus(card: UnifiedComp, targetPatchId: strin
       lowestTier: null,
       medianValue: -1,
       hasSituationalAcademy: false,
-      reason: (card.tacticsTools?.patchId === targetPatchId
+      reason: (matchesCompPatch(card.tacticsTools?.patchId, targetPatchId, includeHotfixes)
         ? `Chưa có phiếu hạng ở bản ${targetPatchId} — chỉ hiển thị số liệu Tactics.Tools.`
         : `Chưa có phiếu hạng ở bản ${targetPatchId}.`) + refNote,
     };
@@ -1751,7 +1839,7 @@ export function evaluateUnifiedConsensus(card: UnifiedComp, targetPatchId: strin
       lowestTier,
       medianValue,
       hasSituationalAcademy,
-      reason: `${academyNote}${groupDetail}${rankedSourceCount}/3 phiếu bản ${targetPatchId} cùng hướng ${tierRangeText(lowestTier, highestTier)}, khác cửa sổ / phương pháp.${refNote}`,
+      reason: `${academyNote}${groupDetail}${rankedSourceCount}/3 phiếu${voteContext} cùng hướng ${tierRangeText(lowestTier, highestTier)}, khác cửa sổ / phương pháp.${refNote}`,
     };
   }
 
@@ -1769,6 +1857,6 @@ export function evaluateUnifiedConsensus(card: UnifiedComp, targetPatchId: strin
     lowestTier,
     medianValue,
     hasSituationalAcademy,
-    reason: `${academyNote}Khớp ${rankedSourceCount}/3 phiếu bản ${targetPatchId} (${tierRangeText(lowestTier, highestTier)}, cùng phạm vi: ${comparableSourceCount}).${refNote}`,
+    reason: `${academyNote}Khớp ${rankedSourceCount}/3 phiếu${voteContext} (${tierRangeText(lowestTier, highestTier)}, cùng phạm vi: ${comparableSourceCount}).${refNote}`,
   };
 }

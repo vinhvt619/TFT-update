@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import {
+  buildCurrentComps,
   buildUnifiedComps,
   buildUnifiedCompsForPatch,
   cardMatchesTierFilter,
@@ -9,7 +10,9 @@ import {
   hasExactPatchSnapshot,
   MIN_FULL_BOARD_UNITS,
   resolveCompDetailForPatch,
+  resolveCurrentCompDetail,
 } from '../src/lib/consensus.ts';
+import { areAdjacent, buildBoardLayout } from '../src/lib/boardLayout.ts';
 import { getAllSelectablePatches, getLatestVerifiedCompPatchPair } from '../src/lib/compare.ts';
 import { updateCompsArchive } from './lib/refresh-core.mjs';
 
@@ -135,9 +138,9 @@ if ((snapshot.comps.tftFlex || []).length > 0) {
     assert(`live: variant ${slug} hasExactBoard=false`, standalone?.hasExactBoard, false);
   }
   assert(
-    'live: standalone Flex rows surfaced beyond original 9 curated matches',
-    liveCards.filter((c) => c.boardSource === 'tftflex').length >= 20,
-    true,
+    'live: each public Flex row survives matching',
+    liveCards.filter((c) => c.tftFlex !== null).length,
+    snapshot.comps.tftFlex.filter((c) => c.isPublic !== false).length,
   );
 }
 
@@ -472,6 +475,57 @@ if ((snapshot.comps.metaTft || []).length >= 20) {
     2,
   );
 }
+
+const catalogPatch = getLatestVerifiedCompPatchPair(snapshot).toPatchId;
+const catalogCards = buildCurrentComps(snapshot, curated.enrichments, catalogPatch);
+const providerIds = catalogCards.flatMap((card) => card.providerCompIds);
+assert('current catalog represents each provider row in only one family', new Set(providerIds).size, providerIds.length);
+const missingProviders = [...snapshot.comps.tftAcademy, ...snapshot.comps.tftFlex, ...snapshot.comps.metaTft]
+  .filter((entry) => entry.isPublic !== false && !providerIds.includes(entry.id));
+assert('current catalog retains all active public provider rows', missingProviders.map((entry) => entry.id).join(', '), '');
+const hotfixFixture = catalogCards.find((card) => card.tftAcademy?.isRanked && card.tftFlex && card.metaTft);
+if (hotfixFixture) {
+  const card = structuredClone(hotfixFixture);
+  card.tftAcademy.patchId = card.metaTft.patchId = '19.2b';
+  card.tftFlex.patchId = '19.2';
+  assert('Academy, MetaTFT and Flex hotfix labels can all contribute', evaluateUnifiedConsensus(card, '19.2b', true).rankedSourceCount, 3);
+  assert('older major source votes excluded', evaluateUnifiedConsensus(card, '19.3', true).rankedSourceCount, 0);
+}
+for (const card of catalogCards.filter((c) => c.hasExactBoard && c.providerCompIds.some((id) => id.startsWith('tftflex-')))) {
+  const fromFlex = resolveCurrentCompDetail(snapshot, curated.enrichments, card.providerCompIds.find((id) => id.startsWith('tftflex-')), catalogPatch);
+  assert(`provider alias resolves to the family with exact coordinates for ${card.id}`, fromFlex?.card.id, card.id);
+  assert(`family keeps real coordinates for ${card.id}`, buildBoardLayout(fromFlex.displayComp).exact, true);
+}
+
+const beachPopBoard = (ids, coords = false) => ({
+  board: ids.map((unitId, i) => ({
+    unitId, boardIndex: coords ? i : null, stars: 0, isCarry: unitId === 'DA_Ashe19', items: [],
+  })),
+  carries: [],
+});
+const isInstrument = (position) => /^TFT19_(Maracas|Ukelele)$/.test(position.unit.unitId);
+const popThree = buildBoardLayout(beachPopBoard(['DA_Taric19', 'DA_Zoe19', 'DA_Ashe19', 'DA_Draven19', 'DA_Garen19']));
+assert('three Beach Pop adds one instrument', popThree.placed.filter(isInstrument).length, 1);
+assert('suggested instrument is adjacent to Beach Pop carry', areAdjacent(
+  popThree.placed.find(isInstrument), popThree.placed.find((p) => p.unit.unitId === 'DA_Ashe19'),
+), true);
+assert('ranged Draven is placed on back row', popThree.placed.find((p) => p.unit.unitId === 'DA_Draven19').row, 3);
+assert('Garen tank starts in front', popThree.placed.find((p) => p.unit.unitId === 'DA_Garen19').row, 0);
+const popFive = buildBoardLayout(beachPopBoard([
+  'DA_Taric19', 'DA_Zoe19', 'DA_Ashe19', 'DA_Graves19', 'DA_Zac19', 'TFT19_Ukelele',
+], true));
+assert('five Beach Pop fills missing instrument only', popFive.placed.filter(isInstrument).length, 2);
+assert('existing exact instrument coordinate is preserved', popFive.placed.find((p) => p.unit.unitId === 'TFT19_Ukelele').col, 5);
+assert('only the added instrument receives a suggestion marker', popFive.placed.filter((p) => p.suggestedObject).length, 1);
+const belowThree = beachPopBoard(['DA_Taric19', 'DA_Ashe19', 'DA_Draven19', 'DA_Garen19', 'DA_Nasus19']);
+belowThree.board[2].items = ['DA_Oceansong19_Emblem'];
+belowThree.board[2].itemsAreOptions = true;
+assert('optional emblem grants no instrument', buildBoardLayout(belowThree).placed.filter(isInstrument).length, 0);
+belowThree.board[2].itemsAreOptions = false;
+assert('equipped emblem counts for Beach Pop', buildBoardLayout(belowThree).placed.filter(isInstrument).length, 1);
+const rock = buildBoardLayout(beachPopBoard(['DA_Pyke19', 'DA_Vayne19', 'DA_Camille19', 'DA_Draven19', 'DA_Garen19']));
+assert('three Rock adds the separate Infernal Idol', rock.placed.filter((p) => p.unit.unitId === 'TFT19_Demonvision_InfernalIdol').length, 1);
+assert('no repeated cells on suggested Rock board', new Set(rock.placed.map((p) => p.row * 7 + p.col)).size, rock.placed.length);
 
 if (failed > 0) {
   console.error(`\n${failed} consensus check(s) failed!`);
