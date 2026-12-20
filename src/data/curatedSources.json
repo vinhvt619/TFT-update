@@ -1,6 +1,6 @@
 {
   "meta": {
-    "consensusCapturedAt": "2026-12-20T01:03:47.786Z",
+    "consensusCapturedAt": "2026-12-20T02:21:33.122Z",
     "tftAcademy": {
       "name": "TFTAcademy",
       "url": "https://tftacademy.com/tierlist/comps",
@@ -19,7 +19,7 @@
       "url": "https://www.metatft.com/comps",
       "patch": "19.2b",
       "scope": "Kim Cương+ · Xếp hạng · 3 ngày gần nhất (40.392 đội hình)",
-      "capturedAt": "2026-12-20T01:03:47.786Z"
+      "capturedAt": "2026-12-20T02:21:33.122Z"
     }
   },
   "enrichments": [
@@ -44,13 +44,13 @@
         "tier": "A",
         "avgPlace": 4.38,
         "pickRate": 0.5,
-        "winRate": 17.7,
+        "winRate": 17.6,
         "playstyleLabel": "lvl 6",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T01:03:47.786Z",
+        "capturedAt": "2026-12-20T02:21:33.122Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "Khớp đúng 8/8 tướng (Jax bị giảm ở hotfix 19.2b)"
       },
@@ -172,15 +172,15 @@
       "metaTft": {
         "title": "Trickshot Draven",
         "tier": "A",
-        "avgPlace": 4.31,
+        "avgPlace": 4.3,
         "pickRate": 0.4,
-        "winRate": 16.7,
+        "winRate": 16.6,
         "playstyleLabel": "lvl 7",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T01:03:47.786Z",
+        "capturedAt": "2026-12-20T02:21:33.122Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "7 tướng cốt lõi khớp (không có Twisted Fate)"
       },
@@ -320,13 +320,13 @@
         "tier": "A",
         "avgPlace": 4.37,
         "pickRate": 0.17,
-        "winRate": 17,
+        "winRate": 17.1,
         "playstyleLabel": "Fast 9",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T01:03:47.786Z",
+        "capturedAt": "2026-12-20T02:21:33.122Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "8/8 tướng cốt lõi + Dr. Mundo ở cấp 9"
       },
@@ -605,7 +605,7 @@
       "metaTft": {
         "title": "Slayer Viego",
         "tier": "A",
-        "avgPlace": 4.48,
+        "avgPlace": 4.47,
         "pickRate": 0.08,
         "winRate": 11.2,
         "playstyleLabel": "lvl 7",
@@ -613,7 +613,7 @@
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T01:03:47.786Z",
+        "capturedAt": "2026-12-20T02:21:33.122Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Mosher19-DA_Viego19",
         "matchNote": "Khớp đúng 7/7 tướng cốt lõi (TFTAcademy thêm Garen ở cấp 8)"
       },
@@ -644,13 +644,13 @@
         "tier": "B",
         "avgPlace": 4.53,
         "pickRate": 0.14,
-        "winRate": 14.7,
+        "winRate": 14.8,
         "playstyleLabel": "lvl 7",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T01:03:47.786Z",
+        "capturedAt": "2026-12-20T02:21:33.122Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_TrueDamage19-DA_Senna19",
         "matchNote": "Khớp đúng 8/8 tướng (không Ấn)"
       },
@@ -679,7 +679,7 @@
       "metaTft": {
         "title": "Jazz Bard",
         "tier": "B",
-        "avgPlace": 4.53,
+        "avgPlace": 4.52,
         "pickRate": 0.07,
         "winRate": 12.1,
         "playstyleLabel": "lvl 7",
@@ -687,7 +687,7 @@
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T01:03:47.786Z",
+        "capturedAt": "2026-12-20T02:21:33.122Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Jazz19-DA_Bard19",
         "matchNote": "Khớp đúng 7/7 tướng (không Ấn)"
       },
@@ -755,13 +755,13 @@
         "tier": "C",
         "avgPlace": 4.84,
         "pickRate": 0.13,
-        "winRate": 14.9,
+        "winRate": 14.8,
         "playstyleLabel": "lvl 5",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T01:03:47.786Z",
+        "capturedAt": "2026-12-20T02:21:33.122Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_GlitterBomb19-DA_Kobuko19",
         "matchNote": "Khớp 7/8 tướng cốt lõi (không Ấn)"
       },
@@ -881,16 +881,16 @@
       "tftFlex": null,
       "metaTft": {
         "title": "Renegade Graves",
-        "tier": "C",
-        "avgPlace": 4.97,
+        "tier": "D",
+        "avgPlace": 5,
         "pickRate": 0.01,
-        "winRate": 6.8,
+        "winRate": 6.5,
         "playstyleLabel": "Fast 8",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T01:03:47.786Z",
+        "capturedAt": "2026-12-20T02:21:33.122Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Renegade19-DA_Graves19",
         "matchNote": "Cùng 8 tướng gồm Graves/Aurora/Zac. TFTAcademy thêm Vi ở cấp 9."
       }
@@ -937,15 +937,15 @@
       "metaTft": {
         "title": "Trickshot Vayne",
         "tier": "A",
-        "avgPlace": 4.43,
+        "avgPlace": 4.42,
         "pickRate": 0.13,
-        "winRate": 10.1,
+        "winRate": 10.2,
         "playstyleLabel": "Fast 8",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T01:03:47.786Z",
+        "capturedAt": "2026-12-20T02:21:33.122Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Vayne19",
         "matchNote": "Trùng đủ 9 tướng của TFTAcademy. So với TFT Flex, bàn này thêm Pyke."
       },
