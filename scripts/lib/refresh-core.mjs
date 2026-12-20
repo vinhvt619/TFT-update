@@ -3,6 +3,7 @@ export const SET19_PATCH_RE = /^19\.\d+[a-z]?$/;
 export const KNOWN_TT_PATCH_CODES = {
   16243: '19.1d',
   16250: '19.2',
+  16251: '19.2b',
 };
 
 export const UNIT_ID_ALIASES = {
@@ -595,9 +596,10 @@ export function transformTacticsTools({
     }));
 
     const compDates = (full.dateStats || []).map((d) => d[0]).sort();
-    const mayIncludeHotfix =
-      compDates.some((d) => d >= '2026-12-18') ||
-      currBucket.lastUpdated >= hotfix192bDateIso;
+    const mayIncludeHotfix = compsLabel === '19.2' && (
+      compDates.some((d) => d >= hotfix192bDateIso.slice(0, 10)) ||
+      currBucket.lastUpdated >= hotfix192bDateIso
+    );
 
     return {
       id: `tt-${full.code || idx}`,

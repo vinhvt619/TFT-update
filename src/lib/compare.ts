@@ -200,7 +200,7 @@ export function canCompareStats(
       sameScope: false,
       fromBucket,
       toBucket,
-      reason: `Bản ${toPatch.shortLabel} chưa có số liệu tách riêng${fromPatch.mayIncludeHotfix ? ` (mã 16250 của ${fromPatch.shortLabel} là số liệu tổng hợp 15–18/12, có thể đã gồm hotfix 18/12)` : ''} — chỉ hiển thị số liệu tham chiếu bản ${fromPatch.shortLabel} và ghi chú Riot, không tính Δ.`,
+      reason: `Bản ${toPatch.shortLabel} chưa có số liệu tách riêng${fromPatch.mayIncludeHotfix ? ` (mã ${fromBucket.providerPatchCode} của ${fromPatch.shortLabel} có thể đã gồm hotfix)` : ''} — chỉ hiển thị số liệu tham chiếu bản ${fromPatch.shortLabel} và ghi chú Riot, không tính Δ.`,
     };
   }
 

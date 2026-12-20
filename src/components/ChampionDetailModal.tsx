@@ -211,7 +211,7 @@ export function ChampionDetailModal({
               </div>
               {(fromPatch.mayIncludeHotfix || toPatch.mayIncludeHotfix) && (
                 <div style={{ fontSize: '0.74rem', color: 'var(--text-dim)', marginTop: 6 }}>
-                  Lưu ý: Mã số liệu <span className="mono">16250</span> (19.2) tổng hợp 15–18/12/2026 nên có thể bao gồm trận sau hotfix 19.2b (18/12).
+                  Mã số liệu <span className="mono">16250</span> của bản 19.2 có thể đã gồm trận sau hotfix 19.2b.
                 </div>
               )}
             </>

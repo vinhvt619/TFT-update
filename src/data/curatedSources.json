@@ -1,6 +1,6 @@
 {
   "meta": {
-    "consensusCapturedAt": "2026-12-20T02:21:33.122Z",
+    "consensusCapturedAt": "2026-12-20T02:24:24.003Z",
     "tftAcademy": {
       "name": "TFTAcademy",
       "url": "https://tftacademy.com/tierlist/comps",
@@ -19,7 +19,7 @@
       "url": "https://www.metatft.com/comps",
       "patch": "19.2b",
       "scope": "Kim Cương+ · Xếp hạng · 3 ngày gần nhất (40.392 đội hình)",
-      "capturedAt": "2026-12-20T02:21:33.122Z"
+      "capturedAt": "2026-12-20T02:24:24.003Z"
     }
   },
   "enrichments": [
@@ -44,13 +44,13 @@
         "tier": "A",
         "avgPlace": 4.38,
         "pickRate": 0.5,
-        "winRate": 17.6,
+        "winRate": 17.7,
         "playstyleLabel": "lvl 6",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T02:21:33.122Z",
+        "capturedAt": "2026-12-20T02:24:24.003Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "Khớp đúng 8/8 tướng (Jax bị giảm ở hotfix 19.2b)"
       },
@@ -172,7 +172,7 @@
       "metaTft": {
         "title": "Trickshot Draven",
         "tier": "A",
-        "avgPlace": 4.3,
+        "avgPlace": 4.31,
         "pickRate": 0.4,
         "winRate": 16.6,
         "playstyleLabel": "lvl 7",
@@ -180,7 +180,7 @@
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T02:21:33.122Z",
+        "capturedAt": "2026-12-20T02:24:24.003Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "7 tướng cốt lõi khớp (không có Twisted Fate)"
       },
@@ -679,15 +679,15 @@
       "metaTft": {
         "title": "Jazz Bard",
         "tier": "B",
-        "avgPlace": 4.52,
+        "avgPlace": 4.53,
         "pickRate": 0.07,
-        "winRate": 12.1,
+        "winRate": 12,
         "playstyleLabel": "lvl 7",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T02:21:33.122Z",
+        "capturedAt": "2026-12-20T02:24:24.003Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Jazz19-DA_Bard19",
         "matchNote": "Khớp đúng 7/7 tướng (không Ấn)"
       },
@@ -716,7 +716,7 @@
       "metaTft": {
         "title": "Heartsteel Ezreal",
         "tier": "D",
-        "avgPlace": 5.4,
+        "avgPlace": 5.41,
         "pickRate": 0.01,
         "winRate": 5.4,
         "playstyleLabel": "lvl 6",
@@ -724,7 +724,7 @@
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T01:03:47.786Z",
+        "capturedAt": "2026-12-20T02:24:24.003Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Heartsteel19-DA_Ezreal19",
         "matchNote": "Khớp đúng 8/8 tướng (không Ấn)"
       },
@@ -939,13 +939,13 @@
         "tier": "A",
         "avgPlace": 4.42,
         "pickRate": 0.13,
-        "winRate": 10.2,
+        "winRate": 10.3,
         "playstyleLabel": "Fast 8",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2026-12-20T02:21:33.122Z",
+        "capturedAt": "2026-12-20T02:24:24.003Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Vayne19",
         "matchNote": "Trùng đủ 9 tướng của TFTAcademy. So với TFT Flex, bàn này thêm Pyke."
       },

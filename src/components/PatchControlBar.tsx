@@ -68,7 +68,7 @@ export function PatchControlBar({
     ? {
         className: 'badge badge-good',
         icon: <ShieldCheck size={13} aria-hidden="true" />,
-        text: `Cùng phạm vi · Kim Cương+${toPatch.mayIncludeHotfix || fromPatch.mayIncludeHotfix ? ' (16250 gồm 15–18/12)' : ''}`,
+        text: `Cùng phạm vi · Kim Cương+${toPatch.mayIncludeHotfix || fromPatch.mayIncludeHotfix ? ' · Bản 19.2 có thể gồm hotfix' : ''}`,
       }
     : {
         className: 'badge badge-warn',

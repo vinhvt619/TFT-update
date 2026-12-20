@@ -732,6 +732,11 @@ async function main() {
       nextSnapshot.comps.tacticsTools = tt.comps;
       authoritativeSources.add('tactics_tools');
       nextSnapshot.comps.totalGames192 = tt.totalGames;
+      const ttPatch = nextSnapshot.patches.find((patch) => patch.id === tt.currLabel);
+      if (ttPatch && tt.currLabel === '19.2b') {
+        ttPatch.statsCoverage = { comps: true, items: true, champions: true, augments: false };
+        ttPatch.providerNotes = `Tactics.Tools có số liệu riêng cho ${tt.currLabel} (mã ${tt.currBucket.providerPatchCode}, Xếp Hạng Kim Cương+).`;
+      }
       updateSourceEntry(nextSnapshot.meta.sources, 'tactics-tools-trends', {
         scope: `Kim Cương+ · Xếp hạng (${trendsPP.prevPatch}: ${tt.prevBucket.totalEntries.toLocaleString('en-US')} mẫu, ${trendsPP.currPatch}: ${tt.currBucket.totalEntries.toLocaleString('en-US')} mẫu)`,
         updatedAt: tt.currBucket.lastUpdated,

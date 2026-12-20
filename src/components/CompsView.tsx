@@ -629,9 +629,9 @@ function CompCard({
         </div>
 
         {card.tacticsTools ? (
-          <div className="comp-metrics" aria-label="Chỉ số Tactics.Tools mã 16250">
+          <div className="comp-metrics" aria-label={`Chỉ số Tactics.Tools bản ${card.tacticsTools.patchId}`}>
             <div className="metric-box">
-              <span className="metric-label">Hạng TB (16250)</span>
+              <span className="metric-label">Hạng TB ({card.tacticsTools.patchId})</span>
               <span className="metric-value is-gold">{formatPlace(card.tacticsTools.avgPlace)}</span>
             </div>
             <div className="metric-box">
@@ -733,7 +733,7 @@ function CompCard({
                 target="_blank"
                 rel="noreferrer"
                 className="comp-src-chip"
-                title={`Số liệu bổ sung Tactics.Tools ${card.tacticsTools.patchId} (16250 · Kim Cương+ · ${formatNumberVi(card.tacticsTools.games)} trận) — không tính phiếu hạng`}
+                title={`Số liệu bổ sung Tactics.Tools ${card.tacticsTools.patchId} (Kim Cương+ · ${formatNumberVi(card.tacticsTools.games)} trận) — không tính phiếu hạng`}
               >
                 <span className="comp-src-name">Tactics.Tools (số liệu)</span>
                 <span className="mono comp-src-meta">{formatPlace(card.tacticsTools.avgPlace)} · {card.tacticsTools.patchId}</span>
@@ -934,9 +934,9 @@ function CompCard({
         })}
       </div>
 
-      {card.ttCarries.length > 0 && (
+      {card.tacticsTools && card.ttCarries.length > 0 && (
         <div className="comp-carries-wrap">
-          <div className="comp-carries-caption">Số liệu trang bị chủ lực · Tactics.Tools (16250)</div>
+          <div className="comp-carries-caption">Số liệu trang bị chủ lực · Tactics.Tools ({card.tacticsTools.patchId})</div>
           <div className="comp-carries">
             {card.ttCarries.map((carry, cIdx) => {
               const champ = snapshot.dictionaries.champions[carry.unitId];

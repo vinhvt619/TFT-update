@@ -204,7 +204,7 @@ function buildTtEvidence(tt: TftSnapshot['comps']['tacticsTools'][number], snaps
     patchId: tt.patchId,
     dateRange: tt.dateRange ?? null,
     mayIncludeHotfix: Boolean(tt.mayIncludeHotfix),
-    updatedAt: tt.updatedAt ?? snapshot.statsByPatch['19.2']?.lastUpdated ?? null,
+    updatedAt: tt.updatedAt ?? snapshot.statsByPatch[tt.patchId]?.lastUpdated ?? null,
     rankScope: 'diamond_plus',
     windowKind: tt.mayIncludeHotfix ? 'mixed_hotfix' : 'exact_patch',
     sourceUrl: tt.sourceUrl,

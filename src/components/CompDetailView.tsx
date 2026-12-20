@@ -215,7 +215,7 @@ export function CompDetailView({
         {isStats && comp.stats ? (
           <div className="detail-metrics">
             <div className="metric-box">
-              <span className="metric-label">Hạng TB (16250)</span>
+              <span className="metric-label">Hạng TB ({comp.patchId})</span>
               <span className="metric-value is-gold">{formatPlace(comp.stats.place)}</span>
             </div>
             <div className="metric-box">

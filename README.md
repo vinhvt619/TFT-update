@@ -31,14 +31,14 @@ Tất cả dữ liệu được đóng gói tĩnh trong [`src/data/snapshot.json
 1. **Riot Official Patch Notes**: Bản `19.2` & hotfix `19.2b` (18/12) từ trang `vi-vn`; bản `19.1` từ `vi-vn` và các cập nhật giữa bản `19.1b/c/d` (02, 07, 08/12) từ `en-gb`.
 2. **Riot Data Dragon** (`16.24.1`): Tên tiếng Việt/Anh, mô tả lõi nâng cấp và biểu tượng chính thức.
 3. **Tactics.Tools** (công khai, `Kim Cương+`, Xếp hạng `queue 1100`):
-   - `19.1d` (mã bản `16243`, cập nhật cuối `2026-12-15T23:11:11Z`) ↔ `19.2` (mã bản `16250`, cập nhật cuối `2026-12-19T00:10:21Z`).
-   - Cụm đội hình `19.2` (Kim Cương+).
+   - Số liệu tướng và trang bị cho `19.1d` (`16243`), `19.2` (`16250`) và hotfix `19.2b` (`16251`).
+   - Cụm đội hình Kim Cương+ được cập nhật theo bản mới nhất mà nguồn cung cấp.
 4. **TFTAcademy** (`19.2`, công khai): Chỉ trích xuất trường cấu trúc (`tier`, `style`, đội hình, ID lõi và trang bị). Không sao chép văn bản hướng dẫn.
 
 **Giới hạn dữ liệu đã công bố rõ:**
-- Mã dữ liệu `16250` của Tactics.Tools (`19.2`) bao phủ ngày `15–18/12/2026` (cập nhật `2026-12-19T00:10:21Z`), giao cắt thời điểm ra mắt hotfix `19.2b` (`18/12`) nên **có thể bao gồm trận sau hotfix**, không phải mốc trước hotfix sạch.
-- Tất cả các tuyến công khai `/team-compositions/*` của Tactics.Tools hiện chỉ trả về mã `16250`, không có cụm đội hình `19.1d` (`16243`) để tính `Δ` cả cụm. Tab **Đội hình** thực hiện đối chiếu thực tế bằng **thay đổi Riot chính thức** (khớp theo mã tướng/tộc ổn định) và **`Δ` Hạng TB cá nhân của tướng nòng cốt** từ `trends/latest` khi đủ cặp dữ liệu.
-- `19.2b`, `19.1`, `19.1b`, và `19.1c` chưa có dữ liệu tách riêng trên Tactics.Tools. Khi xem các bản này, danh sách `19.2` được gắn nhãn **Tham khảo 19.2**, không mạo danh số liệu của bản đang chọn.
+- Mã `16250` của Tactics.Tools (`19.2`) có thể bao gồm trận sau hotfix. Mã `16251` chỉ dữ liệu mà nguồn gắn nhãn `19.2b`.
+- Tactics.Tools công bố cụm đội hình của bản mới nhất. Trang **Đội hình** dùng thay đổi Riot và `Δ` Hạng TB của tướng nòng cốt khi có đủ cặp thống kê.
+- Tactics.Tools chưa có số liệu tách riêng cho `19.1`, `19.1b` và `19.1c` trong snapshot.
 - Không tính `Δ` khi thiếu một bên số liệu, khác phạm vi xếp hạng, hoặc xem cùng phiên bản.
 - Hạng số liệu đội hình/tướng dùng ngưỡng cố định: `S < 4.10`, `A 4.10–4.25`, `B 4.26–4.40`, `C > 4.40`. Hạng biên tập TFTAcademy chỉ nhập các đội hình công khai đang hoạt động (`isPublic === true`, loại bỏ các mục hết meta/không công khai) và giữ nguyên nhãn `X` (**Tình huống / Theo lõi**), không tự chuyển thành `B`.
 - `starCount` / `starPlace` trên Tactics.Tools là thống kê khi tướng đạt **3 sao** (đã kiểm chứng trên tướng reroll 1–2 vàng và 4–7 vàng), tách biệt với tổng lượt chọn tướng (`count`).
