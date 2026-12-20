@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-20T02:24:24.003Z",
+  "runAt": "2026-12-20T08:16:38.949Z",
   "snapshotChanged": true,
   "curatedChanged": true,
   "anyAutomatedSucceeded": true,
@@ -17,7 +17,7 @@
     {
       "name": "Tactics.Tools",
       "status": "ok",
-      "detail": "19.2(16250) -> 19.2b(16251), 139,561 games, 5 comps, updated 2026-12-20T00:39:06.000Z"
+      "detail": "19.2(16250) -> 19.2b(16251), 159,243 games, 5 comps, updated 2026-12-20T07:54:36.000Z"
     },
     {
       "name": "Riot Patch Notes",
@@ -27,12 +27,12 @@
     {
       "name": "TFT Flex",
       "status": "ok",
-      "detail": "patch=19.2, 37 live rows (36 full public boards, 2 fetched), 22 curated fingerprint-verified; curated tiers unchanged"
+      "detail": "patch=19.2, 37 live rows (36 full public boards, 37 fetched), 22 curated fingerprint-verified; curated tiers unchanged"
     },
     {
       "name": "MetaTFT",
       "status": "ok",
-      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 41 live rows (0 placeholders, analyzed=287,928), 19 curated exact-verified; curated changed: Bodyguard Jax A->A, Trickshot Draven A->A, Jazz Bard B->B, Heartsteel Ezreal D->D, Trickshot Vayne A->A"
+      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 42 live rows (0 placeholders, analyzed=353,840), 19 curated exact-verified; curated changed: Bodyguard Jax A->A, Juggernaut Vayne A->A, Renegade Qiyana S->S, Trickshot Draven A->A, Swiftstriker Kayle A->A, Renegade Aurora A->A, Gu Feng Xayah A->A, Pentakill Mordekaiser A->A, Choreographer Ahri B->B, Slayer Viego A->A, True Damage Senna B->B, Jazz Bard B->B, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Ionic Spark Jinx A->A, Renegade Graves D->C, Trickshot Vayne A->A"
     }
   ],
   "discoveryNotes": [
