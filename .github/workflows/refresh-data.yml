@@ -1,4 +1,4 @@
-name: Refresh TFT Meta Data (Preview)
+name: Refresh TFT Meta Data
 
 on:
   schedule:
@@ -7,12 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Validate live feeds without committing to preview'
-        required: false
-        type: boolean
-        default: false
-      retrigger_preview:
-        description: 'Explicitly invoke Preview Deploy Hook even if data is unchanged'
+        description: 'Validate live feeds without committing data'
         required: false
         type: boolean
         default: false
@@ -21,24 +16,24 @@ permissions:
   contents: read
 
 concurrency:
-  group: refresh-data-preview
+  group: refresh-data-main
   cancel-in-progress: false
 
 jobs:
-  refresh-preview:
-    name: Refresh curated data on preview branch
+  refresh-data:
+    name: Refresh verified data on main
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: write
     env:
       DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
-      RETRIGGER_PREVIEW: ${{ inputs.retrigger_preview == true && 'true' || 'false' }}
     steps:
-      - name: Checkout preview branch
+      - name: Checkout main branch
         uses: actions/checkout@v4
         with:
-          ref: preview
+          ref: main
           fetch-depth: 1
 
       - name: Setup Node.js 24
@@ -90,33 +85,18 @@ jobs:
           fi
 
       - name: Verify regression checks and production build
-        if: steps.diff.outputs.changed == 'true' || (env.RETRIGGER_PREVIEW == 'true' && env.DRY_RUN != 'true')
+        if: steps.diff.outputs.changed == 'true'
         run: |
           node scripts/check-refresh.mjs
           node scripts/check-consensus.mjs
           node scripts/check-change-colors.mjs
           npm run build
 
-      - name: Commit curated data to preview branch
+      - name: Commit verified data to main
         if: steps.diff.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- src/data/snapshot.json src/data/curatedSources.json src/data/refreshStatus.json
           git commit -m "chore(data): refresh verified TFT Set 19 snapshot"
-          git push origin HEAD:refs/heads/preview
-
-      - name: Retrigger Vercel Preview Deploy Hook
-        # Note: Keep Deploy Hook scoped strictly to branch 'preview' in Vercel Settings -> Git -> Deploy Hooks.
-        # If native Vercel Git integration is also linked later, disable automatic builds on the default
-        # branch ('main') separately inside Vercel project settings so only 'preview' deploys automatically.
-        if: env.RETRIGGER_PREVIEW == 'true' && env.DRY_RUN != 'true'
-        env:
-          VERCEL_PREVIEW_DEPLOY_HOOK: ${{ secrets.VERCEL_PREVIEW_DEPLOY_HOOK }}
-        run: |
-          if [ -z "$VERCEL_PREVIEW_DEPLOY_HOOK" ]; then
-            echo "VERCEL_PREVIEW_DEPLOY_HOOK not configured — skipping Preview Deploy Hook." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          curl --fail --silent --show-error --max-time 20 --retry 2 --retry-delay 3 -X POST "$VERCEL_PREVIEW_DEPLOY_HOOK" > /dev/null
-          echo "Triggered Vercel Preview Deploy Hook for preview branch." >> "$GITHUB_STEP_SUMMARY"
+          git push origin HEAD:refs/heads/main

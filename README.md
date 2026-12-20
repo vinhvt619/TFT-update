@@ -69,10 +69,10 @@ npm test              # Chạy check-refresh, check-consensus, check-change-colo
 npm run build         # Kiểm tra TypeScript + build bản production
 ```
 
-### Quy trình GitHub Actions & Vercel Preview
+### Cập nhật dữ liệu và triển khai Production
 
 - Workflow [`.github/workflows/refresh-data.yml`](.github/workflows/refresh-data.yml) chạy **2 giờ/lần** (`17 */2 * * *` UTC) và hỗ trợ chạy tay (`workflow_dispatch` kèm tùy chọn `dry_run`).
-- Luôn checkout và đẩy dữ liệu **chỉ vào nhánh `preview`** (`concurrency: refresh-data-preview`, không bao giờ push `main` hay force-push, dùng `permissions: contents: write` tối thiểu).
-- Khi không có thay đổi ngữ nghĩa (bỏ qua dấu thời gian `capturedAt`), job bỏ qua bước commit và redeploy.
-- **Triển khai Preview:** Vercel đã nhận commit dữ liệu từ GitHub Actions trên nhánh `preview` qua kết nối Git. Cấu hình `vercel.json` tắt triển khai tự động từ `main`. Khi cần chạy lại build, chọn `retrigger_preview` trong GitHub Actions để dùng Deploy Hook dành riêng cho `preview`. URL hook được lưu trong secret `VERCEL_PREVIEW_DEPLOY_HOOK`.
+- Workflow kiểm thử và build dữ liệu trước khi đẩy ba tệp snapshot vào `main`. Vercel triển khai Production từ `main` qua kết nối Git. Nhánh `preview` vẫn có thể dùng để xem trước thay đổi.
+- Nếu dữ liệu không đổi, workflow bỏ qua commit và triển khai. Workflow dùng runner `ubuntu-latest` của GitHub Actions và không cần API key riêng.
+- Web là bản Vite tĩnh. GitHub Actions đọc dữ liệu công khai của các nguồn và đóng gói snapshot. Trình duyệt tải ảnh và phông chữ từ các CDN công khai.
 - **Xử lý khi nguồn nhảy sang bản vá/mùa mới (`needs_review`):** mở tóm tắt `GITHUB_STEP_SUMMARY` của lần chạy, rà soát payload gốc trước khi thêm mã bản vá mới vào `KNOWN_TT_PATCH_CODES` hoặc cập nhật đối chiếu MetaTFT trong `src/data/curatedSources.json`.
