@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-22T15:55:51.154Z",
+  "runAt": "2026-12-22T21:30:58.392Z",
   "snapshotChanged": true,
   "curatedChanged": true,
   "anyAutomatedSucceeded": true,
@@ -17,7 +17,7 @@
     {
       "name": "Tactics.Tools",
       "status": "ok",
-      "detail": "19.2(16250) -> 19.2b(16251), 407,190 games, 5 comps, updated 2026-12-22T15:05:20.000Z"
+      "detail": "19.2(16250) -> 19.2b(16251), 435,357 games, 5 comps, updated 2026-12-22T20:32:11.000Z"
     },
     {
       "name": "Riot Patch Notes",
@@ -27,17 +27,19 @@
     {
       "name": "TFT Flex",
       "status": "ok",
-      "detail": "patch=19.2, 37 live rows (36 full public boards, 37 fetched), 22 curated fingerprint-verified; curated changed: jinx-yuumi-jazz C->B"
+      "detail": "patch=19.2, 37 live rows (36 full public boards, 2 fetched), 22 curated fingerprint-verified; curated tiers unchanged"
     },
     {
       "name": "MetaTFT",
       "status": "needs_review",
-      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 42 live rows (0 placeholders, analyzed=859,344), 17 curated exact-verified; curated changed: Bodyguard Jax A->A, Juggernaut Vayne A->A, Renegade Qiyana S->S, Trickshot Draven A->A, Swiftstriker Kayle A->A, Renegade Aurora A->A, Gu Feng Xayah A->A, Pentakill Mordekaiser A->A, Jazz Ahri A->A, Slayer Viego A->A, True Damage Senna B->B, Jazz Bard B->B, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Ionic Spark Jinx A->A, Jazz Jinx A->A, Trickshot Vayne A->A"
+      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 42 live rows (0 placeholders, analyzed=872,880), 15 curated exact-verified; curated changed: Bodyguard Jax A->A, Juggernaut Vayne A->A, Renegade Qiyana S->S, Swiftstriker Kayle A->A, Renegade Aurora A->A, Gu Feng Xayah A->A, Pentakill Mordekaiser A->A, True Damage Senna B->B, Jazz Bard B->B, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Jazz Jinx A->A"
     }
   ],
   "discoveryNotes": [
     "TFT Flex detail aphelios-heartsteel: TFT Flex detail identity mismatch for aphelios-heartsteel (carry=DA_Aphelios19, overlap=0/1).",
     "TFT Flex detail renata-reroll-20261124: unverified TFT Flex redirect (renata-reroll-20261124 -> renata-bodyguard-20261201).",
+    "Curated MetaTFT \"Trickshot Draven\" missing or emblem/unit mismatch in live Diamond+ list.",
+    "Curated MetaTFT \"Jazz Ahri\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated MetaTFT \"Choreographer Ahri\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated MetaTFT \"Renegade Graves\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated canonicalId \"tt-024054154004113ee43b43c43e441406TFTSet19\" not found in active live boards (needs_review)."
