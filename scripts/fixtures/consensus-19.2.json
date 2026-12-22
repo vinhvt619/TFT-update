@@ -1,0 +1,3621 @@
+{
+  "snapshot": {
+    "meta": {
+      "defaultFromPatch": "19.1d",
+      "defaultToPatch": "19.2"
+    },
+    "patches": [
+      {
+        "id": "19.1",
+        "major": "19.1",
+        "minor": "base",
+        "order": 1,
+        "label": "19.1 (Bản chính)",
+        "shortLabel": "19.1",
+        "date": "2026-12-01",
+        "note": "Ra mắt Mùa 19: Nhạc Hội Muôn Màu (94 tướng, cơ chế Mở Khóa). Không có ảnh chụp số liệu độc lập sau các hotfix.",
+        "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-1/",
+        "statsCoverage": {
+          "comps": false,
+          "items": false,
+          "champions": false,
+          "augments": false
+        },
+        "providerNotes": "Chỉ có ghi chú phát hành chính thức từ Riot."
+      },
+      {
+        "id": "19.1b",
+        "major": "19.1",
+        "minor": "b",
+        "order": 2,
+        "label": "19.1b (Hotfix 02/12)",
+        "shortLabel": "19.1b",
+        "date": "2026-12-02",
+        "note": "Điều chỉnh cân bằng nhanh ngày 02/12 (ghi chú EN của Riot): Collab, Seraphine 3★, Ahri, Kayle, Yone, Sona và sửa lỗi.",
+        "sourceUrl": "https://teamfighttactics.leagueoflegends.com/en-gb/news/game-updates/teamfight-tactics-patch-19-1/",
+        "statsCoverage": {
+          "comps": false,
+          "items": false,
+          "champions": false,
+          "augments": false
+        },
+        "providerNotes": "Tactics.Tools gộp dữ liệu lịch sử theo nhãn 19.1d; không tách riêng cửa sổ 02/12."
+      },
+      {
+        "id": "19.1c",
+        "major": "19.1",
+        "minor": "c",
+        "order": 3,
+        "label": "19.1c (Sửa lỗi 07/12)",
+        "shortLabel": "19.1c",
+        "date": "2026-12-07",
+        "note": "Đợt sửa lỗi kỹ thuật ngày 07/12 (ghi chú EN của Riot). Không có thay đổi cân bằng tướng.",
+        "sourceUrl": "https://teamfighttactics.leagueoflegends.com/en-gb/news/game-updates/teamfight-tactics-patch-19-1/",
+        "statsCoverage": {
+          "comps": false,
+          "items": false,
+          "champions": false,
+          "augments": false
+        },
+        "providerNotes": "Chỉ có ghi chú sửa lỗi chính thức; không có số liệu tách riêng."
+      },
+      {
+        "id": "19.1d",
+        "major": "19.1",
+        "minor": "d",
+        "order": 4,
+        "label": "19.1d (Cân bằng 08/12)",
+        "shortLabel": "19.1d",
+        "date": "2026-12-08",
+        "note": "Cập nhật cân bằng giữa phiên bản ngày 08/12 (trước Convergence Fest). Đối chiếu số liệu Tactics.Tools mã bản 16243 (Kim Cương+).",
+        "sourceUrl": "https://teamfighttactics.leagueoflegends.com/en-gb/news/game-updates/teamfight-tactics-patch-19-1/",
+        "statsCoverage": {
+          "comps": false,
+          "items": true,
+          "champions": true,
+          "augments": false
+        },
+        "providerNotes": "Nhãn 19.1d từ Tactics.Tools (mã 16243, cập nhật cuối 15/12/2026) tương ứng giai đoạn sau bản vá 08/12."
+      },
+      {
+        "id": "19.2",
+        "major": "19.2",
+        "minor": "base",
+        "order": 5,
+        "label": "19.2 (Bản chính · gộp 16250)",
+        "shortLabel": "19.2",
+        "date": "2026-12-15",
+        "note": "Bản cập nhật lớn đầu tiên của Mùa 19. Mã số liệu 16250 của Tactics.Tools gộp dữ liệu ngày 15–18/12 (cập nhật 19/12 00:10 UTC) nên có thể bao gồm trận sau hotfix 19.2b.",
+        "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/",
+        "statsCoverage": {
+          "comps": true,
+          "items": true,
+          "champions": true,
+          "augments": true
+        },
+        "mayIncludeHotfix": true,
+        "providerNotes": "Đội hình & xu hướng: Tactics.Tools mã 16250 (Kim Cương+, gộp 15–18/12, có thể gồm trận sau hotfix 18/12). Hạng lõi & trang bị biên tập: TFTAcademy 19.2 (cập nhật 18/12)."
+      },
+      {
+        "id": "19.2b",
+        "major": "19.2",
+        "minor": "b",
+        "order": 6,
+        "label": "19.2b (Hotfix 18/12)",
+        "shortLabel": "19.2b",
+        "date": "2026-12-18",
+        "note": "Hotfix cuối năm ngày 18/12 từ Riot: giảm sức mạnh Annie & Jax, sửa lỗi Smeech và Locke.",
+        "sourceUrl": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2/",
+        "statsCoverage": {
+          "comps": true,
+          "items": true,
+          "champions": true,
+          "augments": false
+        },
+        "providerNotes": "Tactics.Tools có số liệu riêng cho 19.2b (mã 16251, Xếp Hạng Kim Cương+)."
+      }
+    ],
+    "statsByPatch": {},
+    "comps": {
+      "tftAcademy": [
+        {
+          "id": "tfta-set-19-jaxdd",
+          "source": "tftacademy",
+          "patchId": "19.2b",
+          "name": "JAXDD",
+          "playstyle": "Reroll 2 vàng",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Kennen19",
+              "stars": 3,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 6
+            },
+            {
+              "unitId": "DA_Lillia19",
+              "stars": 3,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 5
+            },
+            {
+              "unitId": "DA_Jax19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_TitansResolve",
+                "DA_Bloodthirster",
+                "DA_SpearOfShojin"
+              ],
+              "boardIndex": 7
+            },
+            {
+              "unitId": "DA_Nasus19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_WarmogsArmor",
+                "DA_SpiritVisage",
+                "DA_Crownguard"
+              ],
+              "boardIndex": 1
+            },
+            {
+              "unitId": "DA_Seraphine19_Indie",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_Morellonomicon",
+                "DA_VoidStaff",
+                "DA_SpearOfShojin"
+              ],
+              "boardIndex": 21
+            },
+            {
+              "unitId": "DA_KSante19",
+              "stars": 1,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 3
+            },
+            {
+              "unitId": "DA_Leona19",
+              "stars": 1,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 15
+            },
+            {
+              "unitId": "DA_Vi19",
+              "stars": 1,
+              "isCarry": false,
+              "items": [
+                "DA_ThiefsGloves"
+              ],
+              "boardIndex": 4
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Jax19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-jaxdd",
+          "updatedAt": "2026-12-19 16:54:43.818Z",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tfta-set-19-jazz-pentakill",
+          "source": "tftacademy",
+          "patchId": "19.2b",
+          "name": "Swiftstriker Kayle",
+          "playstyle": "4-Cost Lên 8 nhanh",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "TFT19_Demonvision_InfernalIdol",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 25
+            },
+            {
+              "unitId": "DA_Olaf19",
+              "stars": 1,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 27
+            },
+            {
+              "unitId": "DA_Bard19",
+              "stars": 1,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 23
+            },
+            {
+              "unitId": "DA_Galio19",
+              "stars": 1,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 20
+            },
+            {
+              "unitId": "DA_Swain19",
+              "stars": 1,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 10
+            },
+            {
+              "unitId": "DA_Locke19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [
+                "DA_ThiefsGloves"
+              ],
+              "boardIndex": 9
+            },
+            {
+              "unitId": "DA_Mel19",
+              "stars": 1,
+              "isCarry": true,
+              "items": [
+                "DA_VoidStaff",
+                "DA_SpearOfShojin"
+              ],
+              "boardIndex": 22
+            },
+            {
+              "unitId": "DA_Kayle19",
+              "stars": 1,
+              "isCarry": true,
+              "items": [
+                "DA_JeweledGauntlet",
+                "DA_StrikersFlail",
+                "DA_RedBuff"
+              ],
+              "boardIndex": 21
+            },
+            {
+              "unitId": "DA_Yorick19",
+              "stars": 1,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_GargoyleStoneplate",
+                "DA_ProtectorsVow"
+              ],
+              "boardIndex": 3
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Locke19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-jazz-pentakill",
+          "updatedAt": "2026-12-19 16:54:43.783Z",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tfta-set-19-vayne-graves",
+          "source": "tftacademy",
+          "patchId": "19.2b",
+          "name": "Vayne Graves",
+          "playstyle": "4-Cost Lên 8 nhanh",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Gnar19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 21
+            },
+            {
+              "unitId": "DA_Vayne19",
+              "stars": 2,
+              "isCarry": true,
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_KrakensFury",
+                "DA_LastWhisper"
+              ],
+              "boardIndex": 27
+            },
+            {
+              "unitId": "DA_Taric19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 12
+            },
+            {
+              "unitId": "TFT19_Maracas",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 11
+            },
+            {
+              "unitId": "DA_Zac19",
+              "stars": 2,
+              "isCarry": true,
+              "items": [
+                "DA_ProtectorsVow",
+                "DA_GargoyleStoneplate",
+                "DA_SunfireCape"
+              ],
+              "boardIndex": 5
+            },
+            {
+              "unitId": "DA_Yorick19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 4
+            },
+            {
+              "unitId": "DA_Graves19",
+              "stars": 2,
+              "isCarry": true,
+              "items": [
+                "DA_SteraksGage",
+                "DA_HandOfJustice",
+                "DA_StrikersFlail"
+              ],
+              "boardIndex": 19
+            },
+            {
+              "unitId": "DA_Pyke19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 18
+            },
+            {
+              "unitId": "DA_Olaf19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 10
+            },
+            {
+              "unitId": "TFT19_Demonvision_InfernalIdol",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 22
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Vayne19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-vayne-graves",
+          "updatedAt": "2026-12-19 16:54:43.835Z",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tfta-set-19-ahri-yuumi",
+          "source": "tftacademy",
+          "patchId": "19.2b",
+          "name": "Ahri Yuumi",
+          "playstyle": "4-Cost Lên 8 nhanh",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Illaoi19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 21
+            },
+            {
+              "unitId": "DA_Lucian19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 22
+            },
+            {
+              "unitId": "DA_Galio19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 23
+            },
+            {
+              "unitId": "DA_KSante19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 24
+            },
+            {
+              "unitId": "DA_Leona19",
+              "stars": 1,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 20
+            },
+            {
+              "unitId": "DA_Yuumi19",
+              "stars": 2,
+              "isCarry": true,
+              "items": [
+                "DA_VoidStaff",
+                "DA_Morellonomicon"
+              ],
+              "boardIndex": 26
+            },
+            {
+              "unitId": "DA_19_Ahri",
+              "stars": 1,
+              "isCarry": true,
+              "items": [
+                "DA_SpearOfShojin",
+                "DA_RabadonsDeathcap",
+                "DA_JeweledGauntlet"
+              ],
+              "boardIndex": 27
+            },
+            {
+              "unitId": "DA_Garen19",
+              "stars": 2,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SteraksGage",
+                "DA_SteraksGage"
+              ],
+              "boardIndex": 4
+            },
+            {
+              "unitId": "DA_Smeech19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 25
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Yuumi19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-ahri-yuumi",
+          "updatedAt": "2026-12-19 16:54:43.834Z",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tfta-set-19-ashe-lulu",
+          "source": "tftacademy",
+          "patchId": "19.2b",
+          "name": "Ashe Lulu",
+          "playstyle": "Reroll 2 vàng",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "TFT19_Maracas",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 15
+            },
+            {
+              "unitId": "DA_Taric19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 8
+            },
+            {
+              "unitId": "DA_Ziggs19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 27
+            },
+            {
+              "unitId": "DA_Annie19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_Crownguard",
+                "DA_GargoyleStoneplate"
+              ],
+              "boardIndex": 3
+            },
+            {
+              "unitId": "DA_Ashe19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_Deathblade",
+                "DA_LastWhisper",
+                "DA_InfinityEdge"
+              ],
+              "boardIndex": 21
+            },
+            {
+              "unitId": "DA_Lulu19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_SpearOfShojin",
+                "DA_ArchangelsStaff",
+                "DA_BlueBuff"
+              ],
+              "boardIndex": 22
+            },
+            {
+              "unitId": "DA_Syndra19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 14
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Annie19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-ashe-lulu",
+          "updatedAt": "2026-12-19 16:54:43.838Z",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tfta-set-19-slayer-viego",
+          "source": "tftacademy",
+          "patchId": "19.2b",
+          "name": "Slayer Viego",
+          "playstyle": "Reroll 3 vàng",
+          "tier": "B",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Kayn19",
+              "stars": 1,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 22
+            },
+            {
+              "unitId": "DA_Camille19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 23
+            },
+            {
+              "unitId": "DA_Amumu19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_Crownguard",
+                "DA_WarmogsArmor"
+              ],
+              "boardIndex": 4
+            },
+            {
+              "unitId": "DA_Briar19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_SteraksGage",
+                "DA_Bloodthirster",
+                "DA_TitansResolve"
+              ],
+              "boardIndex": 26
+            },
+            {
+              "unitId": "DA_Viego19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_EdgeOfNight",
+                "DA_InfinityEdge",
+                "DA_HandOfJustice"
+              ],
+              "boardIndex": 27
+            },
+            {
+              "unitId": "DA_Yone19",
+              "stars": 1,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 21
+            },
+            {
+              "unitId": "DA_Yasuo19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 24
+            },
+            {
+              "unitId": "DA_Garen19",
+              "stars": 1,
+              "isCarry": true,
+              "items": [
+                "DA_Evenshroud",
+                "DA_SunfireCape"
+              ],
+              "boardIndex": 20
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Amumu19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-slayer-viego",
+          "updatedAt": "2026-12-19 16:54:48.133Z",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tfta-set-19-axe-crescendo-olaf",
+          "source": "tftacademy",
+          "patchId": "19.2b",
+          "name": "Axe Crescendo Olaf",
+          "playstyle": "Reroll 1 vàng",
+          "tier": "X",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Olaf19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_KrakensFury",
+                "DA_InfinityEdge"
+              ],
+              "boardIndex": 27
+            },
+            {
+              "unitId": "DA_Taric19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_Evenshroud",
+                "DA_Crownguard",
+                "DA_ProtectorsVow"
+              ],
+              "boardIndex": 5
+            },
+            {
+              "unitId": "DA_Annie19",
+              "stars": 3,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 4
+            },
+            {
+              "unitId": "DA_Karthus19",
+              "stars": 3,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 21
+            },
+            {
+              "unitId": "DA_Braum19",
+              "stars": 1,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 3
+            },
+            {
+              "unitId": "DA_Yorick19",
+              "stars": 1,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 2
+            },
+            {
+              "unitId": "DA_Zac19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 1
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Olaf19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-axe-crescendo-olaf",
+          "updatedAt": "2026-12-19 16:55:56.482Z",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tfta-set-19-ahri-alune",
+          "source": "tftacademy",
+          "patchId": "19.2b",
+          "name": "Ahri Alune",
+          "playstyle": "4-Cost Lên 8 nhanh",
+          "tier": "B",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_KSante19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 22
+            },
+            {
+              "unitId": "DA_Malzahar19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 26
+            },
+            {
+              "unitId": "DA_Viego19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 23
+            },
+            {
+              "unitId": "DA_Leona19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": 19
+            },
+            {
+              "unitId": "DA_Yone19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [
+                "DA_ThiefsGloves"
+              ],
+              "boardIndex": 24
+            },
+            {
+              "unitId": "DA_19_Ahri",
+              "stars": 1,
+              "isCarry": true,
+              "items": [
+                "DA_SpearOfShojin",
+                "DA_RabadonsDeathcap",
+                "DA_JeweledGauntlet"
+              ],
+              "boardIndex": 27
+            },
+            {
+              "unitId": "DA_Alune19",
+              "stars": 2,
+              "isCarry": true,
+              "items": [
+                "DA_Morellonomicon",
+                "DA_SpearOfShojin",
+                "DA_JeweledGauntlet"
+              ],
+              "boardIndex": 25
+            },
+            {
+              "unitId": "DA_Garen19",
+              "stars": 2,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SteraksGage",
+                "DA_SteraksGage"
+              ],
+              "boardIndex": 4
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Yone19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-ahri-alune",
+          "updatedAt": "2026-12-19 16:54:43.851Z",
+          "stats": null,
+          "traits": []
+        }
+      ],
+      "tftFlex": [
+        {
+          "id": "tftflex-jax-reroll",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Jax Reroll",
+          "playstyle": "Reroll",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Nasus19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_Crownguard",
+                "DA_SpiritVisage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Vi19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Leona19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_KSante19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Lillia19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Kennen19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Jax19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_SpearOfShojin",
+                "DA_Bloodthirster",
+                "DA_TitansResolve"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Seraphine19_Indie",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_Morellonomicon",
+                "DA_VoidStaff"
+              ],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Jax19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/jax-reroll",
+          "slug": "jax-reroll",
+          "updatedAt": "2026-12-20T08:14:34.405Z",
+          "itemBasis": "editorial",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tftflex-qiyana-evelynn-reroll",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Qiyana Evelynn Reroll",
+          "playstyle": "Reroll",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Qiyana19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_HandOfJustice",
+                "DA_EdgeOfNight",
+                "DA_KDA19_Emblem"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Gragas19",
+              "stars": 3,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Lillia19",
+              "stars": 3,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Kennen19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Ekko19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Evelynn19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_NashorsTooth",
+                "DA_RabadonsDeathcap",
+                "DA_HandOfJustice"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Graves19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Aurora19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Qiyana19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/qiyana-evelynn-reroll",
+          "slug": "qiyana-evelynn-reroll",
+          "updatedAt": "2026-12-20T08:14:34.405Z",
+          "itemBasis": "editorial",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tftflex-graves-beach-pop-20261124",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Graves Vayne",
+          "playstyle": "Biên tập",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Yorick19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Zac19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_WarmogsArmor",
+                "DA_Crownguard"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Taric19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Olaf19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Graves19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_HandOfJustice",
+                "DA_SteraksGage",
+                "DA_Quicksilver"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Pyke19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Vayne19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_LastWhisper",
+                "DA_KrakensFury"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Gnar19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Graves19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/graves-beach-pop-20261124",
+          "slug": "graves-beach-pop-20261124",
+          "variants": [
+            {
+              "title": "Graves Vayne",
+              "tier": "A",
+              "anchor": "#group-nhom-2",
+              "incomplete": false,
+              "note": "Bản công khai chính trên trang TFT Flex."
+            },
+            {
+              "title": "Graves Beach Pop",
+              "tier": "A",
+              "anchor": "#group-main",
+              "incomplete": true,
+              "note": "Biến thể phụ được liệt kê trên trang TFT Flex (chưa có bảng tướng công khai đầy đủ)."
+            }
+          ],
+          "updatedAt": "2026-12-20T08:14:34.405Z",
+          "itemBasis": "editorial",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tftflex-draven-viego-kaisa-reroll",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Draven Kaisa Reroll",
+          "playstyle": "Reroll",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Lillia19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Gragas19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Leona19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Braum19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_Crownguard",
+                "DA_ProtectorsVow"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_TwistedFate19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Vayne19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Kaisa19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_KrakensFury",
+                "DA_LastWhisper",
+                "DA_Artifact_TitanicHydra"
+              ],
+              "itemsAreOptions": true,
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Draven19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_SpearOfShojin",
+                "DA_InfinityEdge",
+                "DA_Deathblade"
+              ],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Draven19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/draven-viego-kaisa-reroll",
+          "slug": "draven-viego-kaisa-reroll",
+          "variants": [
+            {
+              "title": "Draven Kaisa Reroll",
+              "tier": "A",
+              "anchor": "#group-nhom-2",
+              "incomplete": false,
+              "note": "Bản công khai chính trên trang TFT Flex."
+            },
+            {
+              "title": "Draven Viego Reroll",
+              "tier": "B",
+              "anchor": "#group-main",
+              "incomplete": true,
+              "note": "Biến thể phụ được liệt kê trên trang TFT Flex (chưa có bảng tướng công khai đầy đủ)."
+            }
+          ],
+          "updatedAt": "2026-12-20T08:14:34.405Z",
+          "itemBasis": "editorial",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tftflex-ahri-bien-dao",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Ahri Choreo",
+          "playstyle": "Biên tập",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Garen19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SteraksGage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Leona19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_KSante19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Illaoi19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Galio19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yuumi19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Morellonomicon",
+                "DA_VoidStaff"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Lucian19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_19_Ahri",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_SpearOfShojin",
+                "DA_JeweledGauntlet",
+                "DA_RabadonsDeathcap",
+                "DA_KDA19_Emblem"
+              ],
+              "itemsAreOptions": true,
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_19_Ahri",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/ahri-choreo-20261203",
+          "slug": "ahri-bien-dao",
+          "variants": [
+            {
+              "title": "Ahri Choreo",
+              "tier": "A",
+              "anchor": "#group-main",
+              "incomplete": false,
+              "note": "Bản công khai chính trên trang TFT Flex."
+            },
+            {
+              "title": "Nhóm 3",
+              "tier": "B",
+              "anchor": "#group-nhom-3",
+              "incomplete": true,
+              "note": "Biến thể phụ được liệt kê trên trang TFT Flex (chưa có bảng tướng công khai đầy đủ)."
+            }
+          ],
+          "updatedAt": "2026-12-20T08:14:34.405Z",
+          "itemBasis": "editorial",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tftflex-kayle-pentakill-20261124",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Kayle Jazz",
+          "playstyle": "Biên tập",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Galio19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Swain19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Locke19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_JeweledGauntlet",
+                "DA_HandOfJustice",
+                "DA_EdgeOfNight"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yorick19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_ProtectorsVow",
+                "DA_WarmogsArmor",
+                "DA_GargoyleStoneplate"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Olaf19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Bard19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Mel19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Kayle19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_RedBuff",
+                "DA_JeweledGauntlet",
+                "DA_StrikersFlail"
+              ],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Kayle19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/kayle-pentakill-20261124",
+          "slug": "kayle-pentakill-20261124",
+          "variants": [
+            {
+              "title": "Kayle Jazz",
+              "tier": "A",
+              "anchor": "#group-nhom-2",
+              "incomplete": false,
+              "note": "Bản công khai chính trên trang TFT Flex."
+            },
+            {
+              "title": "Kayle Pentakill",
+              "tier": "A",
+              "anchor": "#group-main",
+              "incomplete": true,
+              "note": "Biến thể phụ được liệt kê trên trang TFT Flex (chưa có bảng tướng công khai đầy đủ)."
+            }
+          ],
+          "updatedAt": "2026-12-20T08:14:34.405Z",
+          "itemBasis": "editorial",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tftflex-ashe-reroll-20261124",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Ashe Beach Pop",
+          "playstyle": "Reroll",
+          "tier": "B",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Annie19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage",
+                "DA_Crownguard"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Taric19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Ashe19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_Deathblade",
+                "DA_InfinityEdge",
+                "DA_LastWhisper"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Lulu19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_SpearOfShojin",
+                "DA_SpearOfShojin",
+                "DA_RabadonsDeathcap"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Syndra19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Ziggs19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Ashe19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/ashe-beach-pop-20261201",
+          "slug": "ashe-reroll-20261124",
+          "variants": [
+            {
+              "title": "Ashe Beach Pop",
+              "tier": "B",
+              "anchor": "#group-main",
+              "incomplete": false,
+              "note": "Bản công khai chính trên trang TFT Flex."
+            },
+            {
+              "title": "Nhóm 2",
+              "tier": "B",
+              "anchor": "#group-nhom-2",
+              "incomplete": true,
+              "note": "Biến thể phụ được liệt kê trên trang TFT Flex (chưa có bảng tướng công khai đầy đủ)."
+            }
+          ],
+          "updatedAt": "2026-12-20T08:14:34.405Z",
+          "itemBasis": "editorial",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tftflex-viego-reroll-20261124",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Viego Reroll",
+          "playstyle": "Reroll",
+          "tier": "B",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Amumu19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_Crownguard",
+                "DA_WarmogsArmor"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Viego19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_InfinityEdge",
+                "DA_HandOfJustice",
+                "DA_EdgeOfNight"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Briar19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_SteraksGage",
+                "DA_Bloodthirster",
+                "DA_TitansResolve"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yone19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Kayn19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yasuo19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Camille19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Viego19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/viego-reroll-20261124",
+          "slug": "viego-reroll-20261124",
+          "updatedAt": "2026-12-20T08:14:34.405Z",
+          "itemBasis": "editorial",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tftflex-olaf-riu-khuc-tot-dinh-20261201",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Axe Crescendo Olaf",
+          "playstyle": "Biên tập",
+          "tier": "D",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Taric19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_Evenshroud",
+                "DA_Crownguard"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Annie19",
+              "stars": 3,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yorick19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Braum19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Zac19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Olaf19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_KrakensFury",
+                "DA_InfinityEdge"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Karthus19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Olaf19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/axe-crescendo-olaf-20261201",
+          "slug": "olaf-riu-khuc-tot-dinh-20261201",
+          "updatedAt": "2026-12-20T08:14:34.405Z",
+          "itemBasis": "editorial",
+          "stats": null,
+          "traits": []
+        },
+        {
+          "id": "tftflex-aurora-ionic-spark",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Locke Aurora",
+          "tier": "A",
+          "isPublic": true,
+          "slug": "aurora-ionic-spark",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/aurora-ionic-spark",
+          "traits": []
+        },
+        {
+          "id": "tftflex-senna-reroll-20261201",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Senna True Damage",
+          "tier": "A",
+          "isPublic": true,
+          "slug": "senna-reroll-20261201",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/senna-true-damage-20261201",
+          "traits": []
+        },
+        {
+          "id": "tftflex-xayah-co-phong",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Xayah Gu Feng",
+          "tier": "A",
+          "isPublic": true,
+          "slug": "xayah-co-phong",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/xayah-gu-feng",
+          "traits": []
+        },
+        {
+          "id": "tftflex-aphelios-heartsteel",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Heartsteel",
+          "tier": "A",
+          "isPublic": true,
+          "slug": "aphelios-heartsteel",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/aphelios-heartsteel",
+          "traits": []
+        },
+        {
+          "id": "tftflex-malzahar-reroll-20261124",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Prodigy Malzahar",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "malzahar-reroll-20261124",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/prodigy-malzahar",
+          "traits": []
+        },
+        {
+          "id": "tftflex-vayne-rock",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Vayne Dũng sĩ",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "vayne-rock",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/vayne-rock",
+          "traits": []
+        },
+        {
+          "id": "tftflex-jhin-co-dien",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Classical Jhin",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "jhin-co-dien",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/classical-jhin",
+          "traits": []
+        },
+        {
+          "id": "tftflex-zeri-fast-9-exodia",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Zeri Fast 9",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "zeri-fast-9-exodia",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/zeri-fast-9-exodia",
+          "traits": []
+        },
+        {
+          "id": "tftflex-fast-10-sona",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Fast 10 Sona",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "fast-10-sona",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/fast-10-sona",
+          "traits": []
+        },
+        {
+          "id": "tftflex-lucian-bard-jazz",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Lucian Bard Jazz",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "lucian-bard-jazz",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/lucian-bard-jazz",
+          "traits": []
+        },
+        {
+          "id": "tftflex-yuumi-dung-si",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Juggernaut AP",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "yuumi-dung-si",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/juggernaut-ap-20261201",
+          "traits": []
+        },
+        {
+          "id": "tftflex-true-damage-20261201",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "True Damage Cashout",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "true-damage-20261201",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/true-damage-cashout-20261201",
+          "traits": []
+        },
+        {
+          "id": "tftflex-mordekaiser-pentakill",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Mordekaiser Choreographer",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "mordekaiser-pentakill",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/mordekaiser-pentakill",
+          "traits": []
+        },
+        {
+          "id": "tftflex-hyperpop-reroll-20261124",
+          "source": "tftflex",
+          "patchId": "19.2",
+          "name": "Hyperpop Reroll",
+          "tier": "C",
+          "isPublic": true,
+          "slug": "hyperpop-reroll-20261124",
+          "board": [],
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/hyperpop-reroll-20261124",
+          "traits": []
+        }
+      ],
+      "metaTft": [
+        {
+          "id": "metatft-row_431007",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Swiftstriker Kayle",
+          "playstyle": "Fast 8",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Kayle19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_JeweledGauntlet",
+                "DA_StrikersFlail"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yorick19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage",
+                "DA_WarmogsArmor"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Mel19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Morellonomicon",
+                "DA_SpearOfShojin",
+                "DA_VoidStaff"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Locke19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_EdgeOfNight",
+                "DA_JeweledGauntlet",
+                "DA_RabadonsDeathcap"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Smeech19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Bard19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Galio19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Swain19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Olaf19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Kayle19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Swiftstriker19-DA_Kayle19",
+          "slug": "DA_Swiftstriker19-DA_Kayle19",
+          "hasEmblem": false,
+          "metaStats": {
+            "avgPlace": 4.27,
+            "pickRate": 0.52,
+            "winRate": 9.1,
+            "top4Rate": 55.5
+          },
+          "updatedAt": "2026-12-20T08:16:38.949Z",
+          "itemBasis": "popular_build",
+          "stats": null,
+          "rowId": "row_431007",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431013",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Juggernaut Vayne",
+          "playstyle": "Fast 8",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Vayne19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_KrakensFury",
+                "DA_LastWhisper"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Zac19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage",
+                "DA_WarmogsArmor"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Graves19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_HandOfJustice",
+                "DA_SteraksGage",
+                "DA_StrikersFlail"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Pyke19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_EdgeOfNight",
+                "DA_HandOfJustice",
+                "DA_SteraksGage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_TwistedFate19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yorick19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Gnar19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Olaf19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Taric19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Vayne19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Juggernaut19-DA_Vayne19",
+          "slug": "DA_Juggernaut19-DA_Vayne19",
+          "hasEmblem": false,
+          "metaStats": {
+            "avgPlace": 4.31,
+            "pickRate": 0.6,
+            "winRate": 9.6,
+            "top4Rate": 55.3
+          },
+          "updatedAt": "2026-12-20T08:16:38.949Z",
+          "itemBasis": "popular_build",
+          "stats": null,
+          "rowId": "row_431013",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431005",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Bodyguard Jax",
+          "playstyle": "lvl 6",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Jax19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Bloodthirster",
+                "DA_SpearOfShojin",
+                "DA_TitansResolve"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Seraphine19_Indie",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Morellonomicon",
+                "DA_SpearOfShojin",
+                "DA_VoidStaff"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Nasus19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Crownguard",
+                "DA_SpiritVisage",
+                "DA_WarmogsArmor"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Lillia19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [
+                "DA_Component_NeedlesslyLargeRod"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Vi19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Leona19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_KSante19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Kennen19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Jax19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Bodyguard19-DA_Jax19",
+          "slug": "DA_Bodyguard19-DA_Jax19",
+          "hasEmblem": false,
+          "metaStats": {
+            "avgPlace": 4.38,
+            "pickRate": 0.51,
+            "winRate": 17.6,
+            "top4Rate": 51.9
+          },
+          "updatedAt": "2026-12-20T08:16:38.949Z",
+          "itemBasis": "popular_build",
+          "stats": null,
+          "rowId": "row_431005",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431004",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Classical Thresh",
+          "playstyle": "Fast 8",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Thresh19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage",
+                "DA_SpiritVisage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Jhin19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_InfinityEdge",
+                "DA_LastWhisper",
+                "DA_Mosher19_Emblem"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Vladimir19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_BlueBuff",
+                "DA_Morellonomicon",
+                "DA_Mosher19_Emblem"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Mel19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_RedBuff",
+                "DA_SpearOfShojin",
+                "DA_VoidStaff"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Smeech19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Galio19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_KSante19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Lucian19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Nasus19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Thresh19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Virtuosos19-DA_Thresh19",
+          "slug": "DA_Virtuosos19-DA_Thresh19",
+          "hasEmblem": true,
+          "metaStats": {
+            "avgPlace": 4.39,
+            "pickRate": 0.47,
+            "winRate": 14.3,
+            "top4Rate": 51.4
+          },
+          "updatedAt": "2026-12-20T08:16:38.949Z",
+          "itemBasis": "popular_build",
+          "stats": null,
+          "rowId": "row_431004",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431008",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Slayer Viego",
+          "playstyle": "lvl 7",
+          "tier": "A",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Viego19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Deathblade",
+                "DA_InfinityEdge",
+                "DA_StrikersFlail"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Amumu19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Crownguard",
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Briar19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Deathblade",
+                "DA_SteraksGage",
+                "DA_TitansResolve"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yasuo19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_HandOfJustice",
+                "DA_InfinityEdge",
+                "DA_LastWhisper"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yone19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Camille19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Kayn19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Amumu19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Mosher19-DA_Viego19",
+          "slug": "DA_Mosher19-DA_Viego19",
+          "hasEmblem": false,
+          "metaStats": {
+            "avgPlace": 4.46,
+            "pickRate": 0.08,
+            "winRate": 11.5,
+            "top4Rate": 50.7
+          },
+          "updatedAt": "2026-12-20T08:16:38.949Z",
+          "itemBasis": "popular_build",
+          "stats": null,
+          "rowId": "row_431008",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431011",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Jazz Ahri",
+          "playstyle": "Fast 8",
+          "tier": "B",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_19_Ahri",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_JeweledGauntlet",
+                "DA_Mosher19_Emblem",
+                "DA_SpearOfShojin"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Garen19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SteraksGage",
+                "DA_SteraksGage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yuumi19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Morellonomicon",
+                "DA_Mosher19_Emblem",
+                "DA_VoidStaff"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Leona19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Crownguard",
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Smeech19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Galio19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_KSante19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Illaoi19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Lucian19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Garen19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Jazz19-DA_19_Ahri",
+          "slug": "DA_Jazz19-DA_19_Ahri",
+          "hasEmblem": true,
+          "metaStats": {
+            "avgPlace": 4.51,
+            "pickRate": 0.73,
+            "winRate": 13.9,
+            "top4Rate": 49.5
+          },
+          "updatedAt": "2026-12-20T08:16:38.949Z",
+          "itemBasis": "popular_build",
+          "stats": null,
+          "rowId": "row_431011",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431058",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Choreographer Ahri Garen",
+          "playstyle": "Fast 9",
+          "tier": "B",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_19_Ahri",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_JeweledGauntlet",
+                "DA_Mosher19_Emblem",
+                "DA_SpearOfShojin"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_BaronNashor19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_BaronNashor19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_DrMundo19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage",
+                "DA_WarmogsArmor"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Garen19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SteraksGage",
+                "DA_WarmogsArmor"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_KSante19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Leona19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_DrMundo19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Choreographer19-DA_19_Ahri-DA_Garen19",
+          "slug": "DA_Choreographer19-DA_19_Ahri-DA_Garen19",
+          "hasEmblem": true,
+          "metaStats": {
+            "avgPlace": 4.61,
+            "pickRate": 0.02,
+            "winRate": 18.3,
+            "top4Rate": 45.9
+          },
+          "updatedAt": "2026-12-20T08:16:38.949Z",
+          "itemBasis": "popular_build",
+          "stats": null,
+          "rowId": "row_431058",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431031",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Choreographer Ahri Mel",
+          "playstyle": "Fast 9",
+          "tier": "B",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_19_Ahri",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_JeweledGauntlet",
+                "DA_Mosher19_Emblem",
+                "DA_SpearOfShojin"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Mel19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Morellonomicon",
+                "DA_Mosher19_Emblem",
+                "DA_VoidStaff"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Garen19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Crownguard",
+                "DA_ProtectorsVow",
+                "DA_SteraksGage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Leona19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_Crownguard",
+                "DA_SpiritVisage",
+                "DA_WarmogsArmor"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Smeech19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_DrMundo19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Galio19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_KSante19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Swain19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_19_Ahri",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Choreographer19-DA_19_Ahri-DA_Mel19",
+          "slug": "DA_Choreographer19-DA_19_Ahri-DA_Mel19",
+          "hasEmblem": true,
+          "metaStats": {
+            "avgPlace": 4.65,
+            "pickRate": 0.06,
+            "winRate": 15.7,
+            "top4Rate": 45.6
+          },
+          "updatedAt": "2026-12-20T08:16:38.949Z",
+          "itemBasis": "popular_build",
+          "stats": null,
+          "rowId": "row_431031",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431009",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Choreographer Ahri",
+          "playstyle": "Fast 8",
+          "tier": "B",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_19_Ahri",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_JeweledGauntlet",
+                "DA_SpearOfShojin",
+                "DA_StrikersFlail"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Garen19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SteraksGage",
+                "DA_SteraksGage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Alune19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_BlueBuff",
+                "DA_Morellonomicon",
+                "DA_VoidStaff"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Leona19",
+              "stars": 0,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SteadfastHeart",
+                "DA_WarmogsArmor"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yone19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_KSante19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Malzahar19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Viego19",
+              "stars": 0,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_19_Ahri",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Choreographer19-DA_19_Ahri",
+          "slug": "DA_Choreographer19-DA_19_Ahri",
+          "hasEmblem": false,
+          "metaStats": {
+            "avgPlace": 4.67,
+            "pickRate": 0.28,
+            "winRate": 11,
+            "top4Rate": 46.1
+          },
+          "updatedAt": "2026-12-20T08:16:38.949Z",
+          "itemBasis": "popular_build",
+          "stats": null,
+          "rowId": "row_431009",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431010",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Renegade Qiyana",
+          "tier": "S",
+          "isPublic": true,
+          "slug": "DA_Renegade19-DA_Qiyana19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Renegade19-DA_Qiyana19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431022",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Trickshot Draven",
+          "tier": "A",
+          "isPublic": true,
+          "slug": "DA_Trickshot19-DA_Draven19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Draven19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431032",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Gu Feng Xayah",
+          "tier": "A",
+          "isPublic": true,
+          "slug": "DA_Heavenscale19-DA_Xayah19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Heavenscale19-DA_Xayah19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431034",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Renegade Aurora",
+          "tier": "A",
+          "isPublic": true,
+          "slug": "DA_Renegade19-DA_Aurora19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Renegade19-DA_Aurora19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431001",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Pentakill Mordekaiser",
+          "tier": "A",
+          "isPublic": true,
+          "slug": "DA_Pentakill19-DA_Mordekaiser19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Pentakill19-DA_Mordekaiser19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431002",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Trickshot Draven Kai'Sa",
+          "tier": "A",
+          "isPublic": true,
+          "slug": "DA_Trickshot19-DA_Draven19-DA_Kaisa19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Draven19-DA_Kaisa19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431026",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Trickshot Vayne",
+          "tier": "A",
+          "isPublic": true,
+          "slug": "DA_Trickshot19-DA_Vayne19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Vayne19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431000",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Juggernaut Ashe",
+          "tier": "A",
+          "isPublic": true,
+          "slug": "DA_Juggernaut19-DA_Ashe19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Juggernaut19-DA_Ashe19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431025",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Ionic Spark Jinx",
+          "tier": "A",
+          "isPublic": true,
+          "slug": "DA_IonicSpark19-DA_Jinx19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_IonicSpark19-DA_Jinx19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431014",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Jazz Jinx",
+          "tier": "A",
+          "isPublic": true,
+          "slug": "DA_Jazz19-DA_Jinx19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Jazz19-DA_Jinx19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431017",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Prodigy Malzahar",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "DA_Prodigy19-DA_Malzahar19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Prodigy19-DA_Malzahar19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431015",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "True Damage Senna",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "DA_TrueDamage19-DA_Senna19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_TrueDamage19-DA_Senna19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431024",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Jazz Bard",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "DA_Jazz19-DA_Bard19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Jazz19-DA_Bard19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431044",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Gu Feng Xayah Wukong",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "DA_Heavenscale19-DA_Xayah19-DA_Wukong19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Heavenscale19-DA_Xayah19-DA_Wukong19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431021",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Trickshot Draven Braum",
+          "tier": "B",
+          "isPublic": true,
+          "slug": "DA_Trickshot19-DA_Draven19-DA_Braum19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Draven19-DA_Braum19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431053",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Juggernaut Zac",
+          "tier": "C",
+          "isPublic": true,
+          "slug": "DA_Juggernaut19-DA_Zac19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Juggernaut19-DA_Zac19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431055",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Heartsteel Garen",
+          "tier": "C",
+          "isPublic": true,
+          "slug": "DA_Heartsteel19-DA_Garen19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_Heartsteel19-DA_Garen19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431018",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Rock Vayne",
+          "tier": "C",
+          "isPublic": true,
+          "slug": "DA_DemonVision19-DA_Vayne19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_DemonVision19-DA_Vayne19",
+          "traits": []
+        },
+        {
+          "id": "metatft-row_431046",
+          "source": "metatft",
+          "patchId": "19.2b",
+          "name": "Rock Vayne Swain",
+          "tier": "C",
+          "isPublic": true,
+          "slug": "DA_DemonVision19-DA_Vayne19-DA_Swain19",
+          "board": [],
+          "sourceUrl": "https://www.metatft.com/comps#DA_DemonVision19-DA_Vayne19-DA_Swain19",
+          "traits": []
+        }
+      ],
+      "tacticsTools": [
+        {
+          "id": "tt-0240f41340744a4273f44113ed412438TFTSet19",
+          "source": "tactics_tools",
+          "patchId": "19.2b",
+          "name": "Vệ Sĩ Jax & Seraphine",
+          "playstyle": "Reroll",
+          "tier": "B",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Kennen19",
+              "stars": 3,
+              "isCarry": false,
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_IonicSpark",
+                "DA_SteadfastHeart"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Lillia19",
+              "stars": 3,
+              "isCarry": false,
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_IonicSpark",
+                "DA_WarmogsArmor"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Jax19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_TitansResolve",
+                "DA_SpearOfShojin",
+                "DA_Bloodthirster"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Nasus19",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_SpiritVisage",
+                "DA_WarmogsArmor",
+                "DA_Crownguard"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Seraphine19_Indie",
+              "stars": 3,
+              "isCarry": true,
+              "items": [
+                "DA_Morellonomicon",
+                "DA_VoidStaff",
+                "DA_SpearOfShojin"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_KSante19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_WarmogsArmor",
+                "DA_SpiritVisage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Leona19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_WarmogsArmor",
+                "DA_IonicSpark"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Vi19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_SteraksGage",
+                "DA_Bloodthirster"
+              ],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Jax19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tactics.tools/team-compositions",
+          "updatedAt": "2026-12-20T07:54:36.000Z",
+          "stats": {
+            "count": 9964,
+            "place": 4.31,
+            "top4Rate": 53,
+            "winRate": 17.7
+          },
+          "equivalentCompId": "tfta-set-19-jaxdd",
+          "traits": []
+        },
+        {
+          "id": "tt-0240244743042543944943743f441420TFTSet19",
+          "source": "tactics_tools",
+          "patchId": "19.2b",
+          "name": "Dũng Sĩ Vayne & Zac",
+          "playstyle": "Tiêu chuẩn",
+          "tier": "B",
+          "isPublic": true,
+          "board": [
+            {
+              "unitId": "DA_Gnar19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [
+                "DA_RedBuff"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Olaf19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Taric19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Graves19",
+              "stars": 2,
+              "isCarry": true,
+              "items": [
+                "DA_SteraksGage",
+                "DA_HandOfJustice",
+                "DA_Deathblade"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Vayne19",
+              "stars": 2,
+              "isCarry": true,
+              "items": [
+                "DA_GuinsoosRageblade",
+                "DA_KrakensFury",
+                "DA_LastWhisper"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Yorick19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_Evenshroud",
+                "DA_SpiritVisage"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Zac19",
+              "stars": 2,
+              "isCarry": true,
+              "items": [
+                "DA_GargoyleStoneplate",
+                "DA_SpiritVisage",
+                "DA_Crownguard"
+              ],
+              "boardIndex": null
+            },
+            {
+              "unitId": "DA_Pyke19",
+              "stars": 2,
+              "isCarry": false,
+              "items": [
+                "DA_ThiefsGloves",
+                "DA_EdgeOfNight",
+                "DA_SteraksGage"
+              ],
+              "boardIndex": null
+            }
+          ],
+          "carries": [
+            {
+              "unitId": "DA_Vayne19",
+              "items": []
+            }
+          ],
+          "sourceUrl": "https://tactics.tools/team-compositions",
+          "updatedAt": "2026-12-20T07:54:36.000Z",
+          "stats": {
+            "count": 13695,
+            "place": 4.33,
+            "top4Rate": 55.3,
+            "winRate": 8.9
+          },
+          "equivalentCompId": "tfta-set-19-vayne-graves",
+          "traits": []
+        }
+      ]
+    }
+  },
+  "curated": {
+    "enrichments": [
+      {
+        "canonicalId": "tfta-set-19-jaxdd",
+        "nameVi": "Vệ Sĩ Jax & Seraphine",
+        "tftFlex": {
+          "slug": "jax-reroll",
+          "title": "Jax Reroll",
+          "tier": "A",
+          "patchId": "19.2",
+          "rankScope": "editorial",
+          "windowKind": "editorial",
+          "methodologyNote": "Biên tập",
+          "updatedAt": "2026-12-19T11:20:52.866Z",
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/jax-reroll",
+          "matchNote": "Khớp đúng 8/8 tướng",
+          "expectedCarry": "DA_Jax19"
+        },
+        "metaTft": {
+          "title": "Bodyguard Jax",
+          "tier": "A",
+          "avgPlace": 4.38,
+          "pickRate": 0.51,
+          "winRate": 17.6,
+          "playstyleLabel": "lvl 6",
+          "patchId": "19.2b",
+          "rankScope": "diamond_plus",
+          "windowKind": "last_3_days",
+          "windowLabel": "3 ngày gần nhất",
+          "capturedAt": "2026-12-20T08:16:38.949Z",
+          "sourceUrl": "https://www.metatft.com/comps",
+          "matchNote": "Khớp đúng 8/8 tướng (Jax bị giảm ở hotfix 19.2b)"
+        },
+        "proRefNote": "Sologesang (/pro-comps, 19.2b): A — tham khảo biên tập, không tính phiếu.",
+        "expectedCoreUnits": [
+          "DA_Jax19",
+          "DA_Seraphine19_Indie",
+          "DA_Nasus19"
+        ]
+      },
+      {
+        "canonicalId": "tfta-set-19-vayne-graves",
+        "nameVi": "Dũng Sĩ Vayne & Zac (Beach Pop)",
+        "tftFlex": {
+          "slug": "graves-beach-pop-20261124",
+          "title": "Graves Beach Pop",
+          "tier": "A",
+          "patchId": "19.2",
+          "rankScope": "editorial",
+          "windowKind": "editorial",
+          "methodologyNote": "Biên tập",
+          "updatedAt": "2026-12-19T00:29:00.125Z",
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/graves-beach-pop-20261124",
+          "matchNote": "Khớp đúng 8/8 tướng",
+          "expectedCarry": "DA_Graves19"
+        },
+        "metaTft": {
+          "title": "Juggernaut Vayne",
+          "tier": "A",
+          "avgPlace": 4.31,
+          "pickRate": 0.6,
+          "winRate": 9.6,
+          "playstyleLabel": "Fast 8",
+          "patchId": "19.2b",
+          "rankScope": "diamond_plus",
+          "windowKind": "last_3_days",
+          "windowLabel": "3 ngày gần nhất",
+          "capturedAt": "2026-12-20T08:16:38.949Z",
+          "sourceUrl": "https://www.metatft.com/comps",
+          "matchNote": "8/8 tướng cốt lõi + Twisted Fate ở cấp 9"
+        },
+        "proRefNote": "Sologesang (/pro-comps, 19.2b): S — tham khảo biên tập, không tính phiếu.",
+        "rejectedVariants": [
+          {
+            "source": "TFTAcademy",
+            "name": "Trickshot Juggs",
+            "tier": "A",
+            "reason": "Dùng Braum/Draven/Twisted Fate thay Graves/Taric — biến thể Xạ Thủ khác khung Beach Pop."
+          },
+          {
+            "source": "TFT Flex",
+            "name": "vayne-rock",
+            "tier": "A",
+            "reason": "Dùng Braum/Draven/TF thay Graves/Pyke/Taric — biến thể khác."
+          },
+          {
+            "source": "MetaTFT",
+            "name": "Trickshot Vayne",
+            "tier": "A",
+            "reason": "Dùng Braum/Draven — biến thể Xạ Thủ khác khung Beach Pop."
+          }
+        ],
+        "expectedCoreUnits": [
+          "DA_Vayne19",
+          "DA_Zac19",
+          "DA_Graves19"
+        ]
+      },
+      {
+        "canonicalId": "tfta-set-19-jazz-pentakill",
+        "nameVi": "Kayle Jazz",
+        "tftFlex": {
+          "slug": "kayle-pentakill-20261124",
+          "title": "Kayle Pentakill",
+          "tier": "A",
+          "patchId": "19.2",
+          "rankScope": "editorial",
+          "windowKind": "editorial",
+          "methodologyNote": "Biên tập",
+          "updatedAt": "2026-12-19T00:29:00.125Z",
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/kayle-pentakill-20261124",
+          "matchNote": "Khớp đủ 8 tướng ở cấp 8 với TFTAcademy.",
+          "expectedCarry": "DA_Kayle19"
+        },
+        "metaTft": {
+          "title": "Swiftstriker Kayle",
+          "tier": "A",
+          "avgPlace": 4.27,
+          "pickRate": 0.52,
+          "winRate": 9.1,
+          "playstyleLabel": "Fast 8",
+          "patchId": "19.2b",
+          "rankScope": "diamond_plus",
+          "windowKind": "last_3_days",
+          "windowLabel": "3 ngày gần nhất",
+          "capturedAt": "2026-12-20T08:16:38.949Z",
+          "sourceUrl": "https://www.metatft.com/comps#DA_Swiftstriker19-DA_Kayle19",
+          "matchNote": "Giữ nguyên 8 tướng của Kayle Jazz và thêm Smeech ở cấp 9. Bộ đồ mẫu của MetaTFT có Ấn Đồ Tể trên Kayle.",
+          "emblemPolicy": "optional_emblem",
+          "allowedEmblemIds": [
+            "DA_Mosher19_Emblem"
+          ],
+          "levelUpUnitId": "DA_Smeech19"
+        },
+        "proRefNote": "Sologesang (/pro-comps, 19.2b): S — tham khảo biên tập, không tính phiếu.",
+        "rejectedVariants": [
+          {
+            "source": "TFTAcademy",
+            "name": "PentaKayle",
+            "tier": "B",
+            "reason": "Cần Pentakill Emblem trên Locke — biến thể có Ấn, tách riêng."
+          },
+          {
+            "source": "TFTAcademy",
+            "name": "Swiftstriker Graves",
+            "tier": "B",
+            "reason": "Cần Swiftstriker Emblem trên Graves — biến thể có Ấn, tách riêng."
+          }
+        ],
+        "expectedCoreUnits": [
+          "DA_Kayle19",
+          "DA_Yorick19",
+          "DA_Locke19"
+        ]
+      },
+      {
+        "canonicalId": "tfta-set-19-ashe-lulu",
+        "nameVi": "Beach Pop Ashe & Annie",
+        "tftFlex": {
+          "slug": "ashe-reroll-20261124",
+          "title": "Ashe Beach Pop",
+          "tier": "B",
+          "patchId": "19.2",
+          "rankScope": "editorial",
+          "windowKind": "editorial",
+          "methodologyNote": "Biên tập",
+          "updatedAt": "2026-12-19T00:29:00.125Z",
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/ashe-reroll-20261124",
+          "matchNote": "Annie 3★ / Ashe 3★ / Lulu 3★",
+          "expectedCarry": "DA_Ashe19"
+        },
+        "metaTft": null,
+        "proRefNote": "Sologesang (/pro-comps, 19.2b): A. MetaTFT Platinum+ xếp #1 S nhưng ngoài Top 15 Kim Cương+ sau hotfix giảm Annie — không trộn bậc rank.",
+        "rejectedVariants": [
+          {
+            "source": "TFTAcademy",
+            "name": "Ashe Strikers",
+            "tier": "C",
+            "reason": "Khung Jax 3★ / Renekton 3★ thay Annie 3★ / Lulu 3★ — biến thể khác."
+          }
+        ],
+        "expectedCoreUnits": [
+          "DA_Ashe19",
+          "DA_Annie19",
+          "DA_Lulu19"
+        ]
+      },
+      {
+        "canonicalId": "tfta-set-19-axe-crescendo-olaf",
+        "nameVi": "Olaf Anh Hùng (Axe Crescendo)",
+        "isSituational": true,
+        "conditionNote": "Cần Lõi anh hùng Axe Crescendo (Khúc Ca Của Rìu).",
+        "tftFlex": {
+          "slug": "olaf-riu-khuc-tot-dinh-20261201",
+          "title": "Axe Crescendo Olaf",
+          "tier": "D",
+          "patchId": "19.2",
+          "rankScope": "editorial",
+          "windowKind": "editorial",
+          "methodologyNote": "Biên tập (Lõi anh hùng)",
+          "updatedAt": "2026-12-19T00:29:00.125Z",
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/olaf-riu-khuc-tot-dinh-20261201",
+          "matchNote": "Điều kiện Lõi anh hùng Olaf",
+          "expectedCarry": "DA_Olaf19"
+        },
+        "metaTft": null,
+        "proRefNote": "Sologesang (/pro-comps, 19.2b): B — tham khảo biên tập theo Lõi anh hùng.",
+        "expectedCoreUnits": [
+          "DA_Olaf19",
+          "DA_Taric19",
+          "DA_Karthus19"
+        ]
+      },
+      {
+        "canonicalId": "tfta-set-19-ahri-yuumi",
+        "nameVi": "Ahri Yuumi / Ahri Biên Đạo",
+        "tftFlex": {
+          "slug": "ahri-bien-dao",
+          "title": "Ahri Choreo",
+          "tier": "A",
+          "patchId": "19.2",
+          "rankScope": "editorial",
+          "windowKind": "editorial",
+          "methodologyNote": "Biên tập",
+          "updatedAt": "2026-12-19T13:29:21.032Z",
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/ahri-choreo-20261203",
+          "matchNote": "Khớp 8/9 tướng cốt lõi (chỉ thiếu Smeech cấp 9); trang bị Ahri có tùy chọn Ấn K/DA",
+          "expectedCarry": "DA_19_Ahri"
+        },
+        "metaTft": {
+          "title": "Jazz Ahri",
+          "tier": "B",
+          "avgPlace": 4.51,
+          "pickRate": 0.73,
+          "winRate": 13.9,
+          "playstyleLabel": "Fast 8",
+          "patchId": "19.2b",
+          "rankScope": "diamond_plus",
+          "windowKind": "last_3_days",
+          "windowLabel": "3 ngày gần nhất",
+          "capturedAt": "2026-12-20T01:03:47.786Z",
+          "sourceUrl": "https://www.metatft.com/comps#DA_Jazz19-DA_19_Ahri",
+          "matchNote": "Khớp đúng 9/9 tướng gồm Smeech (lưu ý build MetaTFT có tùy chọn Slayer Emblem / K/DA Emblem)",
+          "emblemPolicy": "optional_emblem",
+          "allowedEmblemIds": [
+            "DA_Mosher19_Emblem",
+            "DA_KDA19_Emblem"
+          ]
+        },
+        "rejectedVariants": [
+          {
+            "source": "TFTAcademy / MetaTFT",
+            "name": "Ahri Alune / Choreographer Ahri",
+            "tier": "B",
+            "reason": "Khung 8 tướng có Alune/Yone/Viego/Malzahar thay Yuumi/Illaoi/Lucian — giữ thành gia đình riêng."
+          },
+          {
+            "source": "MetaTFT",
+            "name": "Choreographer Ahri Mel",
+            "tier": "B",
+            "reason": "Khung Mel/Dr. Mundo/Swain khác đội hình Ahri Yuumi — giữ tách riêng."
+          },
+          {
+            "source": "MetaTFT",
+            "name": "Choreographer Ahri Garen",
+            "tier": "B",
+            "reason": "Biến thể Baron Nashor / Garen khác hẳn khung Ahri Yuumi — giữ tách riêng."
+          }
+        ],
+        "expectedCoreUnits": [
+          "DA_19_Ahri",
+          "DA_Yuumi19",
+          "DA_Garen19",
+          "DA_Smeech19",
+          "DA_Lucian19"
+        ]
+      },
+      {
+        "canonicalId": "tfta-set-19-ahri-alune",
+        "nameVi": "Ahri Alune (Biên Đạo)",
+        "tftFlex": null,
+        "metaTft": {
+          "title": "Choreographer Ahri",
+          "tier": "B",
+          "avgPlace": 4.67,
+          "pickRate": 0.28,
+          "winRate": 11,
+          "playstyleLabel": "Fast 8",
+          "patchId": "19.2b",
+          "rankScope": "diamond_plus",
+          "windowKind": "last_3_days",
+          "windowLabel": "3 ngày gần nhất",
+          "capturedAt": "2026-12-20T08:16:38.949Z",
+          "sourceUrl": "https://www.metatft.com/comps#DA_Choreographer19-DA_19_Ahri",
+          "matchNote": "Khớp đúng 8/8 tướng (không Ấn, giữ tách riêng khỏi Ahri Yuumi)"
+        },
+        "expectedCoreUnits": [
+          "DA_19_Ahri",
+          "DA_Alune19",
+          "DA_Garen19"
+        ]
+      },
+      {
+        "canonicalId": "tfta-set-19-slayer-viego",
+        "nameVi": "Đồ Tể Viego (Viego Reroll)",
+        "tftFlex": {
+          "slug": "viego-reroll-20261124",
+          "title": "Viego Reroll",
+          "tier": "B",
+          "patchId": "19.2",
+          "rankScope": "editorial",
+          "windowKind": "editorial",
+          "methodologyNote": "Biên tập",
+          "updatedAt": "2026-12-19T13:29:21.032Z",
+          "sourceUrl": "https://tftflex.com/en/meta/set-19/viego-reroll-20261124",
+          "matchNote": "Khớp đúng 7/7 tướng cốt lõi (Amumu 3★ / Viego 3★ / Briar 3★ + trang bị đầy đủ)",
+          "expectedCarry": "DA_Viego19"
+        },
+        "metaTft": {
+          "title": "Slayer Viego",
+          "tier": "A",
+          "avgPlace": 4.46,
+          "pickRate": 0.08,
+          "winRate": 11.5,
+          "playstyleLabel": "lvl 7",
+          "patchId": "19.2b",
+          "rankScope": "diamond_plus",
+          "windowKind": "last_3_days",
+          "windowLabel": "3 ngày gần nhất",
+          "capturedAt": "2026-12-20T08:16:38.949Z",
+          "sourceUrl": "https://www.metatft.com/comps#DA_Mosher19-DA_Viego19",
+          "matchNote": "Khớp đúng 7/7 tướng cốt lõi (TFTAcademy thêm Garen ở cấp 8)"
+        },
+        "expectedCoreUnits": [
+          "DA_Viego19",
+          "DA_Amumu19",
+          "DA_Briar19"
+        ]
+      }
+    ]
+  }
+}
