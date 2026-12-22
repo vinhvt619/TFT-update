@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-22T02:12:52.982Z",
+  "runAt": "2026-12-22T06:48:48.230Z",
   "snapshotChanged": true,
   "curatedChanged": true,
   "anyAutomatedSucceeded": true,
@@ -17,7 +17,7 @@
     {
       "name": "Tactics.Tools",
       "status": "ok",
-      "detail": "19.2(16250) -> 19.2b(16251), 338,661 games, 5 comps, updated 2026-12-22T01:05:22.000Z"
+      "detail": "19.2(16250) -> 19.2b(16251), 353,379 games, 5 comps, updated 2026-12-22T05:25:18.000Z"
     },
     {
       "name": "Riot Patch Notes",
@@ -27,19 +27,19 @@
     {
       "name": "TFT Flex",
       "status": "ok",
-      "detail": "patch=19.2, 37 live rows (36 full public boards, 37 fetched), 22 curated fingerprint-verified; curated tiers unchanged"
+      "detail": "patch=19.2, 37 live rows (36 full public boards, 2 fetched), 22 curated fingerprint-verified; curated tiers unchanged"
     },
     {
       "name": "MetaTFT",
       "status": "needs_review",
-      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 42 live rows (0 placeholders, analyzed=816,112), 18 curated exact-verified; curated changed: Bodyguard Jax A->A, Juggernaut Vayne A->A, Renegade Qiyana S->S, Trickshot Draven A->A, Swiftstriker Kayle A->A, Renegade Aurora A->A, Gu Feng Xayah A->A, Pentakill Mordekaiser A->A, Jazz Ahri B->A, Slayer Viego A->A, True Damage Senna B->B, Jazz Bard B->B, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Ionic Spark Jinx A->A, Jazz Jinx A->A, Renegade Graves C->C, Trickshot Vayne A->A"
+      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 41 live rows (0 placeholders, analyzed=825,440), 17 curated exact-verified; curated changed: Renegade Qiyana S->S, Trickshot Draven A->A, Swiftstriker Kayle A->A, Renegade Aurora A->A, Gu Feng Xayah A->A, Pentakill Mordekaiser A->A, Jazz Ahri A->A, Slayer Viego A->A, True Damage Senna B->B, Jazz Bard B->B, Heartsteel Ezreal D->D, Ionic Spark Jinx A->A, Trickshot Vayne A->A"
     }
   ],
   "discoveryNotes": [
-    "Detached TT link tt-0240f4034213fc3fe4113e93ee3f3449TFTSet19 -> tfta-set-19-samira-qiyana (board units changed or target removed).",
-    "Unverified TT -> Academy candidate (not auto-merged): tt-024024474303f63fa43943743f442435TFTSet19 ~= tfta-set-19-vayne-graves.",
     "TFT Flex detail aphelios-heartsteel: TFT Flex detail identity mismatch for aphelios-heartsteel (carry=DA_Aphelios19, overlap=0/1).",
     "TFT Flex detail renata-reroll-20261124: unverified TFT Flex redirect (renata-reroll-20261124 -> renata-bodyguard-20261201).",
-    "Curated MetaTFT \"Choreographer Ahri\" missing or emblem/unit mismatch in live Diamond+ list."
+    "Curated MetaTFT \"Choreographer Ahri\" missing or emblem/unit mismatch in live Diamond+ list.",
+    "Curated MetaTFT \"Renegade Graves\" missing or emblem/unit mismatch in live Diamond+ list.",
+    "Curated canonicalId \"tt-024054154004113ee43b43c43e441406TFTSet19\" not found in active live boards (needs_review)."
   ]
 }
