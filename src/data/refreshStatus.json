@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-24T00:27:19.090Z",
+  "runAt": "2026-12-24T08:56:13.099Z",
   "snapshotChanged": true,
   "curatedChanged": true,
   "anyAutomatedSucceeded": true,
@@ -17,7 +17,7 @@
     {
       "name": "Tactics.Tools",
       "status": "ok",
-      "detail": "19.2(16250) -> 19.2b(16251), 567,599 games, 5 comps, updated 2026-12-24T00:00:22.000Z"
+      "detail": "19.2(16250) -> 19.2b(16251), 600,895 games, 5 comps, updated 2026-12-24T08:50:05.000Z"
     },
     {
       "name": "Riot Patch Notes",
@@ -32,7 +32,7 @@
     {
       "name": "MetaTFT",
       "status": "needs_review",
-      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 41 live rows (0 placeholders, analyzed=940,904), 15 curated exact-verified; curated changed: Bodyguard Jax A->A, Trickshot Draven S->S, Swiftstriker Kayle A->A, Slayer Viego A->A, Jazz Bard B->B, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Ionic Spark Jinx A->A, Jazz Jinx A->A, Trickshot Vayne A->A"
+      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 42 live rows (0 placeholders, analyzed=962,624), 16 curated exact-verified; curated changed: Juggernaut Vayne A->A, Renegade Qiyana S->S, Trickshot Draven S->S, Swiftstriker Kayle A->A, Gu Feng Xayah A->A, Slayer Viego A->B, True Damage Senna B->A, Jazz Bard B->B, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Ionic Spark Jinx A->A, Jazz Jinx A->A, Renegade Graves C->D, Trickshot Vayne A->A"
     }
   ],
   "discoveryNotes": [
@@ -41,7 +41,6 @@
     "Curated MetaTFT \"Pentakill Mordekaiser\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated MetaTFT \"Jazz Ahri\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated MetaTFT \"Choreographer Ahri\" missing or emblem/unit mismatch in live Diamond+ list.",
-    "Curated MetaTFT \"Renegade Graves\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated canonicalId \"tt-024054154004113ee43b43c43e441406TFTSet19\" not found in active live boards (needs_review)."
   ]
 }
