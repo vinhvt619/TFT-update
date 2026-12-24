@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-24T17:18:50.359Z",
+  "runAt": "2026-12-24T23:00:19.003Z",
   "snapshotChanged": true,
   "curatedChanged": true,
   "anyAutomatedSucceeded": true,
@@ -17,27 +17,25 @@
     {
       "name": "Tactics.Tools",
       "status": "ok",
-      "detail": "19.2(16250) -> 19.2b(16251), 656,376 games, 5 comps, updated 2026-12-24T15:35:47.000Z"
+      "detail": "19.2(16250) -> 19.2b(16251), 684,813 games, 5 comps, updated 2026-12-24T21:12:13.000Z"
     },
     {
       "name": "Riot Patch Notes",
-      "status": "ok",
-      "detail": "129 entries (19.1–19.2b)"
+      "status": "failed",
+      "detail": "Preserved last-known-good (fetch failed)"
     },
     {
       "name": "TFT Flex",
-      "status": "ok",
-      "detail": "patch=19.2, 37 live rows (36 full public boards, 37 fetched), 22 curated fingerprint-verified; curated tiers unchanged"
+      "status": "needs_review",
+      "detail": "Preserved last-known-good (TFT Flex parsed only 0 Set 19 slugs (expected >= 20); SSR markup may have changed)"
     },
     {
       "name": "MetaTFT",
       "status": "needs_review",
-      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 43 live rows (0 placeholders, analyzed=978,088), 16 curated exact-verified; curated changed: Bodyguard Jax A->A, Renegade Qiyana S->S, Swiftstriker Kayle A->A, Renegade Aurora A->A, Slayer Viego B->B, True Damage Senna A->A, Jazz Bard B->B, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Ionic Spark Jinx A->A, Jazz Jinx A->A, Renegade Graves D->D"
+      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 43 live rows (0 placeholders, analyzed=988,952), 16 curated exact-verified; curated changed: Bodyguard Jax A->A, Juggernaut Vayne A->A, Trickshot Draven S->S, Swiftstriker Kayle A->A, Renegade Aurora A->A, Slayer Viego B->B, True Damage Senna A->A, Jazz Bard B->B, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Renegade Graves D->D, Trickshot Vayne A->A"
     }
   ],
   "discoveryNotes": [
-    "TFT Flex detail aphelios-heartsteel: TFT Flex detail identity mismatch for aphelios-heartsteel (carry=DA_Aphelios19, overlap=0/1).",
-    "TFT Flex detail renata-reroll-20261124: unverified TFT Flex redirect (renata-reroll-20261124 -> renata-bodyguard-20261201).",
     "Curated MetaTFT \"Pentakill Mordekaiser\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated MetaTFT \"Jazz Ahri\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated MetaTFT \"Choreographer Ahri\" missing or emblem/unit mismatch in live Diamond+ list.",
