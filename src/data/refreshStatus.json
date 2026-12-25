@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-25T14:01:41.581Z",
+  "runAt": "2026-12-25T19:55:07.963Z",
   "snapshotChanged": true,
   "curatedChanged": true,
   "anyAutomatedSucceeded": true,
@@ -17,7 +17,7 @@
     {
       "name": "Tactics.Tools",
       "status": "ok",
-      "detail": "19.2(16250) -> 19.2b(16251), 759,595 games, 5 comps, updated 2026-12-25T12:31:17.000Z"
+      "detail": "19.2(16250) -> 19.2b(16251), 800,051 games, 5 comps, updated 2026-12-25T19:15:20.000Z"
     },
     {
       "name": "Riot Patch Notes",
@@ -32,13 +32,15 @@
     {
       "name": "MetaTFT",
       "status": "needs_review",
-      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 40 live rows (0 placeholders, analyzed=1,017,936), 16 curated exact-verified; curated changed: Bodyguard Jax A->A, Juggernaut Vayne A->A, Renegade Qiyana S->S, Trickshot Draven S->A, Renegade Aurora A->A, Gu Feng Xayah A->A, Jazz Ahri A->B, True Damage Senna A->B, Jazz Bard B->B, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Ionic Spark Jinx A->A, Renegade Graves D->D"
+      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 40 live rows (0 placeholders, analyzed=1,032,808), 14 curated exact-verified; curated changed: Juggernaut Vayne A->A, Renegade Qiyana S->S, Swiftstriker Kayle A->A, Renegade Aurora A->A, Gu Feng Xayah A->A, Jazz Ahri B->B, True Damage Senna B->B, Jazz Bard B->B, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Trickshot Vayne A->A"
     }
   ],
   "discoveryNotes": [
+    "Curated MetaTFT \"Trickshot Draven\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated MetaTFT \"Pentakill Mordekaiser\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated MetaTFT \"Choreographer Ahri\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated MetaTFT \"Jazz Jinx\" missing or emblem/unit mismatch in live Diamond+ list.",
+    "Curated MetaTFT \"Renegade Graves\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated canonicalId \"tt-024054154004113ee43b43c43e441406TFTSet19\" not found in active live boards (needs_review)."
   ]
 }
