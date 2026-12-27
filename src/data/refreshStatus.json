@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-27T18:54:33.332Z",
+  "runAt": "2026-12-27T23:58:58.639Z",
   "snapshotChanged": true,
   "curatedChanged": true,
   "anyAutomatedSucceeded": true,
@@ -17,7 +17,7 @@
     {
       "name": "Tactics.Tools",
       "status": "ok",
-      "detail": "19.2(16250) -> 19.2b(16251), 1,056,217 games, 5 comps, updated 2026-12-27T17:48:11.000Z"
+      "detail": "19.2(16250) -> 19.2b(16251), 1,071,526 games, 5 comps, updated 2026-12-27T22:25:22.000Z"
     },
     {
       "name": "Riot Patch Notes",
@@ -32,7 +32,7 @@
     {
       "name": "MetaTFT",
       "status": "needs_review",
-      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 39 live rows (0 placeholders, analyzed=1,179,552), 14 curated exact-verified; curated changed: Bodyguard Jax A->A, Juggernaut Vayne A->A, Trickshot Draven A->A, Swiftstriker Kayle A->A, Renegade Aurora A->A, Gu Feng Xayah A->A, Slayer Viego A->A, True Damage Senna A->B, Jazz Bard B->B, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Ionic Spark Jinx A->A, Trickshot Vayne A->A"
+      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 39 live rows (0 placeholders, analyzed=1,192,280), 14 curated exact-verified; curated changed: Juggernaut Vayne A->A, Trickshot Draven A->A, Swiftstriker Kayle A->A, Renegade Aurora A->B, Gu Feng Xayah A->A, True Damage Senna B->B, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Ionic Spark Jinx A->A"
     }
   ],
   "discoveryNotes": [
