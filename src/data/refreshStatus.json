@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-28T19:09:24.573Z",
+  "runAt": "2026-12-29T03:01:17.169Z",
   "snapshotChanged": true,
   "curatedChanged": true,
   "anyAutomatedSucceeded": true,
@@ -17,12 +17,12 @@
     {
       "name": "Tactics.Tools",
       "status": "ok",
-      "detail": "19.2(16250) -> 19.2b(16251), 1,124,247 games, 5 comps, updated 2026-12-28T18:36:45.000Z"
+      "detail": "19.2(16250) -> 19.2b(16251), 904,195 games, 5 comps, updated 2026-12-29T01:45:44.000Z"
     },
     {
       "name": "Riot Patch Notes",
-      "status": "ok",
-      "detail": "129 entries (19.1–19.2b)"
+      "status": "failed",
+      "detail": "Preserved last-known-good (fetch failed)"
     },
     {
       "name": "TFT Flex",
@@ -32,14 +32,14 @@
     {
       "name": "MetaTFT",
       "status": "needs_review",
-      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 40 live rows (0 placeholders, analyzed=943,708), 14 curated exact-verified; curated changed: Bodyguard Jax A->A, Juggernaut Vayne A->A, Renegade Qiyana S->S, Trickshot Draven A->A, Swiftstriker Kayle A->A, Renegade Aurora B->B, Gu Feng Xayah A->A, Slayer Viego A->A, True Damage Senna B->A, Heartsteel Ezreal D->D, Hyperpop Kobuko C->C, Ionic Spark Jinx A->A, Jazz Jinx A->A"
+      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 40 live rows (0 placeholders, analyzed=966,428), 14 curated exact-verified; curated changed: Trickshot Draven A->A, Swiftstriker Kayle A->A, Renegade Aurora B->B, Gu Feng Xayah A->A, True Damage Senna A->A, Jazz Bard B->C, Heartsteel Ezreal D->D, Ionic Spark Jinx A->A, Trickshot Vayne A->A"
     }
   ],
   "discoveryNotes": [
     "Curated MetaTFT \"Pentakill Mordekaiser\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated MetaTFT \"Jazz Ahri\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated MetaTFT \"Choreographer Ahri\" missing or emblem/unit mismatch in live Diamond+ list.",
-    "Curated MetaTFT \"Jazz Bard\" missing or emblem/unit mismatch in live Diamond+ list.",
+    "Curated MetaTFT \"Jazz Jinx\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated MetaTFT \"Renegade Graves\" missing or emblem/unit mismatch in live Diamond+ list.",
     "Curated canonicalId \"tt-024054154004113ee43b43c43e441406TFTSet19\" not found in active live boards (needs_review)."
   ]
