@@ -1,5 +1,5 @@
 {
-  "runAt": "2027-01-01T16:45:22.013Z",
+  "runAt": "2027-01-01T23:47:24.089Z",
   "snapshotChanged": true,
   "curatedChanged": true,
   "anyAutomatedSucceeded": true,
@@ -17,7 +17,7 @@
     {
       "name": "Tactics.Tools",
       "status": "ok",
-      "detail": "19.2(16250) -> 19.2b(16251), 1,195,621 games, 5 comps, updated 2027-01-01T15:22:56.000Z"
+      "detail": "19.2(16250) -> 19.2b(16251), 1,238,718 games, 5 comps, updated 2027-01-01T23:11:14.000Z"
     },
     {
       "name": "Riot Patch Notes",
@@ -32,7 +32,7 @@
     {
       "name": "MetaTFT",
       "status": "needs_review",
-      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 40 live rows (0 placeholders, analyzed=1,492,688), 12 curated exact-verified; curated changed: Bodyguard Jax A->S, Juggernaut Vayne A->A, Renegade Qiyana S->S, Trickshot Draven A->A, Swiftstriker Kayle A->A, Gu Feng Xayah A->A, Slayer Viego A->A, True Damage Senna A->A, Jazz Bard D->D, Hyperpop Kobuko C->C, Ionic Spark Jinx A->A, Trickshot Vayne B->B"
+      "detail": "DOM Diamond+ Last 3 Days patch=19.2b, 40 live rows (0 placeholders, analyzed=1,510,336), 12 curated exact-verified; curated changed: Bodyguard Jax S->S, Renegade Qiyana S->S, Trickshot Draven A->S, Gu Feng Xayah A->A, Slayer Viego A->A, True Damage Senna A->A, Jazz Bard D->D, Hyperpop Kobuko C->C, Trickshot Vayne B->B"
     }
   ],
   "discoveryNotes": [
