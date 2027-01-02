@@ -1,6 +1,6 @@
 {
   "meta": {
-    "consensusCapturedAt": "2027-01-01T23:47:24.089Z",
+    "consensusCapturedAt": "2027-01-02T06:34:50.765Z",
     "tftAcademy": {
       "name": "TFTAcademy",
       "url": "https://tftacademy.com/tierlist/comps",
@@ -19,7 +19,7 @@
       "url": "https://www.metatft.com/comps",
       "patch": "19.2b",
       "scope": "Kim Cương+ · Xếp hạng · 3 ngày gần nhất (40.392 đội hình)",
-      "capturedAt": "2027-01-01T23:47:24.089Z"
+      "capturedAt": "2027-01-02T06:34:50.765Z"
     }
   },
   "enrichments": [
@@ -42,15 +42,15 @@
       "metaTft": {
         "title": "Bodyguard Jax",
         "tier": "S",
-        "avgPlace": 4.24,
+        "avgPlace": 4.25,
         "pickRate": 0.51,
-        "winRate": 18.6,
+        "winRate": 18.5,
         "playstyleLabel": "lvl 6",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2027-01-01T23:47:24.089Z",
+        "capturedAt": "2027-01-02T06:34:50.765Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "Khớp đúng 8/8 tướng (Jax bị giảm ở hotfix 19.2b)"
       },
@@ -80,7 +80,7 @@
       "metaTft": {
         "title": "Juggernaut Vayne",
         "tier": "A",
-        "avgPlace": 4.38,
+        "avgPlace": 4.39,
         "pickRate": 0.52,
         "winRate": 9.2,
         "playstyleLabel": "Fast 8",
@@ -88,7 +88,7 @@
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2027-01-01T16:45:22.013Z",
+        "capturedAt": "2027-01-02T06:34:50.765Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "8/8 tướng cốt lõi + Twisted Fate ở cấp 9"
       },
@@ -225,13 +225,13 @@
         "tier": "A",
         "avgPlace": 4.32,
         "pickRate": 0.48,
-        "winRate": 8.4,
+        "winRate": 8.5,
         "playstyleLabel": "Fast 8",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2027-01-01T16:45:22.013Z",
+        "capturedAt": "2027-01-02T06:34:50.765Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Swiftstriker19-DA_Kayle19",
         "matchNote": "Giữ nguyên 8 tướng của Kayle Jazz và thêm Smeech ở cấp 9. Bộ đồ mẫu của MetaTFT có Ấn Đồ Tể trên Kayle.",
         "emblemPolicy": "optional_emblem",
@@ -320,13 +320,13 @@
         "tier": "A",
         "avgPlace": 4.46,
         "pickRate": 0.16,
-        "winRate": 15.7,
+        "winRate": 15.8,
         "playstyleLabel": "Fast 9",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2027-01-01T23:47:24.089Z",
+        "capturedAt": "2027-01-02T06:34:50.765Z",
         "sourceUrl": "https://www.metatft.com/comps",
         "matchNote": "8/8 tướng cốt lõi + Dr. Mundo ở cấp 9"
       },
@@ -605,7 +605,7 @@
       "metaTft": {
         "title": "Slayer Viego",
         "tier": "A",
-        "avgPlace": 4.42,
+        "avgPlace": 4.43,
         "pickRate": 0.07,
         "winRate": 11.5,
         "playstyleLabel": "lvl 7",
@@ -613,7 +613,7 @@
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2027-01-01T23:47:24.089Z",
+        "capturedAt": "2027-01-02T06:34:50.765Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Mosher19-DA_Viego19",
         "matchNote": "Khớp đúng 7/7 tướng cốt lõi (TFTAcademy thêm Garen ở cấp 8)"
       },
@@ -642,15 +642,15 @@
       "metaTft": {
         "title": "True Damage Senna",
         "tier": "A",
-        "avgPlace": 4.47,
+        "avgPlace": 4.48,
         "pickRate": 0.16,
-        "winRate": 15.3,
+        "winRate": 15.2,
         "playstyleLabel": "lvl 7",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2027-01-01T23:47:24.089Z",
+        "capturedAt": "2027-01-02T06:34:50.765Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_TrueDamage19-DA_Senna19",
         "matchNote": "Khớp đúng 8/8 tướng (không Ấn)"
       },
@@ -795,15 +795,15 @@
       "metaTft": {
         "title": "Ionic Spark Jinx",
         "tier": "A",
-        "avgPlace": 4.4,
+        "avgPlace": 4.41,
         "pickRate": 0.46,
-        "winRate": 12.9,
+        "winRate": 12.8,
         "playstyleLabel": "Fast 9",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2027-01-01T16:45:22.013Z",
+        "capturedAt": "2027-01-02T06:34:50.765Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_IonicSpark19-DA_Jinx19",
         "matchNote": "Cùng bộ khung Jinx/Shyvana/Gwen, khác một tướng tuyến trước."
       }
@@ -939,13 +939,13 @@
         "tier": "B",
         "avgPlace": 4.51,
         "pickRate": 0.11,
-        "winRate": 8.9,
+        "winRate": 9,
         "playstyleLabel": "Fast 8",
         "patchId": "19.2b",
         "rankScope": "diamond_plus",
         "windowKind": "last_3_days",
         "windowLabel": "3 ngày gần nhất",
-        "capturedAt": "2027-01-01T23:47:24.089Z",
+        "capturedAt": "2027-01-02T06:34:50.765Z",
         "sourceUrl": "https://www.metatft.com/comps#DA_Trickshot19-DA_Vayne19",
         "matchNote": "Trùng đủ 9 tướng của TFTAcademy. So với TFT Flex, bàn này thêm Pyke."
       },
